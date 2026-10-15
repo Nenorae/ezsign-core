@@ -49,8 +49,20 @@ fi
 echo
 echo "--- Langkah 4: Verifikasi langsung ke basis data ---"
 if [ "${ALLOW_IN_MEMORY_DB:-false}" = "true" ]; then
+  # M-07 Opsi B (fallback): meski in-memory, tetap validasi idempotensi hash
+  # melalui endpoint HTTP agar klaim persistensi tidak lolos tanpa bukti.
   echo "   [INFO] Mode in-memory aktif (ALLOW_IN_MEMORY_DB=true)."
-  echo "          Verifikasi baris identity_mappings dilewati."
+  echo "   Menguji konsistensi hash via HTTP GET/POST ulang..."
+  HASH_CHECK=$(curl -s -m 10 -X POST "${BASE_URL}/api/v1/verify-identity" \
+    -H "Content-Type: application/json" \
+    -d "{\"uuid\":\"${UUID_MARKER}\",\"client_type\":\"web2\",\"docType\":\"KTP\"}" \
+    | grep -o '"userHash":"[^"]*"' | cut -d'"' -f4)
+  if [ -n "$HASH_CHECK" ] && [ "$HASH_CHECK" = "$HASH1" ]; then
+    echo "   [PASS] Hash konsisten setelah pengulangan (validasi in-memory)"
+  else
+    echo "   [FAIL] Hash tidak konsisten: '$HASH1' vs '$HASH_CHECK'"
+    exit 1
+  fi
 elif echo "${DATABASE_URL:-}" | grep -q "^postgres"; then
   ROW=$(psql "${DATABASE_URL}" -tAc \
     "SELECT uuid, user_hash FROM identity_mappings WHERE uuid='${UUID_MARKER}';" 2>/dev/null)

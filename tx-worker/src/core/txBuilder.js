@@ -2,18 +2,19 @@
 // - Membangun objek transaksi Ethereum mentah.
 // - Memastikan beban gasPrice diisi dengan 0 secara absolut karena berjalan di Zero-Gas Network.
 
-require('dotenv').config();
+// E-10: Pemuatan .env terpusat melalui config (tanpa pemanggilan dotenv berulang).
+const config = require('../config');
 
 class TxBuilder {
   constructor() {
-    this.smartContractAddress = process.env.SMART_CONTRACT_ADDRESS || '';
+    this.smartContractAddress = config.tx.smartContractAddress;
     
-    // Parse chain ID dari environment, default fallback jika dibutuhkan
-    this.chainId = process.env.BESU_CHAIN_ID ? parseInt(process.env.BESU_CHAIN_ID, 10) : undefined;
+    // Parse chain ID dari konfigurasi terpusat, fallback undefined jika tidak disetel
+    this.chainId = config.besu.chainId;
     
     // Konstanta sesuai spesifikasi "Batasan Absolut" dan "Langkah 4"
-    this.gasLimit = 500000;
-    this.gasPrice = 0;
+    this.gasLimit = config.tx.gasLimit;
+    this.gasPrice = config.tx.gasPrice;
   }
 
   /**

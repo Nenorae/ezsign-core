@@ -2,15 +2,14 @@
 // - Memilih wallet menggunakan logika round-robin berbasis indeks pesan
 //   dari 10 alamat dompet yang tersedia.
 
-require('dotenv').config();
+const config = require('../config');
 
 class WalletManager {
   constructor() {
-    // WALLET_POOL sebaiknya dikonfigurasi melalui environment variable (dipisahkan koma)
+    // WALLET_POOL dikonfigurasi melalui environment variable (dipisahkan koma)
     // berdasarkan 10 public address yang dibangkitkan dari HashiCorp Vault.
-    const walletsEnv = process.env.WALLET_POOL || '';
-    this.walletPool = walletsEnv.split(',').map(w => w.trim()).filter(w => w !== '');
-    
+    this.walletPool = config.wallet.pool;
+
     if (this.walletPool.length === 0) {
       console.warn('Warning: WALLET_POOL is empty. Please configure wallet pool in environment variables.');
     }

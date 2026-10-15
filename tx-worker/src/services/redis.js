@@ -1,15 +1,15 @@
-require('dotenv').config();
 const { createClient } = require('redis');
+const config = require('../config');
 
 class RedisService {
   constructor() {
     this.client = createClient({
-      url: process.env.REDIS_URL || 'redis://localhost:6379'
+      url: config.redis.url
     });
     this.client.on('error', (err) => console.error('Redis Client Error', err));
     
     // Sesuai Spesifikasi: Struktur Hash dengan Key `ezsign:wallet_nonces`
-    this.hashKey = 'ezsign:wallet_nonces';
+    this.hashKey = config.redis.hashKey;
   }
 
   async connect() {
@@ -61,6 +61,28 @@ class RedisService {
     await this.connect();
     // Simpan ke Redis dengan tipe struktur Hash, Field: Address, Value: Nonce
     await this.client.hSet(this.hashKey, walletAddress, rpcNonce);
+  }
+
+  /**
+   * M-06: Mengambil seluruh field (alamat dompet) dari hash nonce.
+   * Digunakan untuk mendeteksi residu dompet lama yang tidak lagi ada di WALLET_POOL.
+   *
+   * @returns {Promise<string[]>} Daftar field yang tersimpan di Redis
+   */
+  async getAllNonceFields() {
+    await this.connect();
+    return await this.client.hKeys(this.hashKey);
+  }
+
+  /**
+   * M-06: Menghapus entri nonce dompet tertentu dari hash.
+   *
+   * @param {string} walletAddress - Alamat yang akan dihapus
+   * @returns {Promise<number>} Jumlah field yang terhapus (0 atau 1)
+   */
+  async removeNonce(walletAddress) {
+    await this.connect();
+    return await this.client.hDel(this.hashKey, walletAddress);
   }
 }
 

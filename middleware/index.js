@@ -46,6 +46,7 @@ async function main() {
     database,
     rabbitmq,
     config: {
+      txQueue: config.txQueue,
       web2Queue: config.web2Queue,
       web3Queue: config.web3Queue
     }

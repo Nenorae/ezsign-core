@@ -1,0 +1,20 @@
+{
+  "name": "ezsign-smartcontract",
+  "version": "1.0.0",
+  "description": "EzSign Logging Smart Contract — Hyperledger Besu QBFT",
+  "private": true,
+  "scripts": {
+    "compile": "npx hardhat compile",
+    "test": "npx hardhat test",
+    "test:verbose": "npx hardhat test --verbose",
+    "deploy:local": "npx hardhat run scripts/deploy.js --network besu_local",
+    "deploy:besu": "npx hardhat run scripts/deploy.js --network besu",
+    "configure": "npx hardhat run scripts/configure.js --network besu",
+    "verify:deployment": "npx hardhat run scripts/verify-deployment.js --network besu",
+    "clean": "npx hardhat clean"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.22.0"
+  }
+}

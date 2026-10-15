@@ -1,0 +1,30 @@
+# Compiler output
+artifacts/
+cache/
+typechain-types/
+typechain/
+
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Coverage & Tests
+coverage/
+coverage.json
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+

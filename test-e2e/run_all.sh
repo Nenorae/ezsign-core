@@ -29,10 +29,8 @@ should_run() {
 
 declare -A RESULTS
 
-echo "==========================================================================="
 echo "  PENGUJIAN END-TO-END MIDDLEWARE -> TX-WORKER -> BLOCKCHAIN"
 echo "  Sistem Pencatatan Audit Asinkron ezSign Core Domain"
-echo "==========================================================================="
 echo "  Waktu mulai: $(date '+%Y-%m-%d %H:%M:%S')"
 echo
 
@@ -42,9 +40,7 @@ for SCRIPT in "${SCRIPTS[@]}"; do
   chmod +x "$SCRIPT" 2>/dev/null
 
   echo
-  echo "###########################################################################"
   echo "# MENJALANKAN: $SCRIPT"
-  echo "###########################################################################"
   if bash "$SCRIPT"; then
     RESULTS["$SCRIPT"]="LULUS"
   else
@@ -53,9 +49,7 @@ for SCRIPT in "${SCRIPTS[@]}"; do
 done
 
 echo
-echo "==========================================================================="
 echo "  RINGKASAN AKHIR"
-echo "==========================================================================="
 TOTAL=0; LULUS=0; GAGAL=0
 for SCRIPT in "${SCRIPTS[@]}"; do
   should_run "$SCRIPT" || continue
@@ -72,6 +66,5 @@ done
 echo "  ---------------------------------------------------------------------"
 printf "  Total: %d  |  Lulus: %d  |  Gagal: %d\n" "$TOTAL" "$LULUS" "$GAGAL"
 echo "  Waktu selesai: $(date '+%Y-%m-%d %H:%M:%S')"
-echo "==========================================================================="
 
 [ "$GAGAL" -eq 0 ] && exit 0 || exit 1

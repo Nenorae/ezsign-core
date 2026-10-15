@@ -18,6 +18,12 @@ class LoggerCoreService {
       process.env.RABBITMQ_WEB2_QUEUE ||
       'web2_pending_signature_queue';
 
+    // K-01: Antrean tujuan TX-Worker memakai variabel bersama RABBITMQ_TX_QUEUE.
+    this.txQueue =
+      dependencies.config?.txQueue ||
+      process.env.RABBITMQ_TX_QUEUE ||
+      this.web2Queue;
+
     this.web3Queue =
       dependencies.config?.web3Queue ||
       process.env.RABBITMQ_WEB3_QUEUE ||
@@ -38,14 +44,20 @@ class LoggerCoreService {
       metadata: metadata || {}
     };
 
+    // Field encodedData tidak lagi diperlukan pada payload antrean.
+    // M-01/M-02: TX-Worker bertanggung jawab penuh merakit calldata ABI dari data
+    // audit (userHash, docType, timestamp) menggunakan modul abiEncoder internal.
+    // Middleware cukup mempublikasikan data audit mentah.
+
     let targetQueue;
 
     if (client_type === 'web2') {
       queuedPayload.clientType = 'web2';
       queuedPayload.signature = this.crypto.generateSimulatedSignature(userHash);
-      targetQueue = this.web2Queue;
+      // K-01: Kirim ke antrean bersama yang dikonsumsi TX-Worker.
+      targetQueue = this.txQueue;
 
-      await this.rabbitmq.publishToQueue(this.web2Queue, queuedPayload, {
+      await this.rabbitmq.publishToQueue(this.txQueue, queuedPayload, {
         headers: {
           correlationId: context.correlationId || '',
           clientType: 'web2'

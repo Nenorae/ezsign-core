@@ -10,10 +10,35 @@ UUID_MARKER="usr-pii-probe-$(date +%s)"
 PROBE_ID="probe-$(date +%s)-$RANDOM"
 RESULT_FILE="/tmp/e2e_pii_result_$$.json"
 
+# M-04: Cegah race condition dengan consumer TX-Worker yang menyerap pesan
+# jauh lebih cepat (<1ms) daripada sniffer polling. Nonaktifkan sementara
+# proses TX-Worker (SIGSTOP) agar pesan uji tidak langsung dikonsumsi.
+# Verbose pgrep: hanya proses 'node' (bukan shell/skrip ini) yang cocok.
+TX_PIDS="$(pgrep -f "[n]ode .*tx-worker/src/index.js" 2>/dev/null | tr '\n' ' ')"
+SUSPENDED="false"
+if [ -n "$TX_PIDS" ]; then
+  for pid in $TX_PIDS; do
+    kill -STOP "$pid" 2>/dev/null && SUSPENDED="true"
+  done
+fi
+
+# Pastikan TX-Worker kembali berjalan (SIGCONT) apa pun yang terjadi.
+resume_txworker() {
+  if [ "$SUSPENDED" = "true" ]; then
+    for pid in $TX_PIDS; do
+      kill -CONT "$pid" 2>/dev/null || true
+    done
+  fi
+}
+trap resume_txworker EXIT INT TERM
+
 echo "== SKENARIO 03: Jaminan Zero PII Leak =="
 echo "   Antrean   : $WEB2_QUEUE"
 echo "   UUID Uji  : $UUID_MARKER"
 echo "   Probe ID  : $PROBE_ID (penanda di metadata)"
+if [ "$SUSPENDED" = "true" ]; then
+  echo "   TX-Worker : ditangguhkan sementara (SIGSTOP) selama pengujian (M-04)"
+fi
 echo
 
 # 1. Bersihkan sisa pesan antrean sebelumnya
@@ -45,7 +70,7 @@ const fs = require("fs");
   await ch.assertQueue(q, { durable: true });
 
   let found = null, inspected = 0;
-  const deadline = Date.now() + 15000;
+  const deadline = Date.now() + 20000;
 
   while (Date.now() < deadline && !found) {
     const msg = await ch.get(q, { noAck: false });
@@ -66,6 +91,19 @@ const fs = require("fs");
 SNIFFER_PID=$!
 
 sleep 2  # Sinkronisasi listener sebelum HTTP dispatch
+
+# 2b. M-04 (lanjutan): Isi slot "in-flight" TX-Worker yang ditangguhkan.
+# TX-Worker memakai prefetch(1); saat di-SIGSTOP, broker tetap mengirim SATU
+# pesan ke buffer-nya sehingga pesan uji berikutnya bisa "tertelan" sebelum
+# sniffer membacanya. Kirim satu pesan pemanas (warm-up) agar slot prefetch
+# terisi; pesan probe sesungguhnya kemudian tertahan di antrean dan dapat
+# dibaca oleh sniffer.
+if [ "$SUSPENDED" = "true" ]; then
+  curl -s -o /dev/null -m 10 -X POST "${BASE_URL}/api/v1/verify-identity" \
+    -H "Content-Type: application/json" \
+    -d "{\"uuid\":\"${UUID_MARKER}-warmup\",\"client_type\":\"web2\",\"docType\":\"KTP\",\"metadata\":{\"warmup\":true}}" 2>/dev/null
+  sleep 1
+fi
 
 # 3. Kirim request verifikasi identitas ke middleware
 echo "   Mengirim request Web2 ke middleware..."
@@ -122,4 +160,6 @@ process.exit(fail > 0 ? 1 : 0);
 
 RC=$?
 rm -f "$RESULT_FILE"
+# M-04: Kembalikan TX-Worker ke kondisi berjalan (idempoten dengan trap EXIT).
+resume_txworker
 exit $RC

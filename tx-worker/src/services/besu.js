@@ -1,10 +1,11 @@
-require('dotenv').config();
 const axios = require('axios');
+const config = require('../config');
 
 class BesuService {
   constructor() {
     // Sesuai spesifikasi: Node 5/6 Hyperledger Besu melalui HTTP port 8545
-    this.rpcUrl = process.env.BESU_RPC_URL || 'http://localhost:8545';
+    // E-10: Konfigurasi diambil dari titik terpusat (tanpa dotenv berulang).
+    this.rpcUrl = config.besu.rpcUrl;
   }
 
   /**

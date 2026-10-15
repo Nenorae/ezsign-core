@@ -5,7 +5,7 @@ const dotenv = require('dotenv');
 const pino = require('pino');
 const { ConfigurationError } = require('./errors');
 
-dotenv.config({ path: path.resolve(process.cwd(), '.env') });
+dotenv.config({ path: path.resolve(process.cwd(), '.env'), quiet: true });
 
 const RABBITMQ_URL = process.env.RABBITMQ_URL;
 const SECRET_KEY = process.env.SECRET_KEY || process.env.SALT_SECRET;
@@ -32,6 +32,9 @@ const config = {
   host: process.env.HOST || '0.0.0.0',
   rabbitmqUrl: RABBITMQ_URL,
   secretKey: SECRET_KEY,
+  // K-01: Antrean TX-Worker ditentukan oleh satu variabel bersama
+  // `RABBITMQ_TX_QUEUE` agar produsen (Middleware) dan konsumen (TX-Worker) selaras.
+  txQueue: process.env.RABBITMQ_TX_QUEUE || process.env.RABBITMQ_WEB2_QUEUE || 'web2_pending_signature_queue',
   web2Queue: process.env.RABBITMQ_WEB2_QUEUE || 'web2_pending_signature_queue',
   web3Queue: process.env.RABBITMQ_WEB3_QUEUE || 'web3_ready_queue',
   ezsignApiUrl: process.env.EZSIGN_API_URL || 'http://localhost:8000/api/v1',

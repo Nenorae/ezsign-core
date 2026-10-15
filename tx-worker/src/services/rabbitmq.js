@@ -1,11 +1,12 @@
-require('dotenv').config();
 const amqp = require('amqplib');
+const config = require('../config');
 
 class RabbitMQService {
   constructor() {
-    this.url = process.env.RABBITMQ_URL || 'amqp://localhost';
-    // Sesuai spesifikasi komponen: RabbitMQ dengan queue `tx_log_queue`
-    this.queueName = 'tx_log_queue';
+    this.url = config.rabbitmq.url;
+    // K-01: Nama antrean diambil dari konfigurasi terpusat (RABBITMQ_TX_QUEUE)
+    // agar selaras dengan antrean yang dipublikasikan Middleware.
+    this.queueName = config.rabbitmq.queueName;
     this.connection = null;
     this.channel = null;
   }
