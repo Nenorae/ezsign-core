@@ -1,0 +1,75 @@
+{
+  "system": "EzSign Logging System",
+  "network": "besu",
+  "rpcUrl": "http://100.73.28.17:8545",
+  "chainId": 1337,
+  "deployer": "0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73",
+  "deployedAt": "2026-10-15T11:45:24.006Z",
+  "proxyAddress": "0x2E1f232a9439C3D459FcEca0BeEf13acc8259Dd8",
+  "contracts": {
+    "AccessControlManager": {
+      "address": "0x42699A7612A82f1d9C36148af9C77354759b210b",
+      "transactionHash": "0xabd9dc7999ff0fc5122f15c097d4ff5752393183eaf345dac20da42b2abf7a7d",
+      "blockNumber": 8,
+      "blockHash": "0x8ccf97d4596425cefb7654acdf7872b111ca002d6fb4ac2375951a7a1a584942",
+      "gasUsed": "856065",
+      "role": "RBAC & Timelock Governance Module"
+    },
+    "NonceRegistry": {
+      "address": "0xa50a51c09a5c451C52BB714527E1974b686D8e77",
+      "transactionHash": "0xf9434abf285958c5a93925d2ed01b6fcd85a4d41bf323487e96ee52d51919e16",
+      "blockNumber": 9,
+      "blockHash": "0x4c42841b5f84fd47a3baf84e86b32982b69b34450410690798affa93da14f23a",
+      "gasUsed": "308930",
+      "role": "Anti-Replay Nonce Registry Module"
+    },
+    "AuditRecordLedger": {
+      "address": "0x9a3DBCa554e9f6b9257aAa24010DA8377C57c17e",
+      "transactionHash": "0x6176d0f78170f0bca9f10342f536cc554bfadaa60dfb26fe4af745c565d5b640",
+      "blockNumber": 10,
+      "blockHash": "0x2da1f8de7daa2e6f71a14f12d98c3116526b9ecead64b81943eae6b6a717c44a",
+      "gasUsed": "950981",
+      "role": "Immutable Audit Record Ledger Module"
+    },
+    "EzSignLoggingLogicV1": {
+      "address": "0x9B8397f1B0FEcD3a1a40CdD5E8221Fa461898517",
+      "transactionHash": "0x49e816af90730be0c6c5964c2e2195884e49a74f2be82921b3bf2e5045ddd41d",
+      "blockNumber": 11,
+      "blockHash": "0xac57f966023fdcc7bc993e1a7fdec3594cd401c240a6c3db6d2b5456848dab7b",
+      "gasUsed": "1694238",
+      "role": "Business Logic Implementation V1"
+    },
+    "EzSignLoggingProxy": {
+      "address": "0x2E1f232a9439C3D459FcEca0BeEf13acc8259Dd8",
+      "transactionHash": "0xda7c80558d2a56949ff8c0a067d72ac833d79d79dde642d637a09a33a95211b4",
+      "blockNumber": 12,
+      "blockHash": "0xe806a7c00e5a8db796c4e1dde917b1cd503d33d450ba70060e6d205dc0140bb7",
+      "gasUsed": "514993",
+      "role": "EIP-1967 Transparent Proxy (Permanent Public Entrypoint)"
+    }
+  },
+  "configuration": {
+    "timelockDurationSeconds": 172800,
+    "initialMaxBatchSize": 50,
+    "registeredWorkers": [
+      "0x627306090abaB3A6e1400e9345bC60c78a8BEf57",
+      "0xf17f52151EbEF6C7334FAD080c5704D77216b732"
+    ],
+    "registeredGuarantors": [
+      "0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73",
+      "0x627306090abaB3A6e1400e9345bC60c78a8BEf57"
+    ],
+    "authorizations": {
+      "proxyOnNonceRegistry": true,
+      "proxyOnAuditRecordLedger": true,
+      "proxyOnAccessControlManager": true
+    }
+  },
+  "verificationCommands": {
+    "AccessControlManager": "npx hardhat verify --network besu 0x42699A7612A82f1d9C36148af9C77354759b210b \"0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73\" 172800",
+    "NonceRegistry": "npx hardhat verify --network besu 0xa50a51c09a5c451C52BB714527E1974b686D8e77 \"0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73\"",
+    "AuditRecordLedger": "npx hardhat verify --network besu 0x9a3DBCa554e9f6b9257aAa24010DA8377C57c17e \"0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73\"",
+    "EzSignLoggingLogicV1": "npx hardhat verify --network besu 0x9B8397f1B0FEcD3a1a40CdD5E8221Fa461898517 \"0xa50a51c09a5c451C52BB714527E1974b686D8e77\" \"0x42699A7612A82f1d9C36148af9C77354759b210b\" \"0x9a3DBCa554e9f6b9257aAa24010DA8377C57c17e\"",
+    "EzSignLoggingProxy": "npx hardhat verify --network besu 0x2E1f232a9439C3D459FcEca0BeEf13acc8259Dd8 \"0x9B8397f1B0FEcD3a1a40CdD5E8221Fa461898517\" \"0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73\" \"0xfe4b84df0000000000000000000000000000000000000000000000000000000000000032\""
+  }
+}
