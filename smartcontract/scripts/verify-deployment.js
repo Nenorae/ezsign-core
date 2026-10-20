@@ -35,7 +35,12 @@ async function main() {
   }
 
   // Attach via proxy (sebagai non-admin agar bisa akses fallback)
-  const logic = await hre.ethers.getContractAt("EzSignLoggingLogicV1", c.EzSignLoggingProxy);
+  // Catatan: Pada Transparent Proxy, admin tidak boleh memanggil fungsi implementasi via fallback.
+  // Gunakan caller address acak/non-admin untuk static call.
+  const nonAdminSigner = await hre.ethers.getImpersonatedSigner("0x0000000000000000000000000000000000000001").catch(() => null) 
+    || new hre.ethers.VoidSigner("0x0000000000000000000000000000000000000001", hre.ethers.provider);
+
+  const logic = (await hre.ethers.getContractAt("EzSignLoggingLogicV1", c.EzSignLoggingProxy)).connect(nonAdminSigner);
   const acm = await hre.ethers.getContractAt("AccessControlManager", c.AccessControlManager);
   const nr = await hre.ethers.getContractAt("NonceRegistry", c.NonceRegistry);
   const arl = await hre.ethers.getContractAt("AuditRecordLedger", c.AuditRecordLedger);

@@ -87,9 +87,14 @@ async function main() {
   for (const worker of WORKERS) {
     const addr = worker.trim();
     if (addr) {
-      tx = await acm.addWorker(addr);
-      await tx.wait();
-      console.log(`  ✅ Worker ditambahkan: ${addr}`);
+      const alreadyWorker = await acm.isWorker(addr);
+      if (alreadyWorker) {
+        console.log(`  ℹ️  Worker sudah terdaftar: ${addr}`);
+      } else {
+        tx = await acm.addWorker(addr);
+        await tx.wait();
+        console.log(`  ✅ Worker ditambahkan: ${addr}`);
+      }
     }
   }
   if (WORKERS.length === 0) {
@@ -103,9 +108,14 @@ async function main() {
   for (const guarantor of GUARANTORS) {
     const addr = guarantor.trim();
     if (addr) {
-      tx = await acm.addGuarantor(addr);
-      await tx.wait();
-      console.log(`  ✅ Guarantor ditambahkan: ${addr}`);
+      const alreadyGuarantor = await acm.isGuarantor(addr);
+      if (alreadyGuarantor) {
+        console.log(`  ℹ️  Guarantor sudah terdaftar: ${addr}`);
+      } else {
+        tx = await acm.addGuarantor(addr);
+        await tx.wait();
+        console.log(`  ✅ Guarantor ditambahkan: ${addr}`);
+      }
     }
   }
   if (GUARANTORS.length === 0) {
