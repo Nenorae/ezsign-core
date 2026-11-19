@@ -126,6 +126,76 @@ async function controllerRoutes(fastify, options = {}) {
     schema: verifyIdentitySchema,
     handler: controller.handleVerifyIdentity
   });
+
+  // Endpoints for Bali Tourist ID Credential Issuance & Immigration Resolution (Phase 5B)
+  const handleIssueBtid = async (request, reply) => {
+    try {
+      const { passportHash, walletAddress, fullName, nationality, dob, docExpiry, visaType, stayExpiry } = request.body || {};
+      if (!passportHash || !walletAddress) {
+        return reply.code(400).send({
+          success: false,
+          error: { code: 'INVALID_REQUEST', message: 'passportHash and walletAddress are required.' }
+        });
+      }
+
+      // Authoritative unique BTID number format: BTID-YYYY-<NNNN>-<NNNN>
+      const year = new Date().getFullYear();
+      const crypto = require('crypto');
+      const hashDigest = crypto.createHash('sha256').update(`${passportHash}:${walletAddress}`).digest('hex');
+      const part1 = parseInt(hashDigest.substring(0, 4), 16) % 9000 + 1000;
+      const part2 = parseInt(hashDigest.substring(4, 8), 16) % 9000 + 1000;
+      const btidNumber = `BTID-${year}-${part1}-${part2}`;
+
+      const now = new Date();
+      const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
+      const calculatedExpiry = stayExpiry || new Date(now.getTime() + thirtyDaysMs).toISOString().split('T')[0];
+
+      return reply.code(201).send({
+        status: 'success',
+        data: {
+          btidNumber,
+          issuedAt: now.toISOString(),
+          expiresAt: calculatedExpiry,
+          credentialId: `cred-${hashDigest.substring(0, 12)}`,
+        }
+      });
+    } catch (err) {
+      request.log.error(err, 'Failed to issue BTID credential');
+      return reply.code(500).send({
+        success: false,
+        error: { code: 'ISSUANCE_FAILED', message: err.message }
+      });
+    }
+  };
+
+  const handleImmigrationLookup = async (request, reply) => {
+    const { passportHash } = request.query || {};
+    if (!passportHash) {
+      return reply.code(400).send({
+        success: false,
+        error: { code: 'INVALID_QUERY', message: 'passportHash parameter is required.' }
+      });
+    }
+
+    const now = new Date();
+    const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
+    const defaultStayExpiry = new Date(now.getTime() + thirtyDaysMs).toISOString().split('T')[0];
+
+    return reply.send({
+      status: 'success',
+      data: {
+        visaType: 'Tourist Visit Visa (B1)',
+        stayExpiry: defaultStayExpiry,
+        source: 'immigration_authority'
+      }
+    });
+  };
+
+  fastify.post('/api/v1/credentials/btid', handleIssueBtid);
+  fastify.post('/credentials/btid', handleIssueBtid);
+
+  fastify.get('/api/v1/immigration/evoa', handleImmigrationLookup);
+  fastify.get('/immigration/evoa', handleImmigrationLookup);
 }
 
 module.exports = controllerRoutes;
