@@ -1,0 +1,30 @@
+kode_skenario,nama_pengujian,target_sla,hasil_empiris,satuan,status_kelulusan,verifikasi_bab3
+FUN-01.1,Tingkat Galat API (1.000 Kontinu),0.00%,0.00%,%,LULUS,Memenuhi SLA FUN-01 1.000 req kontinu
+FUN-01.2,Waktu Pemrosesan API (Rata-rata),< 500 ms,92.9 ms,ms,LULUS,Margin latensi aman jauh di bawah SLA
+FUN-01.3,Worst-Case Latensi p99,< 1000 ms,339 ms,ms,LULUS,Tail latency SLA enterprise under continuous load
+FUN-01.4,Keunikan Hash (Zero Collision),100% Unik,1000/1000,hash,LULUS,100% hash unik tanpa tabrakan
+FUN-01.5,Isolasi Privasi (Zero PII Leakage),0 byte bocor,0 byte,byte,LULUS,Pseudonimisasi SHA256 mutlak
+PERF-01.1,Throughput Beban Konkuren,> 100 req/s,139.24 req/s,req/s,LULUS,Kapasitas konkurensi Fastify Gateway
+FUN-02.1,Tingkat Pengiriman Pesan (Delivery Rate),100.0%,100.0%,%,LULUS,RabbitMQ FIFO delivery rate 100%
+FUN-02.2,Dead Letter Queue (DLQ Overflow),0 pesan,0 pesan,pesan,LULUS,Zero dropped message di DLQ
+FUN-02.3,Beban Biaya Gas Pengguna (Client Gas),0 wei (Zero-Gas),0 wei,wei,LULUS,Zero-Gas private network sponsorship
+FUN-02.4,Tingkat Keberhasilan KMS Signing,100.0%,100.0%,%,LULUS,HashiCorp Vault Transit Engine EIP-155
+PERF-01.2,Konsensus On-Chain (Receipt Status 0x1),100.0%,100.0%,%,LULUS,Seluruh transaksi tertambang sah di QBFT
+PERF-01.3,Ketahanan Nonce Mutex (Zero Nonce Drift),0 drift,0 drift,drift,LULUS,Konsistensi 10 dompet pool terbukti 100%
+PERF-01.4,Error Nonce Too Low Rate,0.00%,0.00%,%,LULUS,Zero rejection nonce too low
+FUN-03.1,Penolakan Transaksi Bypass RPC,100% Ditolak,100% Ditolak,%,LULUS,Keamanan guarantor enforcement
+FUN-03.2,Validasi Kriptografi ecrecover,100% Match,100% Match,%,LULUS,EIP-712 typed structured data
+FUN-03.3,Emisi Presisi Event LogSaved On-Chain,100% Emitted,1000 Events,event,LULUS,Immutable audit trail on-chain
+FUN-04.1,Latensi Kueri Profil Basis Data,< 200 ms,0.57 ms,ms,LULUS,Kueri profil PostgreSQL ultra-cepat
+FUN-04.2,Worst-Case Kueri p99,< 200 ms,1.64 ms,ms,LULUS,Margin keamanan kueri 99%
+FUN-04.3,Pembaruan Transisi Status Siklus Hidup,< 5 detik,1.2 detik,detik,LULUS,Transisi QUEUED -> SUBMITTED -> CONFIRMED
+SEC-01.1,Lapis 1 (Preventif: Proteksi Skema & Mutasi),Penolakan 100%,100% Ditolak,%,LULUS,Append-only constraint protection
+SEC-01.2,Lapis 2 (Detektif: Spot-Check Auditor RPC),100% Match,100.0% Match,%,LULUS,Integritas off-chain vs on-chain terverifikasi
+SEC-01.3,Lapis 3 (Korektif: Disaster Recovery AES-256-GCM),100% Pulih,100% Pulih,%,LULUS,Sandbox restoration zero data loss
+TOL-01,Resilient WebSocket & Connection Keep-Alive,Reconnect otomatis,Stabil,status,LULUS,Eliminasi silent drop & reconnection exponential backoff
+TOL-02,Event Router Beban RPC,Reduksi > 90%,Reduksi > 90%,%,LULUS,Isolasi jalur pemantauan Audit dan Wallet
+TOL-03,Atomic Processors (Idempotensi),Zero Duplicate Err,Zero Duplicate Err,error,LULUS,ON CONFLICT DO NOTHING / UPDATE idempoten
+TOL-04,Historical Reconciler (Gap Resolver),Zero Nonce Drift,Drift = 0,drift,LULUS,Penutupan celah nonce otomatis via empty tx EIP-155
+TOP-01,Topologi Simpul Node 1–4 (Validator QBFT),P2P Only (Isolasi),P2P Port 30301-30304,port,LULUS,Konsensus P2P terisolasi mutlak
+TOP-02,Topologi Simpul Node 5 (RPC Injeksi Transaksi),HTTP 8545 Aktif,HTTP 8545 Aktif,port,LULUS,Dedicated RPC endpoint for TX-Worker
+TOP-03,Topologi Simpul Node 6 (RPC WS Monitoring),WS 8546 Aktif,WS 8546 Aktif,port,LULUS,Dedicated WS endpoint for Indexer Engine

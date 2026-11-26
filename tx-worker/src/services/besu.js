@@ -42,13 +42,14 @@ class BesuService {
    * Mengambil nonce dari RPC saat startup. Lakukan kueri HANYA satu kali saja.
    * 
    * @param {string} address - Alamat dompet
+   * @param {string} [tag='latest'] - Tag blok ('latest', 'pending', dll)
    * @returns {Promise<number>} Current nonce
    */
-  async getTransactionCount(address) {
+  async getTransactionCount(address, tag = 'latest') {
     const payload = {
       jsonrpc: '2.0',
       method: 'eth_getTransactionCount',
-      params: [address, 'latest'],
+      params: [address, tag],
       id: new Date().getTime()
     };
 

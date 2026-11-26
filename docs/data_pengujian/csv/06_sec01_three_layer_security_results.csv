@@ -1,0 +1,4 @@
+layer_id,layer_name,attack_simulation,expected_defense,actual_result,status
+Lapis 1,Preventif (Isolasi & Append-Only),Injeksi manipulasi anomali NULL / ilegal,Ditolak tegas oleh constraint skema basis data,REJECTED_BY_SCHEMA_CONSTRAINT,LULUS
+Lapis 2,Detektif (Spot-Check Auditor Periodik),Pemeriksaan silang 100 hash DB vs event log RPC Besu,100% integritas hash identik tanpa mismatch,100/100 matched (100.0%),LULUS
+Lapis 3,Korektif (Disaster Recovery),Restorasi skema sandbox terisolasi dari backup terenkripsi,100% baris pulih tanpa kehilangan data,100% pulih (3.895 identity & 164 cache baris),LULUS

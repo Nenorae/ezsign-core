@@ -2,7 +2,7 @@
   "network": "besu",
   "chainId": 1337,
   "deployer": "0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73",
-  "deployedAt": "2026-10-15T11:45:24.006Z",
+  "deployedAt": "2026-11-25T03:25:40.500Z",
   "timelockDuration": 172800,
   "initialMaxBatchSize": 50,
   "contracts": {

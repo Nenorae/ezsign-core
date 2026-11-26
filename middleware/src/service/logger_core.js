@@ -5,6 +5,7 @@ const { ValidationFailError } = require('../utils/errors');
 const defaultEzsignApi = require('../repository/ezsign_api');
 const defaultDatabase = require('../repository/database');
 const defaultRabbitmq = require('../broker/rabbitmq');
+const STAGES = require('../../../shared/errorStages');
 
 class LoggerCoreService {
   constructor(dependencies = {}) {
@@ -32,16 +33,38 @@ class LoggerCoreService {
 
   async process(payload, context = {}) {
     const { uuid, client_type, signature, docType, metadata, timestamp } = payload;
+    const correlationId = context.correlationId || require('crypto').randomUUID();
 
     await this.ezsignApi.verifyUUID(uuid, context);
     const userHash = this.crypto.generateUserHash(uuid);
-    await this.database.saveMapping(uuid, userHash);
+
+    try {
+      await this.database.saveMapping(uuid, userHash, {
+        docType: docType || 'KTP',
+        clientType: client_type || 'web2'
+      });
+    } catch (dbErr) {
+      if (typeof this.database.saveAuditLogCache === 'function') {
+        try {
+          await this.database.saveAuditLogCache({
+            userHash,
+            correlationId,
+            status: 'FAILED',
+            clientType: client_type || 'web2',
+            errorMessage: dbErr.message,
+            errorStage: STAGES.MIDDLEWARE_DB_WRITE
+          });
+        } catch {}
+      }
+      throw dbErr;
+    }
 
     const queuedPayload = {
       userHash,
       docType: docType || 'KTP',
       timestamp: timestamp || Math.floor(Date.now() / 1000),
-      metadata: metadata || {}
+      metadata: metadata || {},
+      correlationId
     };
 
     // Field encodedData tidak lagi diperlukan pada payload antrean.
@@ -51,43 +74,84 @@ class LoggerCoreService {
 
     let targetQueue;
 
-    if (client_type === 'web2') {
-      queuedPayload.clientType = 'web2';
-      queuedPayload.signature = this.crypto.generateSimulatedSignature(userHash);
-      // K-01: Kirim ke antrean bersama yang dikonsumsi TX-Worker.
-      targetQueue = this.txQueue;
+    try {
+      if (client_type === 'web2') {
+        queuedPayload.clientType = 'web2';
+        queuedPayload.signature = this.crypto.generateSimulatedSignature(userHash);
+        // K-01: Kirim ke antrean bersama yang dikonsumsi TX-Worker.
+        targetQueue = this.txQueue;
 
-      await this.rabbitmq.publishToQueue(this.txQueue, queuedPayload, {
-        headers: {
-          correlationId: context.correlationId || '',
-          clientType: 'web2'
+        await this.rabbitmq.publishToQueue(this.txQueue, queuedPayload, {
+          correlationId,
+          headers: {
+            correlationId,
+            clientType: 'web2'
+          }
+        });
+      } else if (client_type === 'web3') {
+        if (!signature || typeof signature !== 'string' || signature.trim().length === 0) {
+          throw new ValidationFailError(
+            'Klien Web3 wajib menyertakan parameter signature kriptografis dari wallet.'
+          );
         }
-      });
-    } else if (client_type === 'web3') {
-      if (!signature || typeof signature !== 'string' || signature.trim().length === 0) {
-        throw new ValidationFailError(
-          'Klien Web3 wajib menyertakan parameter signature kriptografis dari wallet.'
-        );
+
+        queuedPayload.clientType = 'web3';
+        queuedPayload.signature = signature.trim();
+        targetQueue = this.web3Queue;
+
+        await this.rabbitmq.publishToQueue(this.web3Queue, queuedPayload, {
+          correlationId,
+          headers: {
+            correlationId,
+            clientType: 'web3'
+          }
+        });
+      } else {
+        throw new ValidationFailError(`Tipe klien "${client_type}" tidak didukung.`);
       }
-
-      queuedPayload.clientType = 'web3';
-      queuedPayload.signature = signature.trim();
-      targetQueue = this.web3Queue;
-
-      await this.rabbitmq.publishToQueue(this.web3Queue, queuedPayload, {
-        headers: {
-          correlationId: context.correlationId || '',
-          clientType: 'web3'
+    } catch (pubErr) {
+      if (typeof this.database.saveAuditLogCache === 'function') {
+        try {
+          await this.database.saveAuditLogCache({
+            userHash,
+            correlationId,
+            status: 'FAILED',
+            clientType: client_type,
+            errorMessage: pubErr.message,
+            errorStage: STAGES.MIDDLEWARE_RMQ_PUBLISH,
+            targetQueue
+          });
+        } catch (cacheErr) {
+          if (context.log && typeof context.log.warn === 'function') {
+            context.log.warn({ err: cacheErr, correlationId }, 'Gagal menyimpan status audit_log_cache saat publish error');
+          }
         }
-      });
-    } else {
-      throw new ValidationFailError(`Tipe klien "${client_type}" tidak didukung.`);
+      }
+      throw pubErr;
+    }
+
+    // M2.5: Catat ke ezsign.audit_log_cache dengan status QUEUED
+    if (typeof this.database.saveAuditLogCache === 'function') {
+      try {
+        await this.database.saveAuditLogCache({
+          userHash,
+          correlationId,
+          status: 'QUEUED',
+          clientType: client_type,
+          targetQueue
+        });
+      } catch (cacheErr) {
+        if (context.log && typeof context.log.warn === 'function') {
+          context.log.warn({ err: cacheErr, correlationId }, 'Gagal menyimpan status audit_log_cache');
+        }
+      }
     }
 
     return {
       status: 'QUEUED',
       userHash,
       clientType: client_type,
+      correlationId,
       signature: queuedPayload.signature,
       targetQueue,
       queuedAt: new Date().toISOString()

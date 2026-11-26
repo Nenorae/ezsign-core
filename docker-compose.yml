@@ -1,0 +1,103 @@
+# ==============================================================================
+# DOCKER COMPOSE TERPADU: EKOSISTEM EZSIGN × QRYPSCAN (MILESTONE 4.1)
+# ==============================================================================
+# Seluruh dependensi infrastruktur backend dalam satu konfigurasi terpadu:
+#   1. TimescaleDB (PostgreSQL 16) - Basis data terpadu (qrypscan_db)
+#   2. RabbitMQ                    - Message broker antrean asinkron
+#   3. Redis                       - State store nonce & caching
+#   4. HashiCorp Vault             - Key Management Service (KMS) & signing
+#
+# Seluruh variabel kredensial dibaca langsung dari file .env (tanpa hardcode).
+# ==============================================================================
+
+services:
+  # ----------------------------------------------------------------------------
+  # 1. DATABASE: TimescaleDB (PostgreSQL 16)
+  # ----------------------------------------------------------------------------
+  db:
+    image: timescale/timescaledb:latest-pg16
+    container_name: qrypscan_db_container
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME:-qrypscan_db}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-qrypscan_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ezsign-network
+
+  # ----------------------------------------------------------------------------
+  # 2. MESSAGE BROKER: RabbitMQ (Management UI Port 15672)
+  # ----------------------------------------------------------------------------
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: ezsign_rabbitmq
+    restart: unless-stopped
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "check_running"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ezsign-network
+
+  # ----------------------------------------------------------------------------
+  # 3. STATE STORE: Redis
+  # ----------------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: ezsign_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ezsign-network
+
+  # ----------------------------------------------------------------------------
+  # 4. KMS SIGNER: HashiCorp Vault
+  # ----------------------------------------------------------------------------
+  vault:
+    image: hashicorp/vault:1.13.3
+    container_name: ezsign_vault
+    restart: unless-stopped
+    cap_add:
+      - IPC_LOCK
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: ${VAULT_TOKEN:-root}
+      VAULT_DEV_LISTEN_ADDRESS: "0.0.0.0:8200"
+    ports:
+      - "8200:8200"
+    volumes:
+      - vault_data:/vault/file
+    networks:
+      - ezsign-network
+
+volumes:
+  postgres_data:
+  rabbitmq_data:
+  redis_data:
+  vault_data:
+
+networks:
+  ezsign-network:
+    driver: bridge

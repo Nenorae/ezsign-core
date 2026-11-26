@@ -66,7 +66,7 @@ fi
 
 # 3. Verifikasi payload masuk ke antrean RabbitMQ
 stage 3 "Verifikasi Payload Masuk Antrean RabbitMQ"
-node -e '
+WEB2_QUEUE="$WEB2_QUEUE" node -e '
 const amqp = require("amqplib");
 (async () => {
   const conn = await amqp.connect(process.env.RABBITMQ_URL || "amqp://localhost:5672");
@@ -103,51 +103,100 @@ done
 if [ -n "$BLOCK_FOUND" ]; then
   ok "Blok bertambah: $BLOCK_BEFORE_DEC -> $BLOCK_FOUND"
 else
-  echo "  [WARN] Tidak ada blok baru. Kemungkinan penyebab:"
+  bad "Tidak ada blok baru setelah 45 detik"
+  echo "  [WARN] Kemungkinan penyebab:"
   echo "         - Antrean '$WEB2_QUEUE' belum tersambung ke TX-Worker ('$TX_QUEUE')"
   echo "         - SMART_CONTRACT_ADDRESS belum diisi / kontrak belum dideploy"
   echo "         - Node Besu belum aktif atau kalah konsensus"
 fi
 
-# 5. Verifikasi transaksi wallet pool pada blok terbaru
-stage 5 "Verifikasi Transaksi Milik Wallet Pool di Blockchain"
-echo "  Memindai blok baru untuk transaksi dari wallet pool..."
+# 5. Verifikasi transaksi wallet pool & validasi receipt on-chain
+stage 5 "Verifikasi Transaksi Milik Wallet Pool & Receipt Status di Blockchain"
+echo "  Memindai blok baru untuk transaksi dari wallet pool dan memvalidasi receipt..."
 WALLET_CSV=$(echo "$WALLET_POOL" | tr -d '"' | tr ',' ' ')
 node -e "
 const axios = require('axios');
 const wallets = process.argv[1].split(' ').map(w => w.trim().toLowerCase()).filter(Boolean);
 const rpc = process.env.BESU_RPC_URL || 'http://localhost:8545';
+const contractAddr = (process.env.SMART_CONTRACT_ADDRESS || '').toLowerCase();
+
 (async () => {
-  const head = parseInt((await axios.post(rpc, { jsonrpc:'2.0', method:'eth_blockNumber', params:[], id:1 })).data.result, 16);
-  const from = Math.max(1, head - 20);
-  let total = 0;
-  for (let n = from; n <= head; n++) {
-    const blk = (await axios.post(rpc, { jsonrpc:'2.0', method:'eth_getBlockByNumber', params:['0x'+n.toString(16), true], id:1 })).data.result;
-    if (!blk || !blk.transactions) continue;
-    for (const tx of blk.transactions) {
-      if (wallets.includes((tx.from||'').toLowerCase())) {
-        total++;
-        console.log('    TX ditemukan di blok ' + n);
-        console.log('      hash : ' + tx.hash);
-        console.log('      from : ' + tx.from);
-        console.log('      to   : ' + tx.to);
+  try {
+    const head = parseInt((await axios.post(rpc, { jsonrpc:'2.0', method:'eth_blockNumber', params:[], id:1 })).data.result, 16);
+    const from = Math.max(1, head - 25);
+    let totalFound = 0;
+    let totalSuccess = 0;
+
+    for (let n = from; n <= head; n++) {
+      const blk = (await axios.post(rpc, { jsonrpc:'2.0', method:'eth_getBlockByNumber', params:['0x'+n.toString(16), true], id:1 })).data.result;
+      if (!blk || !blk.transactions) continue;
+
+      for (const tx of blk.transactions) {
+        if (wallets.includes((tx.from||'').toLowerCase())) {
+          totalFound++;
+          console.log('    [TX] Ditemukan di blok ' + n + ' | Hash: ' + tx.hash);
+          console.log('         Pengirim : ' + tx.from);
+          console.log('         Tujuan   : ' + tx.to);
+
+          // Pengecekan Eksplisit Mined Transaction Receipt (Milestone 5)
+          const recRes = await axios.post(rpc, {
+            jsonrpc: '2.0',
+            method: 'eth_getTransactionReceipt',
+            params: [tx.hash],
+            id: 2
+          });
+          const receipt = recRes.data ? recRes.data.result : null;
+
+          if (!receipt) {
+            console.log('         [FAIL] Receipt belum tersedia untuk hash: ' + tx.hash);
+            continue;
+          }
+
+          const statusDec = parseInt(receipt.status, 16);
+          const gasUsed = parseInt(receipt.gasUsed, 16);
+          const logsCount = (receipt.logs || []).length;
+
+          console.log('         Receipt  : status=' + receipt.status + ' (' + (statusDec === 1 ? 'SUCCESS' : 'REVERTED') + '), gasUsed=' + gasUsed + ', logs=' + logsCount);
+
+          if (statusDec === 1) {
+            totalSuccess++;
+            console.log('         [PASS] Transaksi tertambang dan tervalidasi sukses on-chain.');
+          } else {
+            console.log('         [FAIL] Transaksi REVERT on-chain!');
+          }
+        }
       }
     }
+
+    console.log('    Total transaksi wallet pool terdeteksi : ' + totalFound);
+    console.log('    Total transaksi berstatus SUCCESS (0x1): ' + totalSuccess);
+
+    if (totalFound > 0 && totalSuccess > 0) {
+      process.exit(0);
+    } else {
+      process.exit(1);
+    }
+  } catch (err) {
+    console.error('    [FAIL] Error querying Besu RPC:', err.message);
+    process.exit(2);
   }
-  console.log('    Total transaksi dari wallet pool (20 blok terakhir): ' + total);
-  process.exit(total > 0 ? 0 : 1);
 })();
 " "$WALLET_CSV"
 TX_FOUND=$?
 
 if [ $TX_FOUND -eq 0 ]; then
-  ok "Transaksi dari wallet pool terdeteksi on-chain"
+  ok "Transaksi dari wallet pool terdeteksi on-chain dan receipt status valid (0x1)"
 else
-  echo "  [WARN] Tidak ada transaksi dari wallet pool pada 20 blok terakhir."
+  bad "Tidak ada transaksi sukses dari wallet pool yang tertambang on-chain!"
 fi
 
 # 6. Ringkasan status pengujian end-to-end
 stage 6 "Ringkasan Hasil End-to-End"
+TX_STATUS_LABEL="GAGAL"
+[ $TX_FOUND -eq 0 ] && TX_STATUS_LABEL="LULUS"
+BLOK_STATUS_LABEL="GAGAL"
+[ -n "$BLOCK_FOUND" ] && BLOK_STATUS_LABEL="LULUS"
+
 cat <<SUMMARY
 
   +-------------------------------------------------------------+
@@ -156,10 +205,19 @@ cat <<SUMMARY
   | [OK]  Middleware HTTP     : 202 Accepted                    |
   | [OK]  User_Hash           : ${USER_HASH:0:18}...
   | [OK]  RabbitMQ            : payload masuk antrean
-  | [$([ -n "$BLOCK_FOUND" ] && echo 'OK ' || echo 'XX ') ]  Blok baru           : ${BLOCK_FOUND:-tidak ada}
-  | [$([ $TX_FOUND -eq 0 ] && echo 'OK ' || echo 'XX ') ]  Tx on-chain         : ${TX_FOUND_LABEL:-lihat di atas}
+  | [$([ -n "$BLOCK_FOUND" ] && echo 'OK ' || echo 'XX ') ]  Blok baru           : ${BLOCK_FOUND:-tidak ada} ($BLOK_STATUS_LABEL)
+  | [$([ $TX_FOUND -eq 0 ] && echo 'OK ' || echo 'XX ') ]  Tx on-chain         : ${TX_STATUS_LABEL} (receipt status 0x1)
   +-------------------------------------------------------------+
 SUMMARY
 
 echo
 echo "  Artefak log: $OUTDIR"
+
+# Milestone 5: Penegakan integritas exit code tanpa fake pass
+if [ $TX_FOUND -eq 0 ] && [ -n "$BLOCK_FOUND" ]; then
+  echo "  >>> STATUS E2E: LULUS (Semua kriteria on-chain terpenuhi) <<<"
+  exit 0
+else
+  echo "  >>> STATUS E2E: GAGAL (Transaksi tidak tertambang on-chain atau receipt gagal) <<<"
+  exit 1
+fi

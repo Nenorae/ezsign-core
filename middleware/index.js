@@ -1,5 +1,23 @@
 'use strict';
 
+const path = require('path');
+const fs = require('fs');
+const dotenv = require('dotenv');
+
+// Memastikan .env selalu termuat dengan path absolut relatif ke direktori middleware/
+const envCandidates = [
+  process.env.DOTENV_CONFIG_PATH,
+  path.resolve(__dirname, '../.env'),
+  path.resolve(process.cwd(), '.env')
+].filter(Boolean);
+
+for (const envPath of envCandidates) {
+  if (fs.existsSync(envPath)) {
+    dotenv.config({ path: envPath, quiet: true });
+    break;
+  }
+}
+
 const { config, logger } = require('./src/utils/config');
 const { RabbitMQBroker } = require('./src/broker/rabbitmq');
 const { DatabaseRepository } = require('./src/repository/database');
@@ -26,7 +44,11 @@ async function main() {
 
   const database = new DatabaseRepository({
     connectionString: config.db.connectionString,
-    client: config.db.client
+    host: config.db.host,
+    port: config.db.port,
+    user: config.db.user,
+    password: config.db.password,
+    database: config.db.database
   });
 
   try {

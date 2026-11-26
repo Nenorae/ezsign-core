@@ -34,7 +34,10 @@ _load_env() {
       '<'*'>') val="" ;;
     esac
 
-    export "$key=$val"
+    # Jangan menimpa variabel yang sudah didefinisikan dari luar (dukung env override)
+    if [ -z "${!key+x}" ]; then
+      export "$key=$val"
+    fi
   done < "$env_file"
 }
 

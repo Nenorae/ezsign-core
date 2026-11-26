@@ -5,6 +5,7 @@
 // - Menyimpan status awal tersebut ke Redis sebelum mulai mendengarkan antrean.
 // - Menjalankan cron job dan consumer setelah kalibrasi selesai.
 
+const { ethers } = require('ethers');
 const config = require('./config');
 const walletManager = require('./core/walletManager');
 const txBuilder = require('./core/txBuilder');
@@ -14,6 +15,39 @@ const besuService = require('./services/besu');
 const redisService = require('./services/redis');
 const vaultService = require('./services/vault');
 const rabbitmqService = require('./services/rabbitmq');
+const dbService = require('./services/db');
+const STAGES = require('../../shared/errorStages');
+
+const HEARTBEAT_KEY = 'ezsign:worker:heartbeat';
+const HEARTBEAT_TTL = 15; // detik
+const HEARTBEAT_INTERVAL = 5000; // ms
+let heartbeatTimer = null;
+
+async function sendHeartbeat() {
+  try {
+    await redisService.connect();
+    await redisService.client.setEx(
+      HEARTBEAT_KEY,
+      HEARTBEAT_TTL,
+      new Date().toISOString()
+    );
+  } catch (err) {
+    console.warn('[Heartbeat] Failed to write heartbeat:', err.message);
+  }
+}
+
+async function handleShutdown() {
+  if (heartbeatTimer) clearInterval(heartbeatTimer);
+  try {
+    if (redisService.client && redisService.client.isOpen) {
+      await redisService.client.del(HEARTBEAT_KEY);
+    }
+  } catch {}
+  process.exit(0);
+}
+
+process.on('SIGINT', handleShutdown);
+process.on('SIGTERM', handleShutdown);
 
 /**
  * Langkah 4.2: Sinkronisasi Nonce Redis Saat Startup
@@ -45,8 +79,10 @@ async function initializeNonceState() {
 
   for (const walletAddress of pool) {
     try {
-      // Kueri ke RPC Besu satu kali saja pada saat startup
-      const rpcNonce = await besuService.getTransactionCount(walletAddress);
+      // Kueri ke RPC Besu satu kali saja pada saat startup (prioritaskan pending jika ada tx di mempool)
+      const pendingNonce = await besuService.getTransactionCount(walletAddress, 'pending');
+      const latestNonce = await besuService.getTransactionCount(walletAddress, 'latest');
+      const rpcNonce = pendingNonce >= latestNonce ? pendingNonce : latestNonce;
 
       // Simpan ke Redis (Key: ezsign:wallet_nonces, Field: Address, Value: Nonce)
       await redisService.setNonce(walletAddress, rpcNonce);
@@ -64,59 +100,230 @@ async function initializeNonceState() {
  * Mengolah pesan satu per satu (Strict FIFO)
  */
 async function processMessage(msg, content) {
+  let selectedWallet = null;
+  let assignedNonce = null;
+  let nonceIncremented = false;
+  let currentStage = STAGES.WORKER_ABI_ENCODE;
+
   try {
     // Kita gunakan deliveryTag dari RabbitMQ sebagai messageIndex
     // karena angkanya inkremental sekuensial.
     const messageIndex = msg.fields.deliveryTag;
 
-    // M-01: Validasi field audit minimum yang diterbitkan Middleware.
-    // TX-Worker TIDAK lagi mengekspektasikan `encodedData` dari pengirim;
-    // calldata ABI dirakit sendiri dari data audit mentah.
-    const { userHash, docType, signature, timestamp } = content || {};
-    if (!userHash || !signature) {
+    // M-01 & M4.4: Validasi field audit minimum yang diterbitkan Middleware / klien Web2 & Web3.
+    // Menyelaraskan format payload baik camelCase maupun snake_case.
+    const {
+      userHash: rawUserHash,
+      user_hash,
+      docType: rawDocType,
+      doc_type,
+      signature: rawSignature,
+      clientSignature,
+      userSignature,
+      sig,
+      timestamp: rawTimestamp,
+      issuedAt,
+      clientType: rawClientType,
+      client_type,
+      metadata,
+      dataHash: incomingDataHash,
+      documentHash,
+      data_hash,
+      nonce: incomingNonce
+    } = content || {};
+
+    const userHash = rawUserHash || user_hash;
+    const clientSig = rawSignature || clientSignature || userSignature || sig;
+    const clientType = (
+      rawClientType ||
+      client_type ||
+      msg?.properties?.headers?.clientType ||
+      'web2'
+    ).toLowerCase();
+    const docType = rawDocType || doc_type || 'KTP';
+    const timestamp = rawTimestamp || issuedAt || Math.floor(Date.now() / 1000);
+
+    if (!userHash || !clientSig) {
       throw new Error(
         'Message content missing required audit fields (userHash, signature)'
       );
     }
 
-    // M-02: Rakit calldata ABI dari data audit (delegasi ke modul abiEncoder).
-    const encodedData = abiEncoder.encodeLogSaved(
-      userHash,
-      docType || 'KTP',
-      timestamp || 0
+    const queueSource =
+      msg.fields?.routingKey ||
+      (clientType === 'web3' ? 'web3_ready_queue' : 'web2_pending_signature_queue');
+    console.log(
+      `[Worker] Processing ${clientType.toUpperCase()} message from '${queueSource}' (deliveryTag: ${messageIndex}, userHash: ${userHash.slice(0, 10)}...)...`
     );
 
+    // M2.5 & M4.4: Hitung dataHash dari konten dokumen/metadata
+    const docData = {
+      userHash,
+      docType,
+      timestamp,
+      metadata: metadata || {}
+    };
+    const dataHash =
+      incomingDataHash ||
+      documentHash ||
+      data_hash ||
+      ethers.keccak256(ethers.toUtf8Bytes(JSON.stringify(docData)));
+
+    // Nonce anti-replay on-chain untuk smart contract (berbeda dari nonce EVM akun di Redis)
+    const onChainNonce =
+      incomingNonce !== undefined
+        ? incomingNonce
+        : BigInt(Date.now()) * 1000n + BigInt(messageIndex % 1000);
+    const expiryTimestamp = Math.floor(Date.now() / 1000) + 3600; // valid 1 jam ke depan
+
+    // M2.1-M2.3 & M4.4: Rakit calldata recordVerification dengan dual signature EIP-712
+    const encodedData = await abiEncoder.encodeRecordVerification({
+      userHash,
+      dataHash,
+      nonce: onChainNonce,
+      expiryTimestamp,
+      guarantorAddress: config.abi.GUARANTOR_ADDRESS,
+      clientSignature: clientSig,
+      chainId: config.besu.chainId,
+      contractAddress: config.tx.smartContractAddress
+    });
+
     // Langkah 2: Round-Robin Wallet Selection
-    const selectedWallet = walletManager.selectWallet(messageIndex);
+    selectedWallet = walletManager.selectWallet(messageIndex);
 
     // Langkah 3: Atomic Nonce Fetching
-    const assignedNonce = await redisService.getAndIncrementNonce(selectedWallet);
+    currentStage = STAGES.WORKER_REDIS_NONCE;
+    assignedNonce = await redisService.getAndIncrementNonce(selectedWallet);
+    nonceIncremented = true;
 
     // Langkah 4: Perakitan Transaksi Unsigned
     const unsignedTx = txBuilder.buildUnsignedTx(assignedNonce, encodedData);
 
     // Langkah 5: Delegasi Penandatanganan KMS
+    currentStage = STAGES.WORKER_VAULT_SIGN;
     const signedRawTx = await vaultService.signTransaction(selectedWallet, unsignedTx);
 
     // Langkah 6: Injeksi ke Jaringan
+    currentStage = STAGES.WORKER_BESU_RPC;
     const txHash = await besuService.sendRawTransaction(signedRawTx);
 
-    console.log(`[Worker] Tx Injected! Hash: ${txHash}, Wallet: ${selectedWallet}, Nonce: ${assignedNonce}`);
+    console.log(
+      `[Worker] Tx Injected! Hash: ${txHash}, ClientType: ${clientType}, Wallet: ${selectedWallet}, Nonce: ${assignedNonce}`
+    );
+
+    // M3.1: Perbarui status antrean di ezsign.audit_log_cache ke SUBMITTED
+    const correlationId =
+      content?.correlationId ||
+      content?.correlation_id ||
+      msg?.properties?.correlationId ||
+      msg?.properties?.headers?.correlationId;
+
+    await dbService.updateStatusSubmitted({
+      correlationId,
+      userHash,
+      txHash
+    });
 
     // Langkah 7: ACK, Timeout, dan DLQ (Kondisi Sukses)
     rabbitmqService.ack(msg);
   } catch (error) {
     console.error('[Worker] Error processing message:', error.message);
+
+    // Tentukan errorStage secara presisi berdasarkan posisi pipeline dan pesan error
+    let errorStage = currentStage || STAGES.WORKER_BESU_RPC;
+    const errMsg = (error.message || '').toLowerCase();
+    if (
+      errMsg.includes('audit fields') ||
+      errMsg.includes('missing required') ||
+      errMsg.includes('encode') ||
+      errMsg.includes('abi') ||
+      errMsg.includes('calldata') ||
+      currentStage === STAGES.WORKER_ABI_ENCODE
+    ) {
+      errorStage = STAGES.WORKER_ABI_ENCODE;
+    } else if (
+      errMsg.includes('vault') ||
+      errMsg.includes('kms') ||
+      errMsg.includes('sealed') ||
+      errMsg.includes('8200') ||
+      errMsg.includes('sign-tx') ||
+      errMsg.includes('signtransaction') ||
+      currentStage === STAGES.WORKER_VAULT_SIGN
+    ) {
+      errorStage = STAGES.WORKER_VAULT_SIGN;
+    } else if (
+      errMsg.includes('redis') ||
+      errMsg.includes('nonce') ||
+      currentStage === STAGES.WORKER_REDIS_NONCE
+    ) {
+      errorStage = STAGES.WORKER_REDIS_NONCE;
+    } else if (
+      errMsg.includes('besu') ||
+      errMsg.includes('rpc') ||
+      errMsg.includes('revert') ||
+      errMsg.includes('8545') ||
+      currentStage === STAGES.WORKER_BESU_RPC
+    ) {
+      errorStage = STAGES.WORKER_BESU_RPC;
+    }
+
+    // M3.1: Catat kegagalan ke ezsign.audit_log_cache
+    try {
+      const correlationId =
+        content?.correlationId ||
+        content?.correlation_id ||
+        msg?.properties?.correlationId ||
+        msg?.properties?.headers?.correlationId;
+      const userHash = content?.userHash || content?.user_hash;
+
+      await dbService.updateStatusFailed({
+        correlationId,
+        userHash,
+        errorMessage: error.message,
+        errorStage
+      });
+    } catch {
+      // Ignored
+    }
     
     // Analisis Langkah 7: ACK, Timeout, dan DLQ
-    if (error.message.toLowerCase().includes('timeout') || error.message.includes('ECONNABORTED')) {
+    const errCode = (error.code || '').toUpperCase();
+    const isTimeout =
+      errMsg.includes('timeout') ||
+      errMsg.includes('timedout') ||
+      errMsg.includes('timed out') ||
+      errMsg.includes('etimedout') ||
+      errMsg.includes('econnaborted') ||
+      errCode === 'ETIMEDOUT' ||
+      errCode === 'ECONNABORTED';
+
+    if (isTimeout) {
       // Jika respons timeout, tetap ACK pesan dan asumsikan transaksi tertunda di mempool. 
       // Jangan mengurangi nonce di Redis.
       console.log('[Worker] Timeout detected, assuming pending in mempool. ACKing message.');
       rabbitmqService.ack(msg);
     } else {
-      // Jika respons gagal mutlak (misalnya reverted/invalid data), 
-      // ACK pesan dan masukkan ke log/Dead Letter Queue untuk audit.
+      // M3.3: Jika respons gagal mutlak (misalnya reverted/invalid data/RPC reject),
+      // rollback nonce di Redis jika sudah sempat di-increment agar tidak terjadi nonce drift.
+      if (nonceIncremented && selectedWallet) {
+        try {
+          const errMsg = (error.message || '').toLowerCase();
+          if (errMsg.includes('nonce too low') || errMsg.includes('too distant')) {
+            const pendingNonce = await besuService.getTransactionCount(selectedWallet, 'pending');
+            const latestNonce = await besuService.getTransactionCount(selectedWallet, 'latest');
+            const targetNonce = pendingNonce >= latestNonce ? pendingNonce : latestNonce;
+            await redisService.setNonce(selectedWallet, targetNonce);
+            console.warn(`[Worker] Nonce desync detected (${error.message}). Resynced wallet ${selectedWallet} to on-chain target nonce ${targetNonce}`);
+          } else {
+            const rolledBackNonce = await redisService.decrementNonce(selectedWallet);
+            console.log(`[Worker] Atomic Rollback: Nonce for wallet ${selectedWallet} rolled back to ${rolledBackNonce}`);
+          }
+        } catch (rollbackError) {
+          console.error(`[Worker] Failed to rollback nonce for wallet ${selectedWallet}:`, rollbackError.message);
+        }
+      }
+
+      // Masukkan ke log/Dead Letter Queue untuk audit.
       // RabbitMQ nack(false) mengirimnya ke DLQ (jika terkonfigurasi pada queue).
       console.log('[Worker] Absolute failure, NACKing message to DLQ.');
       rabbitmqService.nack(msg, false); 
@@ -135,9 +342,15 @@ async function startWorker() {
     // 2. Mulai Gap Resolver Cron (Langkah 6)
     gapResolver.start();
 
-    // 3. Mulai Consume pesan dari RabbitMQ (Langkah 1)
-    console.log(`[Worker] Connecting and listening to ${config.rabbitmq.queueName} (Strict FIFO)...`);
-    await rabbitmqService.consume(processMessage);
+    // Heartbeat Loop (sisipkan setelah gapResolver.start())
+    await sendHeartbeat();
+    heartbeatTimer = setInterval(sendHeartbeat, HEARTBEAT_INTERVAL);
+    console.log(`[Worker] Heartbeat active -> Redis key '${HEARTBEAT_KEY}' (TTL ${HEARTBEAT_TTL}s)`);
+
+    // 3. Mulai Consume pesan dari seluruh antrean RabbitMQ (M4.3 Multi-Queue)
+    const queues = config.rabbitmq.queues || [config.rabbitmq.queueName];
+    console.log(`[Worker] Listening to queues: ${queues.join(', ')} (Strict FIFO)...`);
+    await rabbitmqService.consumeMultiple(queues, processMessage);
     
   } catch (error) {
     console.error('[Worker] Fatal error during startup:', error);
@@ -145,4 +358,12 @@ async function startWorker() {
   }
 }
 
-startWorker();
+if (require.main === module) {
+  startWorker();
+}
+
+module.exports = {
+  initializeNonceState,
+  processMessage,
+  startWorker
+};

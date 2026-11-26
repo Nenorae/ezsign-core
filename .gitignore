@@ -4,6 +4,8 @@
 .env
 .env.*
 !.env.example
+.vault-credentials.json
+vault-data/
 
 # ==============================================================================
 # Dependencies
@@ -23,6 +25,11 @@ test-e2e-run.log
 tx-worker.log
 middleware.log
 vault.log
+LOG_SIMULASI_VERIFIKASI_WEB2_WEB3_POST_FIX.txt
+test-e2e/HASIL_PENGUJIAN_*.txt
+backups/
+*.enc
+*.meta.json
 
 # ==============================================================================
 # Binary & Downloaded Archives
@@ -30,6 +37,9 @@ vault.log
 *.zip
 *.tar.gz
 *.tgz
+*.pdf
+data_hasil_uji_csv/
+visualisasi_hasil_uji/
 SHA256SUM
 vault-ethereum_0.3.0_linux_amd64.zip
 

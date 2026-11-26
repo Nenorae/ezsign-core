@@ -39,7 +39,7 @@ fi
 
 # 3. Cek ketersediaan antrean RabbitMQ
 head "3. Memeriksa RabbitMQ Broker & Antrean"
-node -e '
+RMQ_RES=$(node -e '
 const amqp = require("amqplib");
 (async () => {
   try {
@@ -57,11 +57,20 @@ const amqp = require("amqplib");
       }
     }
     await conn.close();
+    process.exit(0);
   } catch (e) {
-    console.log("  [FAIL] Tidak dapat terhubung ke RabbitMQ:", e.message);
+    console.error("  [FAIL] Tidak dapat terhubung ke RabbitMQ:", e.message);
+    process.exit(1);
   }
 })();
-' 2>/dev/null
+' 2>&1)
+RMQ_CODE=$?
+echo "$RMQ_RES"
+if [ $RMQ_CODE -eq 0 ]; then
+  ok "Koneksi broker RabbitMQ aktif"
+else
+  bad "Tidak dapat terhubung ke broker RabbitMQ"
+fi
 
 # 4. Cek state store Redis
 head "4. Memeriksa Redis State Store"
@@ -117,5 +126,10 @@ fi
 head "RINGKASAN"
 echo "  Total PASS : $PASS"
 echo "  Total FAIL : $FAIL"
-[ "$FAIL" -eq 0 ] && echo "  Status     : SIAP UNTUK PENGUJIAN" || echo "  Status     : PRASYARAT BELUM LENGKAP"
-exit 0
+if [ "$FAIL" -eq 0 ]; then
+  echo "  Status     : SIAP UNTUK PENGUJIAN"
+  exit 0
+else
+  echo "  Status     : PRASYARAT BELUM LENGKAP"
+  exit 1
+fi

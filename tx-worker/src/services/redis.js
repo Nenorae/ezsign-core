@@ -27,15 +27,40 @@ class RedisService {
    */
   async getAndIncrementNonce(walletAddress) {
     await this.connect();
+    const addr = (walletAddress || '').trim();
     
     // CURRENT_NONCE = HINCRBY ezsign:wallet_nonces SELECTED_WALLET 1
-    const currentNonceStr = await this.client.hIncrBy(this.hashKey, walletAddress, 1);
+    const currentNonceStr = await this.client.hIncrBy(this.hashKey, addr, 1);
     const currentNonce = parseInt(currentNonceStr, 10);
     
     // ASSIGNED_NONCE = CURRENT_NONCE - 1
     const assignedNonce = currentNonce - 1;
     
     return assignedNonce;
+  }
+
+  /**
+   * M3.2: Langkah Rollback Nonce Atomik (HINCRBY key field -1)
+   * Mengurangi nonce di Redis secara atomik saat terjadi kegagalan mutlak
+   * untuk mengeliminasi nonce drift.
+   * 
+   * @param {string} walletAddress - Alamat dompet
+   * @returns {Promise<number>} Nilai nonce setelah rollback
+   */
+  async decrementNonce(walletAddress) {
+    await this.connect();
+    const addr = (walletAddress || '').trim();
+    
+    const newNonceStr = await this.client.hIncrBy(this.hashKey, addr, -1);
+    let newNonce = parseInt(newNonceStr, 10);
+    
+    // Guard: Nonce Ethereum tidak boleh negatif
+    if (newNonce < 0) {
+      await this.client.hSet(this.hashKey, addr, 0);
+      newNonce = 0;
+    }
+    
+    return newNonce;
   }
 
   /**
@@ -47,7 +72,8 @@ class RedisService {
    */
   async getNonce(walletAddress) {
     await this.connect();
-    const nonce = await this.client.hGet(this.hashKey, walletAddress);
+    const addr = (walletAddress || '').trim();
+    const nonce = await this.client.hGet(this.hashKey, addr);
     return nonce ? parseInt(nonce, 10) : 0;
   }
 
@@ -59,8 +85,9 @@ class RedisService {
    */
   async setNonce(walletAddress, rpcNonce) {
     await this.connect();
+    const addr = (walletAddress || '').trim();
     // Simpan ke Redis dengan tipe struktur Hash, Field: Address, Value: Nonce
-    await this.client.hSet(this.hashKey, walletAddress, rpcNonce);
+    await this.client.hSet(this.hashKey, addr, rpcNonce);
   }
 
   /**
@@ -82,7 +109,17 @@ class RedisService {
    */
   async removeNonce(walletAddress) {
     await this.connect();
-    return await this.client.hDel(this.hashKey, walletAddress);
+    const addr = (walletAddress || '').trim();
+    return await this.client.hDel(this.hashKey, addr);
+  }
+
+  /**
+   * Menutup koneksi Redis secara bersih
+   */
+  async disconnect() {
+    if (this.client && this.client.isOpen) {
+      await this.client.quit();
+    }
   }
 }
 
