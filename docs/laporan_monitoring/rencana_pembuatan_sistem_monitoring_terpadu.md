@@ -231,10 +231,10 @@ Alih-alih membuat aplikasi web baru yang menambah beban koneksi ke PostgreSQL, h
    **Catatan RedisService**: File `tx-worker/src/services/redis.js` sudah mengekspos `this.client` (instance `redis` createClient). Method `setEx` tersedia karena menggunakan library `redis` v4+. Tidak perlu menambah method baru di class `RedisService`.
 
 #### Kriteria Penerimaan (*Definition of Done*):
-- [ ] Kolom `error_stage` dan `updated_at` tersedia di `ezsign.audit_log_cache` (verifikasi: `docker exec qrypscan_db_container psql -U postgres -d qrypscan_db -c "\d ezsign.audit_log_cache"`).
-- [ ] Simulasi mematikan Vault saat transaksi dikirim menghasilkan baris berstatus `FAILED` dengan `error_stage = 'WORKER_VAULT_SIGN'` dan pesan error yang jelas di database.
-- [ ] Setiap transisi status (`QUEUED` → `SUBMITTED` → `CONFIRMED` dan `FAILED`) memperbarui kolom `updated_at`.
-- [ ] Key `ezsign:worker:heartbeat` muncul di Redis saat `tx-worker` menyala (`redis-cli GET ezsign:worker:heartbeat`) dan otomatis hilang maksimal 15 detik setelah `tx-worker` dimatikan.
+- [x] Kolom `error_stage` dan `updated_at` tersedia di `ezsign.audit_log_cache` (verifikasi: `docker exec qrypscan_db_container psql -U postgres -d qrypscan_db -c "\d ezsign.audit_log_cache"`).
+- [x] Simulasi mematikan Vault saat transaksi dikirim menghasilkan baris berstatus `FAILED` dengan `error_stage = 'WORKER_VAULT_SIGN'` dan pesan error yang jelas di database.
+- [x] Setiap transisi status (`QUEUED` → `SUBMITTED` → `CONFIRMED` dan `FAILED`) memperbarui kolom `updated_at`.
+- [x] Key `ezsign:worker:heartbeat` muncul di Redis saat `tx-worker` menyala (`redis-cli GET ezsign:worker:heartbeat`) dan otomatis hilang maksimal 15 detik setelah `tx-worker` dimatikan.
 
 ---
 
@@ -508,10 +508,10 @@ Alih-alih membuat aplikasi web baru yang menambah beban koneksi ke PostgreSQL, h
    ```
 
 #### Kriteria Penerimaan (*Definition of Done*):
-- [ ] Query `systemHealth` selalu merespons di bawah 2.5 detik meskipun 1 atau lebih layanan sedang mati total (dibuktikan dengan `time curl -s http://localhost:4000/graphql -H 'Content-Type: application/json' -d '{"query":"{systemHealth{besu{status}vault{status}}}"}'`).
-- [ ] Pemanggilan `systemHealth` berulang kali dalam rentang 4 detik hanya mengeksekusi 1 kali *probe* ke layanan eksternal (dibuktikan dari log atau field `cached: true` pada response).
-- [ ] Query `pipelineMonitor` mengembalikan daftar transaksi lengkap beserta `errorStage`, `errorMessage`, `durationMs`, dan `isStuck`.
-- [ ] Query `pipelineSummary` mengembalikan hitungan akurat per status termasuk `stuck`.
+- [x] Query `systemHealth` selalu merespons di bawah 2.5 detik meskipun 1 atau lebih layanan sedang mati total (dibuktikan dengan `time curl -s http://localhost:4000/graphql -H 'Content-Type: application/json' -d '{"query":"{systemHealth{besu{status}vault{status}}}"}'`).
+- [x] Pemanggilan `systemHealth` berulang kali dalam rentang 4 detik hanya mengeksekusi 1 kali *probe* ke layanan eksternal (dibuktikan dari log atau field `cached: true` pada response).
+- [x] Query `pipelineMonitor` mengembalikan daftar transaksi lengkap beserta `errorStage`, `errorMessage`, `durationMs`, dan `isStuck`.
+- [x] Query `pipelineSummary` mengembalikan hitungan akurat per status termasuk `stuck`.
 
 ---
 
@@ -753,11 +753,11 @@ Alih-alih membuat aplikasi web baru yang menambah beban koneksi ke PostgreSQL, h
    ```
 
 #### Kriteria Penerimaan (*Definition of Done*):
-- [ ] Seluruh status 6 layanan dan alur transaksi dapat dipantau dalam **1 tab browser** tanpa perlu membuka terminal.
-- [ ] Saat transaksi dikirim dari Qrypta/Postman, perpindahan visual *stepper* dari `QUEUED` $\rightarrow$ `SUBMITTED` $\rightarrow$ `CONFIRMED` terlihat langsung di layar dalam jeda maksimal 4 detik.
-- [ ] Fitur Pause/Resume berjalan lancar untuk keperluan presentasi.
-- [ ] Error Inspector menampilkan `error_stage`, `error_message`, dan saran aksi yang relevan untuk setiap kegagalan.
-- [ ] Halaman responsive dan terbaca jelas di tampilan proyektor (dark mode, kontras tinggi).
+- [x] Seluruh status 6 layanan dan alur transaksi dapat dipantau dalam **1 tab browser** tanpa perlu membuka terminal.
+- [x] Saat transaksi dikirim dari Qrypta/Postman, perpindahan visual *stepper* dari `QUEUED` $\rightarrow$ `SUBMITTED` $\rightarrow$ `CONFIRMED` terlihat langsung di layar dalam jeda maksimal 4 detik.
+- [x] Fitur Pause/Resume berjalan lancar untuk keperluan presentasi.
+- [x] Error Inspector menampilkan `error_stage`, `error_message`, dan saran aksi yang relevan untuk setiap kegagalan.
+- [x] Halaman responsive dan terbaca jelas di tampilan proyektor (dark mode, kontras tinggi).
 
 ---
 
@@ -849,10 +849,10 @@ Alih-alih membuat aplikasi web baru yang menambah beban koneksi ke PostgreSQL, h
    **Hasil yang diharapkan:** Jumlah koneksi aktif stabil dan tidak melebihi anggaran pool (tetap di bawah 50 koneksi). Idealnya nol penambahan koneksi baru karena `systemHealth` menggunakan pool eksisting dan probe Redis/RabbitMQ menggunakan koneksi ephemeral yang langsung ditutup.
 
 #### Kriteria Penerimaan (*Definition of Done*):
-- [ ] Seluruh 4 skenario kegagalan terdeteksi secara akurat di UI tanpa perlu membuka log terminal.
-- [ ] Tidak terjadi *connection leak* atau lonjakan CPU/RAM berlebih pada `qrypscan/api` dan PostgreSQL.
-- [ ] Halaman `/monitor` memiliki waktu respon ≤ 2.5 detik bahkan saat 2+ layanan DOWN (dibuktikan dengan Network tab di browser DevTools).
-- [ ] Screenshot/rekaman layar setiap skenario disimpan untuk dokumentasi Bab 4.
+- [x] Seluruh 4 skenario kegagalan terdeteksi secara akurat di UI tanpa perlu membuka log terminal.
+- [x] Tidak terjadi *connection leak* atau lonjakan CPU/RAM berlebih pada `qrypscan/api` dan PostgreSQL.
+- [x] Halaman `/monitor` memiliki waktu respon ≤ 2.5 detik bahkan saat 2+ layanan DOWN (dibuktikan dengan Network tab di browser DevTools).
+- [x] Screenshot/rekaman layar setiap skenario disimpan untuk dokumentasi Bab 4.
 
 ---
 
