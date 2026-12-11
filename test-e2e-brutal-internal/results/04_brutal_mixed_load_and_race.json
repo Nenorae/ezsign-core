@@ -1,0 +1,77 @@
+{
+  "suite": "FASE_1_04_BRUTAL_MIXED_LOAD_AND_RACE",
+  "startedAt": "2026-12-11T03:45:48.569Z",
+  "finishedAt": "2026-12-11T03:54:11.095Z",
+  "passed": 5,
+  "failed": 3,
+  "total": 8,
+  "overallStatus": "GAGAL",
+  "metrics": {
+    "gapResolverEmptyTxInjections": 46,
+    "confirmedValidCount": 954,
+    "stuckSubmittedCount": 46,
+    "concurrency": 60,
+    "httpDispatchDurationMs": 8233,
+    "totalEndToEndMs": 494642,
+    "throughputHttpReqPerSec": 124.5,
+    "throughputOnChainTxPerSec": 2.02,
+    "web2HttpLatencyMs": {
+      "min": 52.74,
+      "avg": 213.36,
+      "p50": 176.25,
+      "p95": 439.13,
+      "p99": 864.58,
+      "max": 867.91
+    },
+    "web3ChallengeSignVerifyLatencyMs": {
+      "min": 187.41,
+      "avg": 725.96,
+      "p50": 609.06,
+      "p95": 1456.45,
+      "p99": 1877.6,
+      "max": 1923.08
+    }
+  },
+  "checks": [
+    {
+      "name": "1.000/1.000 request valid (500 Web2 + 500 Web3) diterima HTTP 202",
+      "passed": true,
+      "detail": "web2=500/500, web3=500/500"
+    },
+    {
+      "name": "25/25 racun HTTP di tengah beban ditolak 4xx",
+      "passed": true,
+      "detail": "25/25"
+    },
+    {
+      "name": "1.000/1.000 transaksi valid berstatus CONFIRMED di ezsign.audit_log_cache",
+      "passed": false,
+      "detail": "confirmed=954/1000, submittedStuck=46, rpcTxNullSample=46/46"
+    },
+    {
+      "name": "1.000/1.000 transaksi valid mined status === 0x1 di Besu",
+      "passed": false,
+      "detail": "954/1000"
+    },
+    {
+      "name": "Audit kriptografi 25/25 sampel Web3 di tengah beban: ecrecover calldata === wallet klien asli",
+      "passed": false,
+      "detail": "21/25"
+    },
+    {
+      "name": "25/25 racun antrean terisolasi ke FAILED (WORKER_ABI_ENCODE) & web3_ready_queue_dlq tanpa memblokir antrean",
+      "passed": true,
+      "detail": "dbFailed=25/25, dlqMatched=25/25"
+    },
+    {
+      "name": "0 error 'nonce too low' di log TX-Worker selama beban",
+      "passed": true,
+      "detail": "count=0"
+    },
+    {
+      "name": "0 Nonce Drift di seluruh 10 wallet pool pasca beban campuran",
+      "passed": true,
+      "detail": "totalDrift=0"
+    }
+  ]
+}

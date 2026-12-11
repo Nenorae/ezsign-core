@@ -1,0 +1,72 @@
+{
+  "suite": "FASE_1_03_BRUTAL_WEB3_EIP712_E2E",
+  "startedAt": "2026-12-11T03:23:11.323Z",
+  "finishedAt": "2026-12-11T03:23:18.465Z",
+  "passed": 9,
+  "failed": 0,
+  "total": 9,
+  "overallStatus": "LULUS",
+  "metrics": {
+    "httpLatencyMs": {
+      "min": 15.36,
+      "avg": 21.69,
+      "p50": 18.49,
+      "p95": 29.51,
+      "p99": 29.51,
+      "max": 45.97
+    },
+    "walletCount": 20,
+    "txHashesSample": [
+      "0x5902956d59774944e12d05ab18da3c7f30e321151481299bf9432a3d9c55ddf9",
+      "0xcc5b65c0dda026c394fac84bb7bd36cf2c6fda2eb90a3e2f832fc0460a47d56b",
+      "0x182ed1cb8847f7c62cc0ec65c35e025ae54f0b2e0f20bc525cb6e60550440441"
+    ]
+  },
+  "checks": [
+    {
+      "name": "20/20 request Web3 EIP-712 diterima Middleware HTTP 202",
+      "passed": true,
+      "detail": "accepted=20/20"
+    },
+    {
+      "name": "20/20 transaksi Web3 mencapai status CONFIRMED di ezsign.audit_log_cache",
+      "passed": true,
+      "detail": "confirmed=20/20"
+    },
+    {
+      "name": "20/20 receipt on-chain Besu status === 0x1",
+      "passed": true,
+      "detail": "20/20"
+    },
+    {
+      "name": "ORACLE KRIPTOGRAFI: 20/20 dekode calldata ecrecover(digest, clientSignature) === walletKlienAsli",
+      "passed": true,
+      "detail": "20/20"
+    },
+    {
+      "name": "20/20 dekode calldata guarantorSignature cocok dengan GUARANTOR_ADDRESS",
+      "passed": true,
+      "detail": "20/20"
+    },
+    {
+      "name": "20/20 receipt log memuat event LogSaved dengan nonce cocok",
+      "passed": true,
+      "detail": "20/20"
+    },
+    {
+      "name": "20/20 event LogSaved terindeks di public.ezsign_audit_events",
+      "passed": true,
+      "detail": "20/20"
+    },
+    {
+      "name": "20/20 terverifikasi via QrypScan GraphQL (auditCacheByCorrelationId + auditEventsByTx)",
+      "passed": true,
+      "detail": "20/20"
+    },
+    {
+      "name": "Zero Nonce Drift di 10 wallet pool",
+      "passed": true,
+      "detail": "totalDrift=0"
+    }
+  ]
+}

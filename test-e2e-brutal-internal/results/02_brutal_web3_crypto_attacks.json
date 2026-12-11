@@ -1,0 +1,74 @@
+{
+  "suite": "FASE_1_02_BRUTAL_WEB3_CRYPTO_ATTACKS",
+  "startedAt": "2026-12-11T03:23:01.682Z",
+  "finishedAt": "2026-12-11T03:23:05.602Z",
+  "passed": 12,
+  "failed": 0,
+  "total": 12,
+  "overallStatus": "LULUS",
+  "metrics": {
+    "attackVectorsPassed": 12
+  },
+  "checks": [
+    {
+      "name": "Vektor 1: signature \"0x\" dan kosong ditolak HTTP 4xx",
+      "passed": true,
+      "detail": "r1a=400 (VALIDATION_WEB3_SIG_INVALID), r1b=400"
+    },
+    {
+      "name": "Vektor 2: Random 65-byte garbage ditolak HTTP 4xx",
+      "passed": true,
+      "detail": "r2a=400, r2b=401 (VALIDATION_WEB3_SIGNER_MISMATCH)"
+    },
+    {
+      "name": "Vektor 3: Signer Spoofing (dompet B tanda tangani klaim dompet A) ditolak HTTP 401",
+      "passed": true,
+      "detail": "status=401, code=VALIDATION_WEB3_SIGNER_MISMATCH"
+    },
+    {
+      "name": "Vektor 4: High-S Malleability (s > SECP256K1_HALF_ORDER) ditolak EIP-2 low-s check HTTP 400",
+      "passed": true,
+      "detail": "isHighS=true, status=400, code=VALIDATION_WEB3_SIG_INVALID"
+    },
+    {
+      "name": "Vektor 5: v invalid (0/1/99) dan r=0 semua ditolak HTTP 400 VALIDATION_WEB3_SIG_INVALID",
+      "passed": true,
+      "detail": "[{\"label\":\"v=0\",\"status\":400,\"code\":\"VALIDATION_WEB3_SIG_INVALID\"},{\"label\":\"v=1\",\"status\":400,\"code\":\"VALIDATION_WEB3_SIG_INVALID\"},{\"label\":\"v=99\",\"status\":400,\"code\":\"VALIDATION_WEB3_SIG_INVALID\"},{\"label\":\"r=0\",\"status\":400,\"code\":\"VALIDATION_WEB3_SIG_INVALID\"}]"
+    },
+    {
+      "name": "Vektor 6: Payload Tampering (docType & metadata dimodifikasi pasca-sign) ditolak HTTP 400",
+      "passed": true,
+      "detail": "r6a=400/VALIDATION_WEB3_PAYLOAD_TAMPERED, r6b=400/VALIDATION_WEB3_PAYLOAD_TAMPERED"
+    },
+    {
+      "name": "Vektor 7: Replay Attack 5x paralel hanya meloloskan 1 request dan menolak 4 sisanya HTTP 401",
+      "passed": true,
+      "detail": "202=1, 401=4, statuses=202,401,401,401,401"
+    },
+    {
+      "name": "Vektor 8: Expired Challenge ditolak HTTP 401 VALIDATION_WEB3_CHALLENGE_EXPIRED",
+      "passed": true,
+      "detail": "status=401, code=VALIDATION_WEB3_CHALLENGE_EXPIRED"
+    },
+    {
+      "name": "DirectQueue: Seluruh 4 payload Web3 racun ditolak TX-Worker (FAILED, WORKER_ABI_ENCODE, txHash=null, nol fallback Web2)",
+      "passed": true,
+      "detail": "[{\"id\":\"p1-qpoison-0x-1796959381684\",\"stage\":\"WORKER_ABI_ENCODE\"},{\"id\":\"p1-qpoison-spoof-1796959381684\",\"stage\":\"WORKER_ABI_ENCODE\"},{\"id\":\"p1-qpoison-highs-1796959381684\",\"stage\":\"WORKER_ABI_ENCODE\"},{\"id\":\"p1-qpoison-expired-1796959381684\",\"stage\":\"WORKER_ABI_ENCODE\"}]"
+    },
+    {
+      "name": "DirectQueue: Semua 4 payload racun masuk web3_ready_queue_dlq tanpa fallback Web2",
+      "passed": true,
+      "detail": "web3_ready_queue=0, dlqCount=4"
+    },
+    {
+      "name": "Zero Nonce Drift di seluruh 10 wallet pool pasca serangan",
+      "passed": true,
+      "detail": "totalDrift=0"
+    },
+    {
+      "name": "Transaksi sah tunggal dari uji replay tetap terkonfirmasi on-chain",
+      "passed": true,
+      "detail": "{\"status\":\"CONFIRMED\",\"tx_hash\":\"0x08aded6848acbba13bbb4702a5fd61bcb49d2b0c86b8773b9d1d2d5f4c937189\"}"
+    }
+  ]
+}

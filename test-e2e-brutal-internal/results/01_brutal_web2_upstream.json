@@ -1,0 +1,105 @@
+{
+  "suite": "FASE_1_01_BRUTAL_WEB2_UPSTREAM",
+  "startedAt": "2026-12-11T03:22:23.435Z",
+  "finishedAt": "2026-12-11T03:22:47.489Z",
+  "passed": 16,
+  "failed": 1,
+  "total": 17,
+  "overallStatus": "GAGAL",
+  "metrics": {
+    "upstreamCallsObserved": 7,
+    "latenciesMs": {
+      "valid200": 62.64,
+      "notFound404": 12.9,
+      "err500": 6.68,
+      "timeoutSlow": 164.63
+    }
+  },
+  "checks": [
+    {
+      "name": "Middleware terisolasi (MOCK_EZSIGN_API=false) aktif di port 3091",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "(a1) Upstream 200 Valid diterima middleware HTTP 202",
+      "passed": true,
+      "detail": "status=202, dur=62.64ms"
+    },
+    {
+      "name": "(a2) Middleware benar-benar memanggil upstream HTTP (MOCK_EZSIGN_API=false) + propagasi x-correlation-id",
+      "passed": true,
+      "detail": "{\"uuid\":\"web2-valid-1796959345084\",\"correlationId\":\"p1-w2-valid-1796959345084\",\"receivedAt\":\"2026-12-11T03:22:25.114Z\"}"
+    },
+    {
+      "name": "(a3) Transaksi Web2 valid terproses hingga CONFIRMED di DB",
+      "passed": true,
+      "detail": "tx=0x3728b58e96f44ee439b9879a9cbcc2486cad1e20448fcb7f2f8ad3bb2eed2102, block=1716"
+    },
+    {
+      "name": "(a4) Receipt on-chain Besu status === 0x1",
+      "passed": true,
+      "detail": "tx=0x3728b58e96f44ee439b9879a9cbcc2486cad1e20448fcb7f2f8ad3bb2eed2102"
+    },
+    {
+      "name": "(a5) QrypScan GraphQL mengindeks cache CONFIRMED & event LogSaved",
+      "passed": true,
+      "detail": "{\"auditCacheByCorrelationId\":{\"status\":\"CONFIRMED\",\"txHash\":\"0x3728b58e96f44ee439b9879a9cbcc2486cad1e20448fcb7f2f8ad3bb2eed2102\",\"blockNumber\":\"1716\"},\"auditEventsByTx\":[{\"eventName\":\"AuditRecordCreated\",\"userHash\":\"0x1f60151f1649551342b78e4c23aa309256f64382956b48b261e4c673e034b149\",\"dataHash\":\"0x925bd2e47aa5781df86f2eb69d5f9e9340692dcd577ad33fca4b006f23d6730f\"},{\"eventName\":\"LogSaved\",\"userHash\":\"0x1f60151f1649551342b78e4c23aa309256f64382956b48b261e4c673e034b149\",\"dataHash\":\"0x925bd2e47aa5781df86f2eb69d5f9e9340692dcd577ad33fca4b006f23d6730f\"}]}"
+    },
+    {
+      "name": "(b1) Upstream 404 ditolak tegas HTTP 400 VALIDATION_FAILED",
+      "passed": true,
+      "detail": "status=400, code=VALIDATION_FAILED"
+    },
+    {
+      "name": "(b2) Upstream 404 tidak masuk antrean / tidak menulis DB",
+      "passed": true,
+      "detail": "cacheRows=0, mapRows=0"
+    },
+    {
+      "name": "(c1) Upstream 500 ditolak tegas HTTP 502 EXTERNAL_API_ERROR",
+      "passed": true,
+      "detail": "status=502, code=EXTERNAL_API_ERROR"
+    },
+    {
+      "name": "(c2) Upstream 500 tidak masuk antrean / tidak menulis DB",
+      "passed": true,
+      "detail": "cacheRows=0, mapRows=0"
+    },
+    {
+      "name": "(d1) Latency > 200ms memicu timeout ExternalAPIError HTTP 502 di bawah 300ms",
+      "passed": true,
+      "detail": "status=502, code=EXTERNAL_API_ERROR, dur=164.63ms"
+    },
+    {
+      "name": "(d2) Timeout upstream tidak masuk antrean / tidak menulis DB",
+      "passed": true,
+      "detail": "cacheRows=0, mapRows=0"
+    },
+    {
+      "name": "(e1) Injeksi PII top-level + UUID-NIK: 0 byte PII mentah di RabbitMQ",
+      "passed": true,
+      "detail": "msgLen=378, userHash=0xdc0703784e66341c7d2f0e0b4162779259fc228c69232a97b39bed55ac31b5b5"
+    },
+    {
+      "name": "(e2) Injeksi NIK/PII di dalam object metadata: wajib ditolak HTTP 4xx atau disanitasi (0 byte PII di RabbitMQ)",
+      "passed": false,
+      "detail": "BOCOR KE RABBITMQ HTTP 202: payload={\"userHash\":\"0x7e11c53a56c33e82902d96b0eb5ed9c5d45b01b481573ffea3d544844f8f4868\",\"docType\":\"KTP\",\"timestamp\":1796959356,\"metadata\":{\"nik\":\"3275998877660002\",\"fullName\":\"Siti_Metadata_PII_1796959345084\",\"identityNumber\":\"3275998877660002\"},\"correlationId\":\"p1-w2-pii-meta-1796959345084\",\"clientType\":\"web2\",\"signature\":\"0xcaff0e558d5323e45001f9eeea4807dae4fdd9064092011e680d72b4305c65a2431e58060d3a37d0584fd891e66a04d48d544f19e2e2557353ca1583ecbd8e611b\"}"
+    },
+    {
+      "name": "(e3) Injeksi PII (e1): 0 byte PII mentah di audit_log_cache, ezsign_audit_events, maupun Besu calldata/logs",
+      "passed": true,
+      "detail": "tx=0x5e5350877b43e77696255752f8e6491387b07409853c5b3a60fe48e59a7b51f9"
+    },
+    {
+      "name": "(e4) Injeksi PII metadata (e2): 0 byte PII mentah di audit_log_cache, ezsign_audit_events, dan Besu calldata/logs",
+      "passed": true,
+      "detail": "tx=0x38ecaf6f8163d5ece89b7c578dc2856dc46e40c767b70e7cd0beee9ef457e4ad"
+    },
+    {
+      "name": "(f) Zero Nonce Drift pasca uji Web2 upstream",
+      "passed": true,
+      "detail": "totalDrift=0"
+    }
+  ]
+}
