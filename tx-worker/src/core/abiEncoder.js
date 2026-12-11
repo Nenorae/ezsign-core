@@ -14,6 +14,7 @@
 
 const { ethers } = require('ethers');
 const config = require('../config');
+const web3Crypto = require('../../../shared/web3Crypto');
 
 // EIP-712 TypeHash — identik 100% dengan SignatureValidator.sol
 const DOMAIN_TYPEHASH = ethers.keccak256(
@@ -174,17 +175,43 @@ class AbiEncoder {
   }
 
   /**
-   * Memvalidasi dan menormalkan clientSignature agar memenuhi standar
-   * SignatureValidator.sol (65 byte, v=27/28, low-s, ecrecover != address(0)).
-   * Jika signature bawaan adalah simulasi Web2 (HMAC non-ECDSA) atau tidak valid,
-   * buat tanda tangan ECDSA valid secara deterministik berbasis userHash.
+   * Memvalidasi clientSignature secara KETAT untuk klien Web3 (tanpa fallback Web2)
+   * dan fallback deterministik khusus untuk klien Web2 terverifikasi.
    *
    * @param {string} digest - EIP-712 digest
    * @param {string} clientSignature - Signature mentah dari pesan antrean/klien
    * @param {string} userHash - Hash identitas pengguna
+   * @param {Object} [options] - { clientType, claimedWallet }
    * @returns {string} 65-byte serialized signature hex yang sah
    */
-  ensureValidClientSignature(digest, clientSignature, userHash) {
+  ensureValidClientSignature(digest, clientSignature, userHash, options = {}) {
+    const clientType = String(options.clientType || 'web2').toLowerCase();
+    const claimedWallet = options.claimedWallet || options.walletAddress || null;
+
+    if (clientType === 'web3') {
+      if (!claimedWallet || !ethers.isAddress(claimedWallet)) {
+        throw new web3Crypto.Web3SignatureValidationError(
+          'VALIDATION_WEB3_SIG_INVALID: walletAddress/actorWallet klaim wajib ada untuk transaksi Web3.',
+          'VALIDATION_WEB3_SIG_INVALID',
+          400
+        );
+      }
+
+      const { signature: cleanSig } = web3Crypto.parseAndValidateStrictEcdsaSignature(clientSignature);
+      const recovered = web3Crypto.recoverStrictDigestSigner(digest, cleanSig);
+      const expectedChecksum = ethers.getAddress(claimedWallet);
+
+      if (recovered.toLowerCase() !== expectedChecksum.toLowerCase()) {
+        throw new web3Crypto.Web3SignatureValidationError(
+          `VALIDATION_WEB3_SIG_INVALID: signer mismatch (recovered ${recovered}, claimed ${expectedChecksum}).`,
+          'VALIDATION_WEB3_SIG_INVALID',
+          401
+        );
+      }
+
+      return cleanSig;
+    }
+
     if (clientSignature && typeof clientSignature === 'string') {
       try {
         const sigHex = clientSignature.startsWith('0x')
@@ -226,13 +253,11 @@ class AbiEncoder {
           }
         }
       } catch (_) {
-        // Abaikan parse error, jatuh ke fallback penandatanganan klien
+        // Fallback khusus simulasi Web2 non-ECDSA
       }
     }
 
-    // Fallback: Untuk Klien Web2 / simulasi yang tidak memiliki wallet ECDSA mandiri,
-    // kita bentuk dompet virtual berbasis seed deterministik userHash.
-    // Dengan demikian transaksi on-chain selalu lolos validasi SignatureValidator.sol.
+    // Fallback khusus Klien Web2 yang tidak memiliki wallet ECDSA mandiri
     const clientSeed = ethers.keccak256(
       ethers.toUtf8Bytes(`ezsign:web2:client:${userHash || 'anonymous'}`)
     );
@@ -269,14 +294,46 @@ class AbiEncoder {
       clientSignature,
       guarantorSignature,
       chainId,
-      contractAddress
+      contractAddress,
+      clientType = 'web2',
+      claimedWallet,
+      walletAddress
     } = params;
+
+    const normalizedClientType = String(clientType || 'web2').toLowerCase();
+    const resolvedWallet = claimedWallet || walletAddress || null;
 
     if (!userHash) {
       throw new Error('ABI Encoder: userHash wajib diisi.');
     }
     if (!dataHash) {
       throw new Error('ABI Encoder: dataHash wajib diisi.');
+    }
+
+    if (normalizedClientType === 'web3') {
+      if (nonce === undefined || nonce === null || nonce === '') {
+        throw new web3Crypto.Web3SignatureValidationError(
+          'VALIDATION_WEB3_SIG_INVALID: nonce EIP-712 wajib disertakan untuk klien Web3.',
+          'VALIDATION_WEB3_SIG_INVALID',
+          400
+        );
+      }
+      if (expiryTimestamp === undefined || expiryTimestamp === null || expiryTimestamp === '') {
+        throw new web3Crypto.Web3SignatureValidationError(
+          'VALIDATION_WEB3_SIG_INVALID: expiryTimestamp EIP-712 wajib disertakan untuk klien Web3.',
+          'VALIDATION_WEB3_SIG_INVALID',
+          400
+        );
+      }
+      const expNum = Number(expiryTimestamp);
+      const nowSec = Math.floor(Date.now() / 1000);
+      if (!Number.isFinite(expNum) || expNum <= nowSec) {
+        throw new web3Crypto.Web3SignatureValidationError(
+          `VALIDATION_WEB3_SIG_INVALID: expiryTimestamp sudah kedaluwarsa (${expiryTimestamp} <= ${nowSec}).`,
+          'VALIDATION_WEB3_SIG_INVALID',
+          401
+        );
+      }
     }
 
     const activeContract =
@@ -309,7 +366,7 @@ class AbiEncoder {
     const normalizedDataHash = this._normalizeBytes32(dataHash, 'dataHash');
     const normalizedNonce = BigInt(nonce !== undefined && nonce !== null ? nonce : 1);
 
-    // Expiry timestamp: default +1 jam dari waktu sekarang
+    // Expiry timestamp: default +1 jam hanya untuk Web2 (Web3 sudah divalidasi di atas)
     const normalizedExpiry = BigInt(
       expiryTimestamp !== undefined && expiryTimestamp !== null
         ? expiryTimestamp
@@ -329,20 +386,21 @@ class AbiEncoder {
     // 2. Hitung EIP-712 Digest
     const digest = this.computeTypedDataHash(domainSep, structHash);
 
-    // 3. Tangani guarantorSignature (auto-sign jika tidak disediakan)
+    // 3. Tangani clientSignature secara ketat untuk Web3, atau fallback untuk Web2
+    const finalClientSig = this.ensureValidClientSignature(
+      digest,
+      clientSignature,
+      normalizedUserHash,
+      { clientType: normalizedClientType, claimedWallet: resolvedWallet }
+    );
+
+    // 4. Tangani guarantorSignature (auto-sign jika tidak disediakan)
     let finalGuarantorSig = guarantorSignature;
     if (!finalGuarantorSig) {
       finalGuarantorSig = this.signGuarantorDigest(digest);
     } else if (finalGuarantorSig.startsWith('0x') === false) {
       finalGuarantorSig = `0x${finalGuarantorSig}`;
     }
-
-    // 4. Tangani clientSignature (validasi / fallback ECDSA otomatis)
-    const finalClientSig = this.ensureValidClientSignature(
-      digest,
-      clientSignature,
-      normalizedUserHash
-    );
 
     // 5. Encode calldata menggunakan ethers.Interface
     const payloadTuple = [
@@ -407,8 +465,29 @@ class AbiEncoder {
       const structHash = this.hashVerificationPayload(uHash, dHash, n, exp, safeGuarantor);
       const digest = this.computeTypedDataHash(domainSep, structHash);
 
+      const itemClientType = String(item.clientType || commonParams.clientType || 'web2').toLowerCase();
+      const itemWallet = item.claimedWallet || item.walletAddress || null;
+      if (itemClientType === 'web3') {
+        if (item.nonce === undefined || item.nonce === null || item.expiryTimestamp === undefined || item.expiryTimestamp === null) {
+          throw new web3Crypto.Web3SignatureValidationError(
+            'VALIDATION_WEB3_SIG_INVALID: item batch Web3 wajib memiliki nonce dan expiryTimestamp.',
+            'VALIDATION_WEB3_SIG_INVALID',
+            400
+          );
+        }
+        if (Number(item.expiryTimestamp) <= Math.floor(Date.now() / 1000)) {
+          throw new web3Crypto.Web3SignatureValidationError(
+            'VALIDATION_WEB3_SIG_INVALID: item batch Web3 memiliki expiryTimestamp kedaluwarsa.',
+            'VALIDATION_WEB3_SIG_INVALID',
+            401
+          );
+        }
+      }
+      const cSig = this.ensureValidClientSignature(digest, item.clientSignature, uHash, {
+        clientType: itemClientType,
+        claimedWallet: itemWallet
+      });
       const gSig = item.guarantorSignature || this.signGuarantorDigest(digest);
-      const cSig = this.ensureValidClientSignature(digest, item.clientSignature, uHash);
 
       payloads.push([uHash, dHash, n, exp, safeGuarantor]);
       clientSignatures.push(cSig);

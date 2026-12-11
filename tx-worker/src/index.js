@@ -17,6 +17,7 @@ const vaultService = require('./services/vault');
 const rabbitmqService = require('./services/rabbitmq');
 const dbService = require('./services/db');
 const STAGES = require('../../shared/errorStages');
+const web3Crypto = require('../../shared/web3Crypto');
 
 const HEARTBEAT_KEY = 'ezsign:worker:heartbeat';
 const HEARTBEAT_TTL = 15; // detik
@@ -128,8 +129,13 @@ async function processMessage(msg, content) {
       metadata,
       dataHash: incomingDataHash,
       documentHash,
-      data_hash,
-      nonce: incomingNonce
+      data_hash: dataHashSnake,
+      dataHashMode,
+      nonce: incomingNonce,
+      expiryTimestamp: rawExpiryTimestamp,
+      expiry_timestamp: rawExpirySnake,
+      guarantor: rawGuarantor,
+      guarantorAddress: rawGuarantorAddress
     } = content || {};
 
     const userHash = rawUserHash || user_hash;
@@ -145,7 +151,7 @@ async function processMessage(msg, content) {
 
     if (!userHash || !clientSig) {
       throw new Error(
-        'Message content missing required audit fields (userHash, signature)'
+        'VALIDATION_WEB3_SIG_INVALID: Message content missing required audit fields (userHash, signature)'
       );
     }
 
@@ -156,25 +162,63 @@ async function processMessage(msg, content) {
       `[Worker] Processing ${clientType.toUpperCase()} message from '${queueSource}' (deliveryTag: ${messageIndex}, userHash: ${userHash.slice(0, 10)}...)...`
     );
 
-    // M2.5 & M4.4: Hitung dataHash dari konten dokumen/metadata
-    const docData = {
+    const computedCanonicalDataHash = web3Crypto.computeCanonicalDataHash({
       userHash,
       docType,
       timestamp,
       metadata: metadata || {}
-    };
-    const dataHash =
-      incomingDataHash ||
-      documentHash ||
-      data_hash ||
-      ethers.keccak256(ethers.toUtf8Bytes(JSON.stringify(docData)));
+    });
+
+    const explicitDataHash = incomingDataHash || documentHash || dataHashSnake;
+    if (clientType === 'web3' && dataHashMode === 'canonical' && explicitDataHash) {
+      if (explicitDataHash.toLowerCase() !== computedCanonicalDataHash.toLowerCase()) {
+        throw new web3Crypto.Web3SignatureValidationError(
+          'VALIDATION_WEB3_SIG_INVALID: dataHash canonical tidak cocok dengan docType/timestamp/metadata (payload tampering).',
+          'VALIDATION_WEB3_SIG_INVALID',
+          400
+        );
+      }
+    }
+
+    const dataHash = explicitDataHash || computedCanonicalDataHash;
+    const claimedWallet = clientType === 'web3' ? web3Crypto.extractClaimedWallet(content) : null;
+
+    if (clientType === 'web3') {
+      if (!claimedWallet) {
+        throw new web3Crypto.Web3SignatureValidationError(
+          'VALIDATION_WEB3_SIG_INVALID: pesan Web3 wajib menyertakan walletAddress / metadata.actorWallet.',
+          'VALIDATION_WEB3_SIG_INVALID',
+          400
+        );
+      }
+      if (incomingNonce === undefined || incomingNonce === null || incomingNonce === '') {
+        throw new web3Crypto.Web3SignatureValidationError(
+          'VALIDATION_WEB3_SIG_INVALID: pesan Web3 wajib menyertakan nonce EIP-712.',
+          'VALIDATION_WEB3_SIG_INVALID',
+          400
+        );
+      }
+      const resolvedExpiry = rawExpiryTimestamp ?? rawExpirySnake ?? metadata?.expiryTimestamp;
+      if (resolvedExpiry === undefined || resolvedExpiry === null || resolvedExpiry === '') {
+        throw new web3Crypto.Web3SignatureValidationError(
+          'VALIDATION_WEB3_SIG_INVALID: pesan Web3 wajib menyertakan expiryTimestamp EIP-712.',
+          'VALIDATION_WEB3_SIG_INVALID',
+          400
+        );
+      }
+    }
 
     // Nonce anti-replay on-chain untuk smart contract (berbeda dari nonce EVM akun di Redis)
     const onChainNonce =
-      incomingNonce !== undefined
+      incomingNonce !== undefined && incomingNonce !== null
         ? incomingNonce
         : BigInt(Date.now()) * 1000n + BigInt(messageIndex % 1000);
-    const expiryTimestamp = Math.floor(Date.now() / 1000) + 3600; // valid 1 jam ke depan
+    const resolvedExpiryRaw = rawExpiryTimestamp ?? rawExpirySnake ?? metadata?.expiryTimestamp;
+    const expiryTimestamp =
+      resolvedExpiryRaw !== undefined && resolvedExpiryRaw !== null
+        ? Number(resolvedExpiryRaw)
+        : Math.floor(Date.now() / 1000) + 3600;
+    const guarantorAddress = rawGuarantorAddress || rawGuarantor || config.abi.GUARANTOR_ADDRESS;
 
     // M2.1-M2.3 & M4.4: Rakit calldata recordVerification dengan dual signature EIP-712
     const encodedData = await abiEncoder.encodeRecordVerification({
@@ -182,10 +226,12 @@ async function processMessage(msg, content) {
       dataHash,
       nonce: onChainNonce,
       expiryTimestamp,
-      guarantorAddress: config.abi.GUARANTOR_ADDRESS,
+      guarantorAddress,
       clientSignature: clientSig,
       chainId: config.besu.chainId,
-      contractAddress: config.tx.smartContractAddress
+      contractAddress: config.tx.smartContractAddress,
+      clientType,
+      claimedWallet
     });
 
     // Langkah 2: Round-Robin Wallet Selection
@@ -233,6 +279,11 @@ async function processMessage(msg, content) {
     let errorStage = currentStage || STAGES.WORKER_BESU_RPC;
     const errMsg = (error.message || '').toLowerCase();
     if (
+      errMsg.includes('validation_web3') ||
+      errMsg.includes('signature') ||
+      errMsg.includes('signer') ||
+      errMsg.includes('wallet') ||
+      errMsg.includes('expired') ||
       errMsg.includes('audit fields') ||
       errMsg.includes('missing required') ||
       errMsg.includes('encode') ||

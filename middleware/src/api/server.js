@@ -5,6 +5,7 @@ const cors = require('@fastify/cors');
 const rateLimit = require('@fastify/rate-limit');
 const crypto = require('crypto');
 const controllerRoutes = require('./controller');
+const { HandshakeWebSocketHub } = require('./ws_handshake');
 
 async function buildServer(options = {}) {
   const server = Fastify({
@@ -34,6 +35,15 @@ async function buildServer(options = {}) {
   if (options.loggerCore) {
     server.decorate('loggerCore', options.loggerCore);
   }
+  if (options.database) {
+    server.decorate('database', options.database);
+  }
+  if (options.redisStore) {
+    server.decorate('redisStore', options.redisStore);
+  }
+  const wsHub = options.wsHub || new HandshakeWebSocketHub();
+  server.decorate('wsHub', wsHub);
+  wsHub.attach(server.server);
 
   server.addHook('onSend', async (request, reply, payload) => {
     reply.header('x-correlation-id', request.id);
@@ -46,6 +56,8 @@ async function buildServer(options = {}) {
     allowedHeaders: options.cors?.allowedHeaders ?? [
       'Content-Type',
       'Authorization',
+      'Idempotency-Key',
+      'idempotency-key',
       'x-correlation-id',
       'x-request-id'
     ]
@@ -134,7 +146,10 @@ async function buildServer(options = {}) {
   });
 
   await server.register(controllerRoutes, {
-    loggerCore: options.loggerCore
+    loggerCore: options.loggerCore,
+    database: options.database,
+    redisStore: options.redisStore,
+    wsHub
   });
 
   return server;

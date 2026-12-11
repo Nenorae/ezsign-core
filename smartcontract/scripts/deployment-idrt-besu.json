@@ -1,0 +1,13 @@
+{
+  "network": "besu",
+  "chainId": 1337,
+  "contractName": "GoldToken",
+  "name": "Rupiah Token",
+  "symbol": "IDRT",
+  "decimals": 18,
+  "address": "0x338F940F4231662Dd9a689DdC4691450de932Be5",
+  "owner": "0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73",
+  "deployTxHash": "0xe6176f4c290c279279aa6a1be6ab55c1a298591d704af275b0f78d9b1b2ac954",
+  "blockNumber": 943,
+  "deployedAt": "2026-12-10T14:30:35.580Z"
+}

@@ -1,0 +1,41 @@
+{
+	email admin@qrypta.id
+}
+
+api.qrypta.id {
+	encode gzip zstd
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+	}
+	reverse_proxy 127.0.0.1:3000 {
+		flush_interval -1
+	}
+}
+
+indexer.qrypta.id {
+	encode gzip zstd
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+	}
+	reverse_proxy 127.0.0.1:4000
+}
+
+explorer.qrypta.id {
+	encode gzip zstd
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+	}
+	reverse_proxy 127.0.0.1:3001
+}
+
+besu.qrypta.id {
+	encode gzip zstd
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+	}
+	reverse_proxy 127.0.0.1:8545
+}

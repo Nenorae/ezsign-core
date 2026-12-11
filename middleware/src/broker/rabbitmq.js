@@ -28,6 +28,11 @@ class RabbitMQBroker {
     try {
       this.connection = await amqp.connect(this.url);
       this.channel = await this.connection.createChannel();
+      await this.channel.assertExchange('ezsign.dlx', 'direct', { durable: true });
+      await this.channel.assertQueue('web2_pending_signature_queue_dlq', { durable: true });
+      await this.channel.assertQueue('web3_ready_queue_dlq', { durable: true });
+      await this.channel.bindQueue('web2_pending_signature_queue_dlq', 'ezsign.dlx', 'web2_pending_signature_queue');
+      await this.channel.bindQueue('web3_ready_queue_dlq', 'ezsign.dlx', 'web3_ready_queue');
 
       const resetState = () => {
         this.channel = null;

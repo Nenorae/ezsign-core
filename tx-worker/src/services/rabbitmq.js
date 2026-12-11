@@ -20,6 +20,11 @@ class RabbitMQService {
       // Langkah 1: strict FIFO
       // Prefetch = 1 memastikan pesan didengarkan secara berurutan dan satu-satu per konsumen
       await this.channel.prefetch(1);
+      await this.channel.assertExchange('ezsign.dlx', 'direct', { durable: true });
+      await this.channel.assertQueue('web2_pending_signature_queue_dlq', { durable: true });
+      await this.channel.assertQueue('web3_ready_queue_dlq', { durable: true });
+      await this.channel.bindQueue('web2_pending_signature_queue_dlq', 'ezsign.dlx', 'web2_pending_signature_queue');
+      await this.channel.bindQueue('web3_ready_queue_dlq', 'ezsign.dlx', 'web3_ready_queue');
       if (this.queueName) {
         await this.channel.assertQueue(this.queueName, { durable: true });
       }

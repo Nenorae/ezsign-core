@@ -95,10 +95,11 @@ async function main() {
     console.log("  ❌ ADA VERIFIKASI YANG GAGAL — PERIKSA OUTPUT DI ATAS");
   }
   console.log("═══════════════════════════════════════════════════════════\n");
+  return allPassed;
 }
 
 main()
-  .then(() => process.exit(0))
+  .then((ok) => process.exit(ok ? 0 : 1))
   .catch((error) => {
     console.error("❌ Verification gagal:", error);
     process.exit(1);

@@ -21,9 +21,11 @@ for (const envPath of envCandidates) {
 const { config, logger } = require('./src/utils/config');
 const { RabbitMQBroker } = require('./src/broker/rabbitmq');
 const { DatabaseRepository } = require('./src/repository/database');
+const { MiddlewareRedisStore } = require('./src/repository/redis_store');
 const { EzsignApiRepository } = require('./src/repository/ezsign_api');
 const { LoggerCoreService } = require('./src/service/logger_core');
 const { buildServer } = require('./src/api/server');
+const { HandshakeWebSocketHub } = require('./src/api/ws_handshake');
 
 async function main() {
   logger.info('[Startup] Inisialisasi Middleware (Logging Backend API)...');
@@ -63,10 +65,22 @@ async function main() {
     process.exit(1);
   }
 
+  const redisStore = new MiddlewareRedisStore({
+    url: process.env.REDIS_URL || 'redis://localhost:6379'
+  });
+  try {
+    await redisStore.connect();
+    logger.info('[Startup] Redis Store terhubung untuk Web3 challenge & anti-replay.');
+  } catch (error) {
+    logger.fatal(`[Startup Fail-Fast] Redis connection error: ${error.message}`);
+    process.exit(1);
+  }
+
   const loggerCore = new LoggerCoreService({
     ezsignApi,
     database,
     rabbitmq,
+    redisStore,
     config: {
       txQueue: config.txQueue,
       web2Queue: config.web2Queue,
@@ -74,8 +88,13 @@ async function main() {
     }
   });
 
+  const wsHub = new HandshakeWebSocketHub();
+
   const server = await buildServer({
     loggerCore,
+    database,
+    redisStore,
+    wsHub,
     logger: false
   });
 
@@ -93,8 +112,10 @@ async function main() {
   const shutdown = async (signal) => {
     logger.info(`[Shutdown] Received signal ${signal}, closing gracefully...`);
     try {
+      await wsHub.close();
       await server.close();
       await rabbitmq.close();
+      await redisStore.close();
       await database.close();
       logger.info('[Shutdown] All connections closed.');
       process.exit(0);
