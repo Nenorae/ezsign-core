@@ -1,0 +1,20 @@
+{
+  "name": "ezsign-brutal-external-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portable Black-Box External Test Suite (Fase 2) for EzSign x Qrypta x QrypScan x Besu",
+  "scripts": {
+    "test:all": "bash ./run_all_phase2.sh",
+    "test:01": "bash ./01_ext_security_and_port_probe.sh",
+    "test:02": "node ./02_ext_web2_web3_torture.js",
+    "test:03": "node ./03_ext_qrypta_handshake_flow.js",
+    "test:04": "node ./04_ext_qrypscan_explorer_audit.js"
+  },
+  "dependencies": {
+    "ethers": "^6.17.0",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

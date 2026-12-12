@@ -1,0 +1,141 @@
+{
+  "suite": "FASE_2_02_EXT_WEB2_WEB3_TORTURE",
+  "startedAt": "2026-12-11T09:10:13.650Z",
+  "finishedAt": "2026-12-11T09:10:48.629Z",
+  "targets": {
+    "apiUrl": "https://api.nenorae.my.id",
+    "wsUrl": "wss://api.nenorae.my.id/api/v1/ws/handshake",
+    "graphqlUrl": "https://indexer.nenorae.my.id/graphql",
+    "explorerUrl": "https://explorer.nenorae.my.id",
+    "rpcUrl": "https://besu.nenorae.my.id"
+  },
+  "passed": 14,
+  "failed": 1,
+  "total": 15,
+  "overallStatus": "GAGAL",
+  "metrics": {
+    "web2LatencyMs": {
+      "count": 1,
+      "min": 127.24,
+      "avg": 127.24,
+      "p50": 127.24,
+      "p95": 127.24,
+      "p99": 127.24,
+      "max": 127.24,
+      "jitterStdDevMs": 0
+    },
+    "web3LatencyMs": {
+      "count": 5,
+      "min": 190.53,
+      "avg": 336.01,
+      "p50": 295.63,
+      "p95": 456.94,
+      "p99": 456.94,
+      "max": 536.94,
+      "jitterStdDevMs": 138.77
+    },
+    "graphqlLatencyMs": {
+      "count": 6,
+      "min": 82.27,
+      "avg": 94.95,
+      "p50": 84.38,
+      "p95": 88.14,
+      "p99": 88.14,
+      "max": 143.88,
+      "jitterStdDevMs": 21.98
+    },
+    "rpcLatencyMs": {
+      "count": 6,
+      "min": 78.42,
+      "avg": 110.77,
+      "p50": 81.86,
+      "p95": 163.47,
+      "p99": 163.47,
+      "max": 174.75,
+      "jitterStdDevMs": 41.43
+    },
+    "rateLimitBurst": {
+      "sentCount": 5250,
+      "status200Count": 5250,
+      "status429Count": 0,
+      "status5xxCount": 0
+    }
+  },
+  "checks": [
+    {
+      "name": "Target EXTERNAL_API_URL menggunakan HTTPS publik non-loopback",
+      "passed": true,
+      "detail": "https://api.nenorae.my.id"
+    },
+    {
+      "name": "Target EXTERNAL_GRAPHQL_URL menggunakan HTTPS publik non-loopback",
+      "passed": true,
+      "detail": "https://indexer.nenorae.my.id/graphql"
+    },
+    {
+      "name": "Target EXTERNAL_RPC_URL menggunakan HTTPS publik non-loopback",
+      "passed": true,
+      "detail": "https://besu.nenorae.my.id"
+    },
+    {
+      "name": "Konektivitas publik API (/health) aktif",
+      "passed": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "Konektivitas publik QrypScan GraphQL aktif",
+      "passed": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "Konektivitas publik Besu JSON-RPC aktif",
+      "passed": true,
+      "detail": "status=200, chainId=0x539"
+    },
+    {
+      "name": "Web2 valid diterima API publik HTTP 202",
+      "passed": true,
+      "detail": "status=202, dur=127.24ms"
+    },
+    {
+      "name": "Web2 valid terkonfirmasi black-box: GraphQL CONFIRMED + RPC receipt 0x1 + event LogSaved",
+      "passed": true,
+      "detail": "status=CONFIRMED, tx=0x921d1a908713eb54cb565d1159db2093125a0667066c9ce1c2d9129427b587f8, rpc=true, gqlEvent=true"
+    },
+    {
+      "name": "Web3 EIP-712 (5 dompet) diterima API publik HTTP 202",
+      "passed": true,
+      "detail": "accepted=5/5"
+    },
+    {
+      "name": "Web3 EIP-712 terkonfirmasi di GraphQL & event LogSaved terindeks (5/5)",
+      "passed": true,
+      "detail": "confirmed=5/5, gqlEvents=5/5"
+    },
+    {
+      "name": "ORACLE KRIPTOGRAFI BLACK-BOX: ecrecover(digest, calldata.clientSignature) === walletKlien (5/5)",
+      "passed": true,
+      "detail": "5/5"
+    },
+    {
+      "name": "Seluruh 5 serangan Web3 (0x, spoofing, high-s, tampering, replay) ditolak HTTP 400/401",
+      "passed": true,
+      "detail": "0x=400, spoof=401, highS=400, tamper=400, once=202, replay=401"
+    },
+    {
+      "name": "Payload malformed JSON, schema ilegal, & oversized (>1MB) ditolak HTTP 400/413",
+      "passed": true,
+      "detail": "malJson=400, malSchema=400, oversized=413"
+    },
+    {
+      "name": "Duplicate Idempotency-Key paralel 10x mengembalikan 1 correlation_id & 1 tx on-chain; payload berbeda ditolak 409",
+      "passed": true,
+      "detail": "202=10/10, uniqueCorr=1, tx=0x5a3d0477209cac0eac88b830ad5a3670b786470b873d9c98fa40ed4804138954, conflict=409"
+    },
+    {
+      "name": "Rate-limit burst melewati batas memicu HTTP 429 RATE_LIMIT_EXCEEDED tanpa 5xx crash",
+      "passed": false,
+      "detail": "sent=5250, 200=5250, 429=0, 5xx=0"
+    }
+  ]
+}

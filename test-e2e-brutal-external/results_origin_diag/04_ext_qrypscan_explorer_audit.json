@@ -1,0 +1,178 @@
+{
+  "suite": "FASE_2_04_EXT_QRYPSCAN_EXPLORER_AUDIT",
+  "startedAt": "2026-12-11T05:30:18.371Z",
+  "finishedAt": "2026-12-11T05:30:24.201Z",
+  "targets": {
+    "apiUrl": "https://api.qrypta.id",
+    "wsUrl": "wss://api.qrypta.id/api/v1/ws/handshake",
+    "graphqlUrl": "http://127.0.0.1:4000/graphql",
+    "explorerUrl": "http://127.0.0.1:3001",
+    "rpcUrl": "http://127.0.0.1:8545"
+  },
+  "passed": 7,
+  "failed": 4,
+  "total": 11,
+  "overallStatus": "GAGAL",
+  "metrics": {
+    "pageResults": [
+      {
+        "route": "/",
+        "status": 200,
+        "durationMs": 100.96,
+        "networkError": null
+      },
+      {
+        "route": "/audits",
+        "status": 200,
+        "durationMs": 11.39,
+        "networkError": null
+      },
+      {
+        "route": "/monitor",
+        "status": 200,
+        "durationMs": 6.49,
+        "networkError": null
+      },
+      {
+        "route": "/blocks",
+        "status": 200,
+        "durationMs": 28.35,
+        "networkError": null
+      },
+      {
+        "route": "/transactions",
+        "status": 200,
+        "durationMs": 18.89,
+        "networkError": null
+      },
+      {
+        "route": "/contracts",
+        "status": 500,
+        "durationMs": 17.08,
+        "networkError": null
+      }
+    ],
+    "chunkScan": {
+      "checkedChunks": 13,
+      "failedChunks": [],
+      "has100732817": [],
+      "hasActiveLocalEndpoints": [],
+      "informationalHelpStrings": [
+        {
+          "path": "/_next/static/chunks/pages/monitor-8743b8c062c80a3c.js",
+          "matches": [
+            "http://127.0.0.1"
+          ]
+        }
+      ],
+      "embeddedPublicGraphqlUrls": [
+        "https://indexer.qrypta.id/graphql"
+      ]
+    },
+    "graphqlHeavyLatencyMs": {
+      "count": 12,
+      "min": 12.88,
+      "avg": 244.52,
+      "p50": 277,
+      "p95": 337.42,
+      "p99": 337.42,
+      "max": 345.88,
+      "jitterStdDevMs": 101.2
+    },
+    "systemHealth": {
+      "besu": {
+        "status": "UP",
+        "blockHeight": "1930",
+        "peerCount": 5,
+        "latencyMs": 13,
+        "error": null
+      },
+      "vault": {
+        "status": "UP",
+        "latencyMs": 9,
+        "error": null
+      },
+      "rabbitmq": {
+        "status": "UP",
+        "queueReady": 0,
+        "queueUnacked": 0,
+        "dlqCount": 0,
+        "error": null
+      },
+      "redis": {
+        "status": "UP",
+        "latencyMs": 13,
+        "error": null
+      },
+      "txWorker": {
+        "status": "UP",
+        "lastHeartbeat": "2026-12-11T05:30:19.548Z",
+        "error": null
+      },
+      "middleware": {
+        "status": "UP",
+        "latencyMs": 2,
+        "error": null
+      },
+      "syncLag": 0,
+      "syncStatus": "SYNCED"
+    }
+  },
+  "checks": [
+    {
+      "name": "Target EXTERNAL_EXPLORER_URL memakai HTTPS publik non-loopback",
+      "passed": false,
+      "detail": "http://127.0.0.1:3001"
+    },
+    {
+      "name": "Target EXTERNAL_GRAPHQL_URL memakai HTTPS publik non-loopback",
+      "passed": false,
+      "detail": "http://127.0.0.1:4000/graphql"
+    },
+    {
+      "name": "Seluruh halaman QrypScan Explorer (/, /audits, /monitor, /blocks, /transactions, /contracts) merespons HTTP 200 OK",
+      "passed": false,
+      "detail": "[{\"route\":\"/\",\"status\":200,\"err\":null},{\"route\":\"/audits\",\"status\":200,\"err\":null},{\"route\":\"/monitor\",\"status\":200,\"err\":null},{\"route\":\"/blocks\",\"status\":200,\"err\":null},{\"route\":\"/transactions\",\"status\":200,\"err\":null},{\"route\":\"/contracts\",\"status\":500,\"err\":null}]"
+    },
+    {
+      "name": "Seluruh bundle asset JS Next.js (_next/static/*.js) dapat diunduh 200 OK",
+      "passed": true,
+      "detail": "checked=13, failed=0"
+    },
+    {
+      "name": "0 kemunculan IP internal 100.73.28.17 pada HTML & seluruh JS bundle",
+      "passed": true,
+      "detail": "chunk100=0, htmlInternal=[]"
+    },
+    {
+      "name": "Bundle JS tidak menanam fallback localhost:4000/3000 aktif & memakai URL GraphQL HTTPS publik",
+      "passed": true,
+      "detail": "activeLocal=[], embeddedHttps=[\"https://indexer.qrypta.id/graphql\"], helpStrings=[{\"path\":\"/_next/static/chunks/pages/monitor-8743b8c062c80a3c.js\",\"matches\":[\"http://127.0.0.1\"]}]"
+    },
+    {
+      "name": "SSR halaman /blocks & /transactions menerima data non-kosong dari GraphQL",
+      "passed": false,
+      "detail": "/blocks SSR totalCount=0 (kemungkinan fetch SSR ke GraphQL publik gagal); /transactions SSR totalCount=0 (kemungkinan fetch SSR ke GraphQL publik gagal)"
+    },
+    {
+      "name": "Query berat GraphQL (latestAuditEvents(100) + transactionsPaginated(50) + blocksPaginated(20) x10 paralel) sukses 0 error",
+      "passed": true,
+      "detail": "audits=100, txs=2331, stats={\"totalAudits\":4466,\"confirmedAudits\":2233,\"totalUniqueUsers\":2225}"
+    },
+    {
+      "name": "Rute detail dinamis Explorer (/tx/:hash, /block/:num, /audit/:id) semua merespons HTTP 200 OK",
+      "passed": true,
+      "detail": "200,200,200"
+    },
+    {
+      "name": "Akurasi monitoring systemHealth: 6/6 layanan UP, syncStatus=SYNCED, syncLag<=2, & cocok dengan RPC eth_blockNumber",
+      "passed": true,
+      "detail": "besu=1930/rpc=1930, peers=5, syncLag=0, status=SYNCED, dlq=0"
+    },
+    {
+      "name": "Query pipelineSummary & pipelineMonitor mengembalikan metrik agregat valid",
+      "passed": true,
+      "detail": "{\"queued\":0,\"submitted\":92,\"confirmed\":2045,\"failed\":54,\"stuck\":92,\"avgDurationMs\":220451}"
+    }
+  ]
+}

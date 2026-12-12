@@ -1,0 +1,92 @@
+{
+  "suite": "FASE_2_03_EXT_QRYPTA_HANDSHAKE_FLOW",
+  "startedAt": "2026-12-11T04:23:27.160Z",
+  "finishedAt": "2026-12-11T04:23:38.382Z",
+  "targets": {
+    "apiUrl": "http://127.0.0.1:3000",
+    "wsUrl": "ws://127.0.0.1:3000/api/v1/ws/handshake",
+    "graphqlUrl": "http://127.0.0.1:4000/graphql",
+    "explorerUrl": "http://127.0.0.1:3001",
+    "rpcUrl": "http://127.0.0.1:8545"
+  },
+  "passed": 10,
+  "failed": 2,
+  "total": 12,
+  "overallStatus": "GAGAL",
+  "metrics": {
+    "wsPushLatencyMs": 21.81,
+    "wsApproveLatencyMs": 29.59,
+    "httpLatencyMs": {
+      "count": 6,
+      "min": 4.1,
+      "avg": 21.8,
+      "p50": 16.42,
+      "p95": 31.34,
+      "p99": 31.34,
+      "max": 51.24,
+      "jitterStdDevMs": 16.19
+    }
+  },
+  "checks": [
+    {
+      "name": "Target API/GraphQL/RPC memakai HTTPS publik non-loopback",
+      "passed": false,
+      "detail": "http://127.0.0.1:3000"
+    },
+    {
+      "name": "Target WebSocket memakai WSS publik non-loopback",
+      "passed": false,
+      "detail": "ws://127.0.0.1:3000/api/v1/ws/handshake"
+    },
+    {
+      "name": "BTID issuance persisten (201), idempoten dengan Idempotency-Key, & tolak wallet invalid (400)",
+      "passed": true,
+      "detail": "btid=BTID-2026-8282-3104, replayBtid=BTID-2026-8282-3104, badStatus=400"
+    },
+    {
+      "name": "e-VOA lookup (200) & device push token registration (200) berhasil",
+      "passed": true,
+      "detail": "visa=Tourist Visit Visa (B1), pushStatus=200"
+    },
+    {
+      "name": "Merchant NMID resolve valid (200 MCH-3311) & NMID tak terdaftar ditolak (404)",
+      "passed": true,
+      "detail": "valid=200/MCH-3311, invalid=404"
+    },
+    {
+      "name": "WebSocket /ws/handshake terhubung & merespons heartbeat pong",
+      "passed": true,
+      "detail": "{\"action\":\"pong\",\"type\":\"heartbeat_ack\",\"timestamp\":1796963007,\"_receivedAt\":660.42618}"
+    },
+    {
+      "name": "Dynamic QR negatif (spoofed signature=401 & expired exp=400) ditolak tegas",
+      "passed": true,
+      "detail": "spoof=401, expired=400"
+    },
+    {
+      "name": "POST /verification/requests (201) mendorong consent_request via WS < 5 detik & muncul di GET pending list",
+      "passed": true,
+      "detail": "wsPushLatency=21.81ms, listFound=true"
+    },
+    {
+      "name": "Replay Dynamic QR nonce ditolak tegas HTTP 409 QR_NONCE_REPLAYED",
+      "passed": true,
+      "detail": "status=409, code=QR_NONCE_REPLAYED"
+    },
+    {
+      "name": "Consent Web3 EIP-712 diterima (202) & mendorong consent_approved ke Merchant WS < 5 detik",
+      "passed": true,
+      "detail": "wsApproveLatency=29.59ms"
+    },
+    {
+      "name": "Consent on-chain Besu (0x1, ecrecover==touristWallet), verification_request APPROVED+txHash, & QrypScan LogSaved",
+      "passed": true,
+      "detail": "tx=0xfa4736e37a3ceff31568e614c69b5b8085bb9b3741a23e25c72cdf1737b66c7f, onChainOk=true, reqUpdated=true"
+    },
+    {
+      "name": "Revocation (BTID_REVOKE) Web3 EIP-712 tercatat on-chain (0x1, ecrecover==touristWallet) & terindeks di QrypScan",
+      "passed": true,
+      "detail": "status=202, tx=0x8a75d8d82a75fffdf215958f9e39c9ff98d8c6f7f73815dfbcb7c35eb5983d80, onChainOk=true, gqlOk=true"
+    }
+  ]
+}
