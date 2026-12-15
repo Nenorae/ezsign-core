@@ -52,10 +52,49 @@ log_header() {
     echo -e "${PURPLE}======================================================================${NC}"
 }
 
-# Baca .env jika ada
-if [ -f "$ENV_FILE" ]; then
-    export $(grep -v '^#' "$ENV_FILE" | xargs -d '\n' 2>/dev/null) || true
-fi
+# Baca .env dengan aman (menjaga nilai berspasi seperti RATE_LIMIT_WINDOW=1 minute)
+load_env_file() {
+    local env_path="$1"
+    [ -f "$env_path" ] || return 0
+
+    if command -v node >/dev/null 2>&1 && [ -d "$BASE_DIR/node_modules/dotenv" ]; then
+        local env_exports
+        env_exports="$(ENV_FILE_TO_LOAD="$env_path" NODE_PATH="$BASE_DIR/node_modules" node <<'EOF'
+const fs = require("fs");
+const dotenv = require("dotenv");
+const parsed = dotenv.parse(fs.readFileSync(process.env.ENV_FILE_TO_LOAD, "utf8"));
+for (const [k, v] of Object.entries(parsed)) {
+  if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(k) && !(k in process.env)) {
+    const escaped = String(v).replace(/'/g, "'\\''");
+    console.log(`export ${k}='${escaped}'`);
+  }
+}
+EOF
+)"
+        eval "$env_exports"
+        return 0
+    fi
+
+    while IFS= read -r line || [ -n "$line" ]; do
+        line="${line%$'\r'}"
+        if [[ -z "$line" || "$line" =~ ^[[:space:]]*# ]]; then
+            continue
+        fi
+        if [[ "$line" =~ ^[[:space:]]*([A-Za-z_][A-Za-z0-9_]*)=(.*)$ ]]; then
+            local key="${BASH_REMATCH[1]}"
+            local val="${BASH_REMATCH[2]}"
+            val="${val#"${val%%[![:space:]]*}"}"
+            if [[ "$val" =~ ^\"(.*)\"$ || "$val" =~ ^\'(.*)\'$ ]]; then
+                val="${BASH_REMATCH[1]}"
+            fi
+            if [ -z "${!key+x}" ]; then
+                export "$key=$val"
+            fi
+        fi
+    done < "$env_path"
+}
+
+load_env_file "$ENV_FILE"
 
 VAULT_PORT=8200
 VAULT_ADDR="http://127.0.0.1:$VAULT_PORT"
