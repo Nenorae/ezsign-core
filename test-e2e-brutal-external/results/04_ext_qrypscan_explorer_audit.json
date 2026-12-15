@@ -1,7 +1,7 @@
 {
   "suite": "FASE_2_04_EXT_QRYPSCAN_EXPLORER_AUDIT",
-  "startedAt": "2026-12-11T09:11:04.360Z",
-  "finishedAt": "2026-12-11T09:11:08.185Z",
+  "startedAt": "2026-12-15T10:47:13.500Z",
+  "finishedAt": "2026-12-15T10:47:17.461Z",
   "targets": {
     "apiUrl": "https://api.nenorae.my.id",
     "wsUrl": "wss://api.nenorae.my.id/api/v1/ws/handshake",
@@ -9,46 +9,46 @@
     "explorerUrl": "https://explorer.nenorae.my.id",
     "rpcUrl": "https://besu.nenorae.my.id"
   },
-  "passed": 11,
-  "failed": 0,
+  "passed": 10,
+  "failed": 1,
   "total": 11,
-  "overallStatus": "LULUS",
+  "overallStatus": "GAGAL",
   "metrics": {
     "pageResults": [
       {
         "route": "/",
         "status": 200,
-        "durationMs": 272.15,
+        "durationMs": 317.31,
         "networkError": null
       },
       {
         "route": "/audits",
         "status": 200,
-        "durationMs": 96.8,
+        "durationMs": 85.32,
         "networkError": null
       },
       {
         "route": "/monitor",
         "status": 200,
-        "durationMs": 81.64,
+        "durationMs": 88.4,
         "networkError": null
       },
       {
         "route": "/blocks",
         "status": 200,
-        "durationMs": 120.04,
+        "durationMs": 309.56,
         "networkError": null
       },
       {
         "route": "/transactions",
         "status": 200,
-        "durationMs": 137.18,
+        "durationMs": 147.54,
         "networkError": null
       },
       {
         "route": "/contracts",
         "status": 200,
-        "durationMs": 98.84,
+        "durationMs": 136.6,
         "networkError": null
       }
     ],
@@ -71,25 +71,25 @@
     },
     "graphqlHeavyLatencyMs": {
       "count": 12,
-      "min": 137.91,
-      "avg": 344.87,
-      "p50": 394.55,
-      "p95": 416.78,
-      "p99": 416.78,
-      "max": 420.13,
-      "jitterStdDevMs": 94.61
+      "min": 155.76,
+      "avg": 380.52,
+      "p50": 420.46,
+      "p95": 471.79,
+      "p99": 471.79,
+      "max": 500.56,
+      "jitterStdDevMs": 114.77
     },
     "systemHealth": {
       "besu": {
         "status": "UP",
-        "blockHeight": "2154",
+        "blockHeight": "2282",
         "peerCount": 5,
-        "latencyMs": 11,
+        "latencyMs": 10,
         "error": null
       },
       "vault": {
         "status": "UP",
-        "latencyMs": 10,
+        "latencyMs": 4,
         "error": null
       },
       "rabbitmq": {
@@ -101,18 +101,18 @@
       },
       "redis": {
         "status": "UP",
-        "latencyMs": 9,
+        "latencyMs": 10,
         "error": null
       },
       "txWorker": {
         "status": "UP",
-        "lastHeartbeat": "2026-12-11T09:11:04.757Z",
+        "lastHeartbeat": "2026-12-15T10:47:09.940Z",
         "error": null
       },
       "middleware": {
-        "status": "UP",
+        "status": "DOWN",
         "latencyMs": 2,
-        "error": null
+        "error": "HTTP 500: Internal Server Error"
       },
       "syncLag": 0,
       "syncStatus": "SYNCED"
@@ -157,7 +157,7 @@
     {
       "name": "Query berat GraphQL (latestAuditEvents(100) + transactionsPaginated(50) + blocksPaginated(20) x10 paralel) sukses 0 error",
       "passed": true,
-      "detail": "audits=100, txs=2341, stats={\"totalAudits\":4486,\"confirmedAudits\":2243,\"totalUniqueUsers\":2234}"
+      "detail": "audits=100, txs=2359, stats={\"totalAudits\":4522,\"confirmedAudits\":2261,\"totalUniqueUsers\":2251}"
     },
     {
       "name": "Rute detail dinamis Explorer (/tx/:hash, /block/:num, /audit/:id) semua merespons HTTP 200 OK",
@@ -166,13 +166,13 @@
     },
     {
       "name": "Akurasi monitoring systemHealth: 6/6 layanan UP, syncStatus=SYNCED, syncLag<=2, & cocok dengan RPC eth_blockNumber",
-      "passed": true,
-      "detail": "besu=2154/rpc=2154, peers=5, syncLag=0, status=SYNCED, dlq=0"
+      "passed": false,
+      "detail": "besu=2282/rpc=2282, peers=5, syncLag=0, status=SYNCED, dlq=0"
     },
     {
       "name": "Query pipelineSummary & pipelineMonitor mengembalikan metrik agregat valid",
       "passed": true,
-      "detail": "{\"queued\":0,\"submitted\":98,\"confirmed\":2055,\"failed\":54,\"stuck\":98,\"avgDurationMs\":219416}"
+      "detail": "{\"queued\":0,\"submitted\":0,\"confirmed\":18,\"failed\":0,\"stuck\":0,\"avgDurationMs\":6952}"
     }
   ]
 }

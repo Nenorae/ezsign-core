@@ -1,7 +1,7 @@
 {
   "suite": "FASE_2_02_EXT_WEB2_WEB3_TORTURE",
-  "startedAt": "2026-12-11T09:10:13.650Z",
-  "finishedAt": "2026-12-11T09:10:48.629Z",
+  "startedAt": "2026-12-15T10:46:36.094Z",
+  "finishedAt": "2026-12-15T10:47:12.804Z",
   "targets": {
     "apiUrl": "https://api.nenorae.my.id",
     "wsUrl": "wss://api.nenorae.my.id/api/v1/ws/handshake",
@@ -16,49 +16,49 @@
   "metrics": {
     "web2LatencyMs": {
       "count": 1,
-      "min": 127.24,
-      "avg": 127.24,
-      "p50": 127.24,
-      "p95": 127.24,
-      "p99": 127.24,
-      "max": 127.24,
+      "min": 136.36,
+      "avg": 136.36,
+      "p50": 136.36,
+      "p95": 136.36,
+      "p99": 136.36,
+      "max": 136.36,
       "jitterStdDevMs": 0
     },
     "web3LatencyMs": {
       "count": 5,
-      "min": 190.53,
-      "avg": 336.01,
-      "p50": 295.63,
-      "p95": 456.94,
-      "p99": 456.94,
-      "max": 536.94,
-      "jitterStdDevMs": 138.77
+      "min": 190.63,
+      "avg": 323.59,
+      "p50": 199.26,
+      "p95": 414.26,
+      "p99": 414.26,
+      "max": 619.21,
+      "jitterStdDevMs": 170.52
     },
     "graphqlLatencyMs": {
       "count": 6,
-      "min": 82.27,
-      "avg": 94.95,
-      "p50": 84.38,
-      "p95": 88.14,
-      "p99": 88.14,
-      "max": 143.88,
-      "jitterStdDevMs": 21.98
+      "min": 93.6,
+      "avg": 108.7,
+      "p50": 98.95,
+      "p95": 119.65,
+      "p99": 119.65,
+      "max": 141.83,
+      "jitterStdDevMs": 17.04
     },
     "rpcLatencyMs": {
       "count": 6,
-      "min": 78.42,
-      "avg": 110.77,
-      "p50": 81.86,
-      "p95": 163.47,
-      "p99": 163.47,
-      "max": 174.75,
-      "jitterStdDevMs": 41.43
+      "min": 92.02,
+      "avg": 170.57,
+      "p50": 108.69,
+      "p95": 215.26,
+      "p99": 215.26,
+      "max": 366.1,
+      "jitterStdDevMs": 96.53
     },
     "rateLimitBurst": {
       "sentCount": 5250,
-      "status200Count": 5250,
+      "status200Count": 4973,
       "status429Count": 0,
-      "status5xxCount": 0
+      "status5xxCount": 277
     }
   },
   "checks": [
@@ -95,12 +95,12 @@
     {
       "name": "Web2 valid diterima API publik HTTP 202",
       "passed": true,
-      "detail": "status=202, dur=127.24ms"
+      "detail": "status=202, dur=136.36ms"
     },
     {
       "name": "Web2 valid terkonfirmasi black-box: GraphQL CONFIRMED + RPC receipt 0x1 + event LogSaved",
       "passed": true,
-      "detail": "status=CONFIRMED, tx=0x921d1a908713eb54cb565d1159db2093125a0667066c9ce1c2d9129427b587f8, rpc=true, gqlEvent=true"
+      "detail": "status=CONFIRMED, tx=0x008d1f81d0e6d717b973541394c0866f3379331b0abff6e85d375b86b9e6c1e5, rpc=true, gqlEvent=true"
     },
     {
       "name": "Web3 EIP-712 (5 dompet) diterima API publik HTTP 202",
@@ -130,12 +130,12 @@
     {
       "name": "Duplicate Idempotency-Key paralel 10x mengembalikan 1 correlation_id & 1 tx on-chain; payload berbeda ditolak 409",
       "passed": true,
-      "detail": "202=10/10, uniqueCorr=1, tx=0x5a3d0477209cac0eac88b830ad5a3670b786470b873d9c98fa40ed4804138954, conflict=409"
+      "detail": "202=10/10, uniqueCorr=1, tx=0xb6f2661ac376c697a5c7e2c8bf48d7ff2954a5cadf57a9e8dd596b0ad91d4e6d, conflict=409"
     },
     {
       "name": "Rate-limit burst melewati batas memicu HTTP 429 RATE_LIMIT_EXCEEDED tanpa 5xx crash",
       "passed": false,
-      "detail": "sent=5250, 200=5250, 429=0, 5xx=0"
+      "detail": "sent=5250, 200=4973, 429=0, 5xx=277"
     }
   ]
 }

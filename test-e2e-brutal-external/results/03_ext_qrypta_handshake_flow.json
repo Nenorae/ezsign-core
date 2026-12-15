@@ -1,7 +1,7 @@
 {
   "suite": "FASE_2_03_EXT_QRYPTA_HANDSHAKE_FLOW",
-  "startedAt": "2026-12-11T09:10:48.967Z",
-  "finishedAt": "2026-12-11T09:11:04.047Z",
+  "startedAt": "2026-12-15T10:47:13.037Z",
+  "finishedAt": "2026-12-15T10:47:13.292Z",
   "targets": {
     "apiUrl": "https://api.nenorae.my.id",
     "wsUrl": "wss://api.nenorae.my.id/api/v1/ws/handshake",
@@ -9,24 +9,11 @@
     "explorerUrl": "https://explorer.nenorae.my.id",
     "rpcUrl": "https://besu.nenorae.my.id"
   },
-  "passed": 12,
-  "failed": 0,
-  "total": 12,
-  "overallStatus": "LULUS",
-  "metrics": {
-    "wsPushLatencyMs": 69.04,
-    "wsApproveLatencyMs": 75.48,
-    "httpLatencyMs": {
-      "count": 6,
-      "min": 64.97,
-      "avg": 76.87,
-      "p50": 71.49,
-      "p95": 79.35,
-      "p99": 79.35,
-      "max": 101.55,
-      "jitterStdDevMs": 12.39
-    }
-  },
+  "passed": 2,
+  "failed": 2,
+  "total": 4,
+  "overallStatus": "GAGAL",
+  "metrics": {},
   "checks": [
     {
       "name": "Target API/GraphQL/RPC memakai HTTPS publik non-loopback",
@@ -39,54 +26,14 @@
       "detail": "wss://api.nenorae.my.id/api/v1/ws/handshake"
     },
     {
-      "name": "BTID issuance persisten (201), idempoten dengan Idempotency-Key, & tolak wallet invalid (400)",
-      "passed": true,
-      "detail": "btid=BTID-2026-3041-5691, replayBtid=BTID-2026-3041-5691, badStatus=400"
+      "name": "Konektivitas gerbang API publik untuk alur Qrypta",
+      "passed": false,
+      "detail": "HTTP 500"
     },
     {
-      "name": "e-VOA lookup (200) & device push token registration (200) berhasil",
-      "passed": true,
-      "detail": "visa=Tourist Visit Visa (B1), pushStatus=200"
-    },
-    {
-      "name": "Merchant NMID resolve valid (200 MCH-3311) & NMID tak terdaftar ditolak (404)",
-      "passed": true,
-      "detail": "valid=200/MCH-3311, invalid=404"
-    },
-    {
-      "name": "WebSocket /ws/handshake terhubung & merespons heartbeat pong",
-      "passed": true,
-      "detail": "{\"action\":\"pong\",\"type\":\"heartbeat_ack\",\"timestamp\":1796980250,\"_receivedAt\":1525.093077}"
-    },
-    {
-      "name": "Dynamic QR negatif (spoofed signature=401 & expired exp=400) ditolak tegas",
-      "passed": true,
-      "detail": "spoof=401, expired=400"
-    },
-    {
-      "name": "POST /verification/requests (201) mendorong consent_request via WS < 5 detik & muncul di GET pending list",
-      "passed": true,
-      "detail": "wsPushLatency=69.04ms, listFound=true"
-    },
-    {
-      "name": "Replay Dynamic QR nonce ditolak tegas HTTP 409 QR_NONCE_REPLAYED",
-      "passed": true,
-      "detail": "status=409, code=QR_NONCE_REPLAYED"
-    },
-    {
-      "name": "Consent Web3 EIP-712 diterima (202) & mendorong consent_approved ke Merchant WS < 5 detik",
-      "passed": true,
-      "detail": "wsApproveLatency=75.48ms"
-    },
-    {
-      "name": "Consent on-chain Besu (0x1, ecrecover==touristWallet), verification_request APPROVED+txHash, & QrypScan LogSaved",
-      "passed": true,
-      "detail": "tx=0x1e0b0707160e715906f987fc1a9ddb36836ce9d9fd9fa51a719f0299450782b4, onChainOk=true, reqUpdated=true"
-    },
-    {
-      "name": "Revocation (BTID_REVOKE) Web3 EIP-712 tercatat on-chain (0x1, ecrecover==touristWallet) & terindeks di QrypScan",
-      "passed": true,
-      "detail": "status=202, tx=0x776de5a8811a7be8919905d373b341fb3d1d4229865711683852b54c39c3c2ec, onChainOk=true, gqlOk=true"
+      "name": "Siklus penuh BTID + e-VOA + NMID + Dynamic QR + WSS + Consent EIP-712 + Revocation",
+      "passed": false,
+      "detail": "Dibatalkan karena API publik tidak terjangkau"
     }
   ]
 }
