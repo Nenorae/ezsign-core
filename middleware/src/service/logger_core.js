@@ -10,6 +10,7 @@ const defaultRabbitmq = require('../broker/rabbitmq');
 const defaultRedisStore = require('../repository/redis_store');
 const STAGES = require('../../../shared/errorStages');
 const web3Crypto = require('../../../shared/web3Crypto');
+const piiGuard = require('../../../shared/piiGuard');
 
 class LoggerCoreService {
   constructor(dependencies = {}) {
@@ -81,6 +82,7 @@ class LoggerCoreService {
     }
 
     const docType = String(payload.docType || payload.doc_type || 'KTP');
+    piiGuard.assertNoPiiInMetadata(payload.metadata);
     const metadata = web3Crypto.stripTransientChallengeMetadata(payload.metadata || {});
     const timestamp =
       payload.timestamp !== undefined && payload.timestamp !== null && payload.timestamp !== ''
@@ -322,6 +324,8 @@ class LoggerCoreService {
     const { uuid, client_type, docType, metadata, timestamp } = payload;
     const correlationId = context.correlationId || nodeCrypto.randomUUID();
 
+    piiGuard.assertNoPiiInMetadata(metadata);
+
     // Pre-validasi Web3 ketat sebelum menulis DB atau mengirim ke antrean
     let verifiedWeb3 = null;
     if (client_type === 'web3') {
@@ -451,6 +455,8 @@ class LoggerCoreService {
   async processEip191OfflineAudit(payload, context = {}) {
     const { uuid, signature, docType, metadata, timestamp, canonicalMessage } = payload;
     const correlationId = context.correlationId || nodeCrypto.randomUUID();
+
+    piiGuard.assertNoPiiInMetadata(metadata);
 
     if (!uuid || typeof uuid !== 'string' || uuid.trim().length === 0) {
       throw new ValidationFailError('Parameter uuid wajib diisi.');

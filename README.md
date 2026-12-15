@@ -11,6 +11,14 @@ Repositori inti sistem logging audit identitas digital **ezSign** berbasis arsit
   - [Dokumentasi Teknis Middleware](middleware/DOKUMENTASI_TEKNIS_DAN_LOG_PERUBAHAN.md)
 - **`tx-worker/`**: Asynchronous transaction worker penandatanganan via HashiCorp Vault KMS dan injeksi transaksi ke RPC Besu.
   - [Spesifikasi Teknis TX-Worker](tx-worker/Spesifikasi_Teknis_TX_Worker.md)
-- **`test-e2e/`**: Skrip dan laporan pengujian end-to-end integrasi sistem.
-- **`docs/`**: Dokumentasi modular terpadu (Rekapitulasi Milestone, Migrasi Database, Arsitektur, Data Pengujian, dan Skripsi).
+- **`tests/unit/`**: Unit test Node murni (`node:test`) untuk kriptografi EIP-712/EIP-191, `piiGuard`, rate-limiter Fastify, dan `GapResolver`.
+- **`tests/internal/`**: Audit white-box komponen privat (Web2 upstream stub, RabbitMQ Zero-PII, mixed load 1.000 tx, chaos engineering, worker nonce recovery, dan DB hardening) yang diarahkan ke endpoint produksi Cloudflare.
+- **`test-e2e-brutal-external/`**: Suite black-box produksi kanonikal (`npm run test:prod`) melalui domain Cloudflare publik (`https://*.nenorae.my.id`).
+- **`docs/`**: Dokumentasi modular terpadu (Rekapitulasi Milestone, Migrasi Database, Arsitektur, Data Pengujian, Arsip Pengujian Legacy, dan Skripsi).
 - **`visualisasi_hasil_uji/`**: Artifak grafis dan notebook visualisasi presentasi dosen (300 DPI, rasio 16:9).
+
+## Menjalankan Pengujian
+
+- `npm test` — Menjalankan unit test Node (`tests/unit/*.test.js`) dan unit test smart contract Hardhat (`smartcontract/test/*.test.js`).
+- `npm run test:prod` — Menjalankan suite produksi black-box eksternal (`test-e2e-brutal-external/run_all_phase2.sh`).
+- `npm run test:internal` — Menjalankan suite audit komponen internal (`tests/internal/run_internal_audit.sh`).

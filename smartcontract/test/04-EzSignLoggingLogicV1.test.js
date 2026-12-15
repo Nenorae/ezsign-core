@@ -416,18 +416,35 @@ describe("EzSignLoggingLogicV1 — Core Integration", function () {
   // ADMIN CONFIG
   // ══════════════════════════════════════════════════════════════
 
-  describe("Admin Config (via non-proxy-admin signer)", function () {
-    // Admin ACM = admin = proxy admin. Karena Transparent Proxy,
-    // admin tidak bisa fallback. Untuk test admin functions di logic,
-    // kita perlu proxy admin terpisah. Untuk sekarang, test maxBatchSize
-    // dan pause langsung di implementation (bukan via proxy).
+  describe("Admin Config (via ProxyAdmin terpisah)", function () {
+    // Transparent Proxy: ketika proxyAdmin != acmAdmin, admin ACM dapat memanggil
+    // fungsi konfigurasi admin pada EzSignLoggingLogicV1 melalui proxy.
+    it("harus bisa update maxBatchSize via proxy saat ProxyAdmin dipisahkan", async function () {
+      await sys.proxy.connect(sys.admin).changeAdmin(sys.worker2.address);
 
-    it("harus bisa update maxBatchSize langsung di implementation", async function () {
-      // Ini test implementation langsung (bukan via proxy) — untuk validasi logika
-      // Di production, gunakan ProxyAdmin contract terpisah
-      // Implementation langsung punya state sendiri (belum initialized),
-      // jadi kita skip proxy check di sini.
-      // Test via proxy memerlukan admin terpisah dari proxy admin.
+      await expect(sys.proxyAsLogic.connect(sys.admin).setMaxBatchSize(100))
+        .to.emit(sys.proxyAsLogic, "MaxBatchSizeUpdated")
+        .withArgs(sys.MAX_BATCH, 100, sys.admin.address);
+
+      expect(
+        await sys.proxyAsLogic.connect(sys.worker1).maxBatchSize()
+      ).to.equal(100);
+    });
+
+    it("harus revert jika non-admin memanggil setMaxBatchSize atau nilai batch di luar batas", async function () {
+      await sys.proxy.connect(sys.admin).changeAdmin(sys.worker2.address);
+
+      await expect(
+        sys.proxyAsLogic.connect(sys.attacker).setMaxBatchSize(10)
+      ).to.be.revertedWithCustomError(sys.proxyAsLogic, "EZL_NotAdmin");
+
+      await expect(
+        sys.proxyAsLogic.connect(sys.admin).setMaxBatchSize(0)
+      ).to.be.revertedWithCustomError(sys.proxyAsLogic, "EZL_BatchTooLarge");
+
+      await expect(
+        sys.proxyAsLogic.connect(sys.admin).setMaxBatchSize(201)
+      ).to.be.revertedWithCustomError(sys.proxyAsLogic, "EZL_BatchTooLarge");
     });
   });
 });

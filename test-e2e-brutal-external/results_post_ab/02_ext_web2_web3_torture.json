@@ -1,0 +1,156 @@
+{
+  "suite": "FASE_2_02_EXT_WEB2_WEB3_TORTURE",
+  "startedAt": "2026-12-15T12:06:29.349Z",
+  "finishedAt": "2026-12-15T12:07:17.834Z",
+  "targets": {
+    "apiUrl": "https://api.nenorae.my.id",
+    "wsUrl": "wss://api.nenorae.my.id/api/v1/ws/handshake",
+    "graphqlUrl": "https://indexer.nenorae.my.id/graphql",
+    "explorerUrl": "https://explorer.nenorae.my.id",
+    "rpcUrl": "https://besu.nenorae.my.id"
+  },
+  "passed": 18,
+  "failed": 0,
+  "total": 18,
+  "overallStatus": "LULUS",
+  "metrics": {
+    "web2LatencyMs": {
+      "count": 1,
+      "min": 129.01,
+      "avg": 129.01,
+      "p50": 129.01,
+      "p95": 129.01,
+      "p99": 129.01,
+      "max": 129.01,
+      "jitterStdDevMs": 0
+    },
+    "web3LatencyMs": {
+      "count": 5,
+      "min": 166.21,
+      "avg": 233.74,
+      "p50": 201.58,
+      "p95": 289.11,
+      "p99": 289.11,
+      "max": 343.08,
+      "jitterStdDevMs": 70.48
+    },
+    "graphqlLatencyMs": {
+      "count": 6,
+      "min": 80.48,
+      "avg": 93.93,
+      "p50": 88.33,
+      "p95": 108.54,
+      "p99": 108.54,
+      "max": 111.32,
+      "jitterStdDevMs": 11.66
+    },
+    "rpcLatencyMs": {
+      "count": 6,
+      "min": 67.88,
+      "avg": 110.58,
+      "p50": 76.97,
+      "p95": 162.01,
+      "p99": 162.01,
+      "max": 185.98,
+      "jitterStdDevMs": 46.11
+    },
+    "rateLimitBurst": {
+      "sentCount": 5113,
+      "status200Count": 4945,
+      "status429Count": 168,
+      "status5xxCount": 0
+    }
+  },
+  "checks": [
+    {
+      "name": "Target EXTERNAL_API_URL menggunakan HTTPS publik non-loopback",
+      "passed": true,
+      "detail": "https://api.nenorae.my.id"
+    },
+    {
+      "name": "Target EXTERNAL_GRAPHQL_URL menggunakan HTTPS publik non-loopback",
+      "passed": true,
+      "detail": "https://indexer.nenorae.my.id/graphql"
+    },
+    {
+      "name": "Target EXTERNAL_RPC_URL menggunakan HTTPS publik non-loopback",
+      "passed": true,
+      "detail": "https://besu.nenorae.my.id"
+    },
+    {
+      "name": "Konektivitas publik API (/health) aktif",
+      "passed": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "Konektivitas publik QrypScan GraphQL aktif",
+      "passed": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "Konektivitas publik Besu JSON-RPC aktif",
+      "passed": true,
+      "detail": "status=200, chainId=0x539"
+    },
+    {
+      "name": "Web2 valid diterima API publik HTTP 202",
+      "passed": true,
+      "detail": "status=202, dur=129.01ms"
+    },
+    {
+      "name": "Web2 valid terkonfirmasi black-box: GraphQL CONFIRMED + RPC receipt 0x1 + event LogSaved",
+      "passed": true,
+      "detail": "status=CONFIRMED, tx=0x3cb8e21df161fb14c638078fc197c3f03185c193da1d32197e7e130ea80aeb22, rpc=true, gqlEvent=true"
+    },
+    {
+      "name": "Web3 EIP-712 (5 dompet) diterima API publik HTTP 202",
+      "passed": true,
+      "detail": "accepted=5/5"
+    },
+    {
+      "name": "Web3 EIP-712 terkonfirmasi di GraphQL & event LogSaved terindeks (5/5)",
+      "passed": true,
+      "detail": "confirmed=5/5, gqlEvents=5/5"
+    },
+    {
+      "name": "ORACLE KRIPTOGRAFI BLACK-BOX: ecrecover(digest, calldata.clientSignature) === walletKlien (5/5)",
+      "passed": true,
+      "detail": "5/5"
+    },
+    {
+      "name": "Seluruh 5 serangan Web3 (0x, spoofing, high-s, tampering, replay) ditolak HTTP 400/401",
+      "passed": true,
+      "detail": "0x=400, spoof=401, highS=400, tamper=400, once=202, replay=401"
+    },
+    {
+      "name": "Serangan Web3 Lanjutan (65-byte garbage, v=0/1/99, r=0) ditolak HTTP 400/401",
+      "passed": true,
+      "detail": "[{\"label\":\"garbage_raw\",\"status\":400,\"code\":\"VALIDATION_WEB3_SIG_INVALID\"},{\"label\":\"garbage_lows\",\"status\":401,\"code\":\"VALIDATION_WEB3_SIGNER_MISMATCH\"},{\"label\":\"v=0\",\"status\":400,\"code\":\"VALIDATION_WEB3_SIG_INVALID\"},{\"label\":\"v=1\",\"status\":400,\"code\":\"VALIDATION_WEB3_SIG_INVALID\"},{\"label\":\"v=99\",\"status\":400,\"code\":\"VALIDATION_WEB3_SIG_INVALID\"},{\"label\":\"r=0\",\"status\":400,\"code\":\"VALIDATION_WEB3_SIG_INVALID\"}]"
+    },
+    {
+      "name": "Expired Challenge (401) & 5x Parallel Replay Race (1x 202, 4x 401) tertangani atomik",
+      "passed": true,
+      "detail": "expired=401/VALIDATION_WEB3_CHALLENGE_EXPIRED, race202=1, race401=4"
+    },
+    {
+      "name": "Payload malformed JSON, schema ilegal, oversized (>1MB), & PII metadata ditolak HTTP 400/413",
+      "passed": true,
+      "detail": "malJson=400, malSchema=400, oversized=413, pii=400/VALIDATION_PII_FORBIDDEN"
+    },
+    {
+      "name": "Duplicate Idempotency-Key paralel 10x mengembalikan 1 correlation_id & 1 tx on-chain; payload berbeda ditolak 409",
+      "passed": true,
+      "detail": "202=10/10, uniqueCorr=1, tx=0x6f37bb23e74f67c3b1a48e161dac78e4f03ef4874719fdab2d5a29ee59f488bf, conflict=409"
+    },
+    {
+      "name": "Endpoint POST /api/v1/web3/verify-eip191 menerima signature sah (200 EIP191_VERIFIED) & menolak spoof/tamper/invalid (4xx)",
+      "passed": true,
+      "detail": "ok=200/EIP191_VERIFIED, spoof=401, tamper=400, badSig=400"
+    },
+    {
+      "name": "Rate-limit burst melewati batas memicu HTTP 429 RATE_LIMIT_EXCEEDED tanpa 5xx crash",
+      "passed": true,
+      "detail": "sent=5113, 200=4945, 429=168, 5xx=0"
+    }
+  ]
+}

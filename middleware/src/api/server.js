@@ -7,8 +7,39 @@ const crypto = require('crypto');
 const controllerRoutes = require('./controller');
 const { HandshakeWebSocketHub } = require('./ws_handshake');
 
+function getRateLimitClientIp(request) {
+  const cfIp = request.headers['cf-connecting-ip'];
+  if (typeof cfIp === 'string' && cfIp.trim().length > 0) {
+    return cfIp.trim();
+  }
+  const xff = request.headers['x-forwarded-for'];
+  if (Array.isArray(xff) && xff.length > 0) {
+    const first = String(xff[0]).split(',')[0].trim();
+    if (first) return first;
+  } else if (typeof xff === 'string' && xff.trim().length > 0) {
+    const first = xff.split(',')[0].trim();
+    if (first) return first;
+  }
+  return request.ip || request.socket?.remoteAddress || 'unknown';
+}
+
+function isLoopbackIp(ip) {
+  const raw = String(ip || '').trim().toLowerCase();
+  return raw === '127.0.0.1' || raw === '::1' || raw === '::ffff:127.0.0.1';
+}
+
+function isInternalLoopbackHealthCheck(request) {
+  const pathOnly = String(request.url || '').split('?')[0];
+  if (pathOnly !== '/health') return false;
+  if (request.headers['cf-connecting-ip'] || request.headers['x-forwarded-for']) {
+    return false;
+  }
+  return isLoopbackIp(request.ip) || isLoopbackIp(request.socket?.remoteAddress);
+}
+
 async function buildServer(options = {}) {
   const server = Fastify({
+    trustProxy: options.trustProxy ?? true,
     logger: options.logger !== undefined ? options.logger : {
       level: process.env.LOG_LEVEL || 'info',
       serializers: {
@@ -66,10 +97,13 @@ async function buildServer(options = {}) {
   await server.register(rateLimit, {
     max: options.rateLimit?.max ?? Number(process.env.RATE_LIMIT_MAX || 5000),
     timeWindow: options.rateLimit?.timeWindow ?? (process.env.RATE_LIMIT_WINDOW || '1 minute'),
+    keyGenerator: options.rateLimit?.keyGenerator ?? getRateLimitClientIp,
+    allowList: options.rateLimit?.allowList ?? isInternalLoopbackHealthCheck,
     errorResponseBuilder: (request, context) => ({
+      statusCode: context.statusCode || 429,
       success: false,
       error: {
-        code: 'RATE_LIMIT_EXCEEDED',
+        code: context.ban ? 'RATE_LIMIT_BANNED' : 'RATE_LIMIT_EXCEEDED',
         message: `Terlalu banyak permintaan. Batas ${context.max} request per ${context.after} terlampaui.`
       },
       correlation_id: request.id
@@ -97,8 +131,8 @@ async function buildServer(options = {}) {
       return reply.code(429).send({
         success: false,
         error: {
-          code: 'RATE_LIMIT_EXCEEDED',
-          message: error.message
+          code: error.error?.code || error.code || 'RATE_LIMIT_EXCEEDED',
+          message: error.error?.message || error.message || 'Terlalu banyak permintaan.'
         },
         correlation_id: request.id
       });
@@ -108,8 +142,8 @@ async function buildServer(options = {}) {
       return reply.code(error.statusCode).send({
         success: false,
         error: {
-          code: error.code || 'BAD_REQUEST',
-          message: error.message
+          code: error.error?.code || error.code || 'BAD_REQUEST',
+          message: error.error?.message || error.message || 'Permintaan tidak valid.'
         },
         correlation_id: request.id
       });

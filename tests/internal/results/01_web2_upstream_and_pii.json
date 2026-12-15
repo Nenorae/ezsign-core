@@ -1,0 +1,110 @@
+{
+  "suite": "INTERNAL_01_WEB2_UPSTREAM_AND_PII",
+  "startedAt": "2026-12-15T12:08:04.189Z",
+  "finishedAt": "2026-12-15T12:08:22.144Z",
+  "targets": {
+    "middlewareUrl": "https://api.nenorae.my.id",
+    "besuRpcUrl": "https://besu.nenorae.my.id",
+    "graphqlUrl": "https://indexer.nenorae.my.id/graphql"
+  },
+  "passed": 17,
+  "failed": 0,
+  "total": 17,
+  "overallStatus": "LULUS",
+  "metrics": {
+    "upstreamCallsObserved": 7,
+    "latenciesMs": {
+      "valid200": 61.03,
+      "notFound404": 9.17,
+      "err500": 6.21,
+      "timeoutSlow": 156.98
+    }
+  },
+  "checks": [
+    {
+      "name": "Middleware terisolasi (MOCK_EZSIGN_API=false) aktif di port 3091",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "(a1) Upstream 200 Valid diterima middleware HTTP 202",
+      "passed": true,
+      "detail": "status=202, dur=61.03ms"
+    },
+    {
+      "name": "(a2) Middleware benar-benar memanggil upstream HTTP (MOCK_EZSIGN_API=false) + propagasi x-correlation-id",
+      "passed": true,
+      "detail": "{\"uuid\":\"web2-valid-1797336485542\",\"correlationId\":\"p1-w2-valid-1797336485542\",\"receivedAt\":\"2026-12-15T12:08:05.578Z\"}"
+    },
+    {
+      "name": "(a2b) Idempotent upsert ezsign.identity_mappings konsisten untuk UUID berulang",
+      "passed": true,
+      "detail": "hash=0x819f52675d62a3b638f8d42a79e35885b1a3b284dcd775179e37e720912cde21, count=2"
+    },
+    {
+      "name": "(a3) Transaksi Web2 valid terproses hingga CONFIRMED di DB",
+      "passed": true,
+      "detail": "tx=0x3094fc2e15e501f32f7b95f96a370fc0edd0ea771775ea807b580a04f50d702f, block=2296"
+    },
+    {
+      "name": "(a4) Receipt on-chain Besu status === 0x1",
+      "passed": true,
+      "detail": "tx=0x3094fc2e15e501f32f7b95f96a370fc0edd0ea771775ea807b580a04f50d702f"
+    },
+    {
+      "name": "(a5) QrypScan GraphQL mengindeks cache CONFIRMED & event LogSaved",
+      "passed": true,
+      "detail": "{\"auditCacheByCorrelationId\":{\"status\":\"CONFIRMED\",\"txHash\":\"0x3094fc2e15e501f32f7b95f96a370fc0edd0ea771775ea807b580a04f50d702f\",\"blockNumber\":\"2296\"},\"auditEventsByTx\":[{\"eventName\":\"AuditRecordCreated\",\"userHash\":\"0x819f52675d62a3b638f8d42a79e35885b1a3b284dcd775179e37e720912cde21\",\"dataHash\":\"0xa0af0498d2363b43e9a20478e2146c17cb9db59023b82bf7f042f50ec033a378\"},{\"eventName\":\"LogSaved\",\"userHash\":\"0x819f52675d62a3b638f8d42a79e35885b1a3b284dcd775179e37e720912cde21\",\"dataHash\":\"0xa0af0498d2363b43e9a20478e2146c17cb9db59023b82bf7f042f50ec033a378\"}]}"
+    },
+    {
+      "name": "(b1) Upstream 404 ditolak tegas HTTP 400 VALIDATION_FAILED",
+      "passed": true,
+      "detail": "status=400, code=VALIDATION_FAILED"
+    },
+    {
+      "name": "(b2) Upstream 404 tidak masuk antrean / tidak menulis DB",
+      "passed": true,
+      "detail": "cacheRows=0, mapRows=0"
+    },
+    {
+      "name": "(c1) Upstream 500 ditolak tegas HTTP 502 EXTERNAL_API_ERROR",
+      "passed": true,
+      "detail": "status=502, code=EXTERNAL_API_ERROR"
+    },
+    {
+      "name": "(c2) Upstream 500 tidak masuk antrean / tidak menulis DB",
+      "passed": true,
+      "detail": "cacheRows=0, mapRows=0"
+    },
+    {
+      "name": "(d1) Latency > 200ms memicu timeout ExternalAPIError HTTP 502 di bawah 300ms",
+      "passed": true,
+      "detail": "status=502, code=EXTERNAL_API_ERROR, dur=156.98ms"
+    },
+    {
+      "name": "(d2) Timeout upstream tidak masuk antrean / tidak menulis DB",
+      "passed": true,
+      "detail": "cacheRows=0, mapRows=0"
+    },
+    {
+      "name": "(e1) Injeksi PII top-level + UUID-NIK: 0 byte PII mentah di RabbitMQ",
+      "passed": true,
+      "detail": "msgLen=378, userHash=0x2830284de8e066a7eb691baf5a05e2094707e3744cb9010afab13d3f433b268d"
+    },
+    {
+      "name": "(e2) Injeksi NIK/PII di dalam object/nested metadata ditolak HTTP 400 VALIDATION_PII_FORBIDDEN (0 byte ke RabbitMQ/DB)",
+      "passed": true,
+      "detail": "e2=400/VALIDATION_PII_FORBIDDEN, nested=400/VALIDATION_PII_FORBIDDEN, inQueue=false, dbRows=0"
+    },
+    {
+      "name": "(e3) Injeksi PII (e1): 0 byte PII mentah di audit_log_cache, ezsign_audit_events, maupun Besu calldata/logs",
+      "passed": true,
+      "detail": "tx=0x1328dbea49b2678b0a42b58a46b4dd0f127473ba30dbc376fb75b5b22419b1fa"
+    },
+    {
+      "name": "(f) Zero Nonce Drift pasca uji Web2 upstream",
+      "passed": true,
+      "detail": "totalDrift=0"
+    }
+  ]
+}

@@ -336,6 +336,29 @@ function probeTcpPort(host, port, timeoutMs = 2000) {
   });
 }
 
+function canonicalizeValue(value) {
+  if (value === null || value === undefined) return null;
+  if (typeof value === 'bigint') return value.toString();
+  if (Array.isArray(value)) {
+    return value.map((item) => canonicalizeValue(item));
+  }
+  if (typeof value === 'object') {
+    const sorted = {};
+    for (const key of Object.keys(value).sort()) {
+      const v = value[key];
+      if (v !== undefined) {
+        sorted[key] = canonicalizeValue(v);
+      }
+    }
+    return sorted;
+  }
+  return value;
+}
+
+function canonicalJsonStringify(obj) {
+  return JSON.stringify(canonicalizeValue(obj));
+}
+
 function makeMalleableHighSSignature(digest, wallet) {
   const sigObj = ethers.Signature.from(wallet.signingKey.sign(digest));
   const sBig = BigInt(sigObj.s);
@@ -480,6 +503,8 @@ module.exports = {
   inspectTlsCertificate,
   probeTcpPort,
   makeMalleableHighSSignature,
+  canonicalizeValue,
+  canonicalJsonStringify,
   computeDomainSeparator,
   computeVerificationDigest,
   decodeRecordVerificationCalldata,

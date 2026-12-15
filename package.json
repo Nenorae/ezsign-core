@@ -6,7 +6,11 @@
   "scripts": {
     "start:middleware": "node middleware/index.js",
     "start:tx-worker": "node tx-worker/src/index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "npm run test:unit && npm run test:contracts",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:contracts": "npm --prefix smartcontract test",
+    "test:prod": "bash test-e2e-brutal-external/run_all_phase2.sh",
+    "test:internal": "bash tests/internal/run_internal_audit.sh"
   },
   "keywords": [],
   "author": "",

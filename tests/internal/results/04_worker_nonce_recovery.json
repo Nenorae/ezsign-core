@@ -1,0 +1,117 @@
+{
+  "suite": "INTERNAL_04_WORKER_NONCE_RECOVERY",
+  "startedAt": "2026-12-15T12:08:24.976Z",
+  "finishedAt": "2026-12-15T12:08:32.275Z",
+  "targets": {
+    "middlewareUrl": "https://api.nenorae.my.id",
+    "besuRpcUrl": "https://besu.nenorae.my.id",
+    "graphqlUrl": "https://indexer.nenorae.my.id/graphql"
+  },
+  "passed": 20,
+  "failed": 0,
+  "total": 20,
+  "overallStatus": "LULUS",
+  "metrics": {},
+  "checks": [
+    {
+      "name": "Pre-flight: Antrean RabbitMQ idle sebelum mutasi nonce Redis uji",
+      "passed": true,
+      "detail": "{\"web2_pending_signature_queue\":0,\"web3_ready_queue\":0}"
+    },
+    {
+      "name": "M3-Pre: Kelengkapan Wallet Pool (10 dompet)",
+      "passed": true,
+      "detail": "Total: 10"
+    },
+    {
+      "name": "M3.2-1: getAndIncrementNonce mengembalikan nonce awal",
+      "passed": true,
+      "detail": "assigned=227, init=227"
+    },
+    {
+      "name": "M3.2-2: Nilai Redis bertambah 1 setelah increment",
+      "passed": true,
+      "detail": "Redis=228"
+    },
+    {
+      "name": "M3.2-3: decrementNonce mengembalikan nonce ke nilai semula",
+      "passed": true,
+      "detail": "afterDec=227"
+    },
+    {
+      "name": "M3.2-4: State Redis sinkron pasca-decrement (Drift=0)",
+      "passed": true,
+      "detail": "Redis=227"
+    },
+    {
+      "name": "M3.2-5: Guard non-negative: decrement dari 0 tetap 0",
+      "passed": true,
+      "detail": "Hasil=0"
+    },
+    {
+      "name": "M3.2-6: Nonce konsisten sempurna setelah 100 operasi konkruen (+/-)",
+      "passed": true,
+      "detail": "Awal=227, Akhir=227"
+    },
+    {
+      "name": "M3.1-1: verifyNonces mendeteksi drift sebelum reset",
+      "passed": true,
+      "detail": "Drift=848"
+    },
+    {
+      "name": "M3.1-2: resetNonces menyinkronkan seluruh 10 dompet pool",
+      "passed": true,
+      "detail": "Synced=10"
+    },
+    {
+      "name": "M3.1-3: resetNonces membersihkan residu dompet usang",
+      "passed": true,
+      "detail": "Stale=2"
+    },
+    {
+      "name": "M3.1-4: Akumulasi drift berhasil dinetralkan",
+      "passed": true,
+      "detail": "Resolved=848"
+    },
+    {
+      "name": "M3.1-5: Seluruh dompet sinkron 100% pasca reset (Drift=0)",
+      "passed": true,
+      "detail": "Drift=0"
+    },
+    {
+      "name": "M3.3-1: Pesan absolute failure di-NACK ke DLQ tanpa ACK",
+      "passed": true,
+      "detail": "ack=0, nack=1"
+    },
+    {
+      "name": "M3.3-2: Nonce Redis di-rollback secara atomik (Drift=0)",
+      "passed": true,
+      "detail": "Sebelum=233, Sesudah=233"
+    },
+    {
+      "name": "M3.3-3: Pesan timeout di-ACK tanpa NACK",
+      "passed": true,
+      "detail": "ack=1, nack=0"
+    },
+    {
+      "name": "M3.3-4: Nonce timeout tidak di-rollback agar aman di mempool",
+      "passed": true,
+      "detail": "Sebelum=244, Sesudah=245"
+    },
+    {
+      "name": "M3.3-5: Error Nonce too low memicu auto-resync Redis ke on-chain pending nonce",
+      "passed": true,
+      "detail": "Redis=242, OnChain=242"
+    },
+    {
+      "name": "M3.4-1: Empty Tx Vault signing patuh EIP-155 (gasLimit=500000, gasPrice=0, chainId=1337, from=target)",
+      "passed": true,
+      "detail": "from=0x248Bf05300F839fa4ECAb31196294c3e81de80AB"
+    },
+    {
+      "name": "M3-Final: 100% seluruh 10 dompet pool sinkron tanpa drift (Drift=0)",
+      "passed": true,
+      "detail": "totalDrift=0"
+    }
+  ]
+}

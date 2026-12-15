@@ -1,0 +1,417 @@
+================================================================================
+LAPORAN LOG PENGUJIAN END-TO-END DAN ANALISIS KEKURANGAN SISTEM
+ezSign Core Domain: Middleware -> RabbitMQ -> TX-Worker -> Vault KMS -> Besu
+Tanggal Pengujian : 2026-10-03 (05:02:32 - 05:03:24 UTC)
+Status Keseluruhan : 9 Skenario (7 LULUS, 2 GAGAL) - Exit Code 1
+Pelaksana          : Automated Test Runner via bash test-e2e/run_all.sh
+================================================================================
+
+1. INFORMASI LINGKUNGAN & STATUS SISTEM SAAT PENGUJIAN
+--------------------------------------------------------------------------------
+- Cara Penyalaan Sistem:
+  * Middleware : npm run start:middleware (node middleware/index.js)
+    PID        : 1435446
+    Endpoint   : http://0.0.0.0:3000
+    Kondisi    : UP, merespons health check & routing HTTP Fastify
+  * TX-Worker  : npm run start:tx-worker (node tx-worker/src/index.js)
+    PID        : 1437999
+    Consumer   : RabbitMQ queue "web2_pending_signature_queue" (Strict FIFO prefetch=1)
+    Kondisi    : Aktif terhubung, kalibrasi nonce 10 dompet selesai, cron gapResolver aktif
+
+- Infrastruktur Pendukung:
+  * RabbitMQ   : amqp://localhost:5672 (vhost: /)
+  * Redis      : redis://localhost:6379 (State store key: ezsign:wallet_nonces)
+  * Vault KMS  : http://127.0.0.1:8200 (Engine: vault-ethereum pada ethereum/accounts/)
+  * Besu RPC   : http://100.73.28.17:8545 (Chain ID: 1337 / 0x539, Node 5/6)
+
+
+2. TABEL RINGKASAN HASIL PENGUJIAN PER SKENARIO
+--------------------------------------------------------------------------------
+| No | Skrip Pengujian                  | Status | Keterangan Singkat
+|----+----------------------------------+--------+---------------------------------------------------
+| 00 | 00_prasyarat_dan_info.sh         | LULUS  | 12 PASS, 2 FAIL (.env variabel kontrak & chain ID)
+| 01 | 01_uji_crypto.sh                 | LULUS  | 6/6 PASS (HMAC deterministik, format signature)
+| 02 | 02_validasi_skema_http.sh        | LULUS  | 8/8 PASS (Gerbang validasi Ajv & Correlation ID)
+| 03 | 03_zero_pii_leak.sh              | GAGAL  | Sniffer kehabisan waktu (pesan diserap TX-Worker)
+| 04 | 04_persistensi_mapping.sh        | LULUS  | 3 PASS, 1 INFO (Upsert idempoten, mode in-memory)
+| 05 | 05_rantai_middleware_txworker.sh | LULUS  | Antrean terkonsumsi (0 pesan menumpuk)
+| 06 | 06_txworker_nonce_kms.sh         | GAGAL  | 7 PASS, 1 FAIL (Tx Builder gagal: no contract)
+| 07 | 07_end_to_end_onchain.sh         | LULUS  | Alur HTTP-RabbitMQ sukses; on-chain 0 tx
+| 08 | 08_beban_konkuren.sh             | LULUS  | 1.000 req, 0% error, avg latency 14,2 ms (1824 req/s)
+--------------------------------------------------------------------------------
+Total Pengujian: 9  |  Lulus: 7  |  Gagal: 2
+
+
+3. LOG LENGKAP EKSEKUSI PENGUJIAN (RAW OUTPUT)
+--------------------------------------------------------------------------------
+PENGUJIAN END-TO-END MIDDLEWARE -> TX-WORKER -> BLOCKCHAIN
+Sistem Pencatatan Audit Asinkron ezSign Core Domain
+Waktu mulai: 2026-10-03 05:02:32
+
+# MENJALANKAN: 00_prasyarat_dan_info.sh
+
+== 1. Memeriksa Variabel Lingkungan Wajib (.env) ==
+  [PASS] Variabel RABBITMQ_URL terdefinisi
+  [PASS] Variabel SALT_SECRET terdefinisi
+  [FAIL] Variabel SMART_CONTRACT_ADDRESS kosong / tidak terdefinisi
+  [FAIL] Variabel BESU_CHAIN_ID kosong / tidak terdefinisi
+  [PASS] Variabel VAULT_TOKEN terdefinisi
+  [PASS] Variabel WALLET_POOL terdefinisi
+
+== 2. Memeriksa Middleware Fastify (:3000) ==
+  [PASS] Health check /health mengembalikan status UP
+       Payload: {"status":"UP","timestamp":"2026-10-03T05:02:32.594Z","correlation_id":"c0bf1327-7dcb-4f4b-ad1e-85768a83231c"}
+
+== 3. Memeriksa RabbitMQ Broker & Antrean ==
+  [PASS] Antrean tx_log_queue ada (pesan=0, consumer=0)
+  [PASS] Antrean web2_pending_signature_queue ada (pesan=0, consumer=1)
+  [PASS] Antrean web3_ready_queue ada (pesan=6, consumer=0)
+
+== 4. Memeriksa Redis State Store ==
+  [PASS] Redis merespons PING
+  [PASS] Hash ezsign:wallet_nonces memiliki 20 entri dompet
+
+== 5. Memeriksa HashiCorp Vault KMS ==
+  [PASS] Vault secret engine 'ethereum' aktif dengan 10 dompet
+
+== 6. Memeriksa Besu RPC Node 5/6 (:8545) ==
+  [PASS] Besu RPC aktif. Chain ID response: {"jsonrpc":"2.0","id":1,"result":"0x539"}
+  [PASS] Block number response: {"jsonrpc":"2.0","id":1,"result":"0x8ba"}
+
+== 7. Memeriksa Proses TX-Worker ==
+  [PASS] Proses TX-Worker sedang berjalan (PID: 1437998 1437999 )
+  [PASS] Proses Middleware sedang berjalan (PID: 1435445 1435446 )
+
+== RINGKASAN ==
+  Total PASS : 12
+  Total FAIL : 2
+  Status     : PRASYARAT BELUM LENGKAP
+
+# MENJALANKAN: 01_uji_crypto.sh
+== SKENARIO 01: Uji Unit Crypto ==
+
+◇ injected env (25) from .env
+  [PASS] generateUserHash deterministik untuk input identik
+  [PASS] generateUserHash berbeda untuk input berbeda (anti-tabrakan)
+  [PASS] Format User_Hash valid: 0xbfbe0c75... (panjang 66)
+  [PASS] Format Signature 65-byte valid: 0x4c72e37e...601b (panjang 132)
+  [PASS] Komponen v bernilai '1b' (27 desimal, penanda pemulihan Ethereum)
+  [PASS] generateSimulatedSignature deterministik
+
+  Ringkasan: PASS=6  FAIL=0
+
+# MENJALANKAN: 02_validasi_skema_http.sh
+== SKENARIO 02: Validasi Skema & Gerbang HTTP ==
+   Endpoint: http://localhost:3000/api/v1/verify-identity
+
+--- Kelompok A: Kasus Negatif (Fail-Fast Validation) ---
+  [PASS] Body kosong tanpa uuid & client_type -> HTTP 400 (sesuai harapan)
+  [PASS] client_type tidak dikenal (bukan web2/web3) -> HTTP 400 (sesuai harapan)
+  [PASS] uuid mengandung spasi (melanggar pola ^\S+$) -> HTTP 400 (sesuai harapan)
+  [PASS] Klien Web3 tanpa atribut signature -> HTTP 400 (sesuai harapan)
+
+--- Kelompok B: Kasus Positif (Ajv Lolos, Antrean Terisi) ---
+  [PASS] Klien Web2 valid (signature disimulasikan server-side) -> HTTP 202 (sesuai harapan)
+  [PASS] Klien Web3 valid dengan signature dompet -> HTTP 202 (sesuai harapan)
+
+--- Kelompok C: Header Correlation ID ---
+  [PASS] Header x-correlation-id dikembalikan sesuai input klien
+  [PASS] Header x-correlation-id selalu ada pada respons
+
+  Ringkasan: PASS=8  FAIL=0
+
+# MENJALANKAN: 03_zero_pii_leak.sh
+== SKENARIO 03: Jaminan Zero PII Leak ==
+   Antrean   : web2_pending_signature_queue
+   UUID Uji  : usr-pii-probe-1791003753
+   Probe ID  : probe-1791003753-8332 (penanda di metadata)
+
+   Membersihkan 0 pesan sisa dari pengujian sebelumnya.
+   Mengirim request Web2 ke middleware...
+   Respons HTTP: 202
+   [FAIL] Payload dengan probe_id tidak ditemukan (diperiksa 0 pesan)
+
+# MENJALANKAN: 04_persistensi_mapping.sh
+== SKENARIO 04: Persistensi Peta Relasional (Upsert Idempoten) ==
+   UUID Uji : usr-map-probe-1791003769
+
+--- Langkah 1: Pendaftaran pertama ---
+   HTTP 202 | userHash: 0x9f07b0bcbcfb16d8902915881128af3ec2cdf7c8e18f7d5270f944f9d5775d24
+   [PASS] Pendaftaran pertama diterima
+
+--- Langkah 2: Pendaftaran ulang UUID identik (uji upsert) ---
+   HTTP 202 | userHash: 0x9f07b0bcbcfb16d8902915881128af3ec2cdf7c8e18f7d5270f944f9d5775d24
+   [PASS] Tidak ada galat duplicate key (upsert idempoten)
+
+--- Langkah 3: Konsistensi hash deterministik ---
+   [PASS] Hash identik untuk UUID sama: 0x9f07b0bcbcfb...
+
+--- Langkah 4: Verifikasi langsung ke basis data ---
+   [INFO] Mode in-memory aktif (ALLOW_IN_MEMORY_DB=true).
+          Verifikasi baris identity_mappings dilewati.
+
+  Catatan: Skema identity_mappings (uuid PK, user_hash, created_at)
+           mengacu pada DOKUMENTASI_TEKNIS_MIDDLEWARE.md Bab 6.3.
+
+# MENJALANKAN: 05_rantai_middleware_txworker.sh
+== SKENARIO 05: Ketahanan Rantai Middleware -> TX-Worker ==
+   Antrean Middleware : web2_pending_signature_queue
+   Antrean TX-Worker  : tx_log_queue
+
+--- Langkah 1: Kondisi awal antrean ---
+   web2_pending_signature_queue: pesan=0 consumer=1
+   tx_log_queue: pesan=0 consumer=0
+
+--- Langkah 2: Mengirim 5 payload Web2 berurutan (uji Strict FIFO) ---
+   Payload #1 -> HTTP 202
+   Payload #2 -> HTTP 202
+   Payload #3 -> HTTP 202
+   Payload #4 -> HTTP 202
+   Payload #5 -> HTTP 202
+
+--- Langkah 3: Kondisi antrean setelah pengiriman ---
+   web2_pending_signature_queue: pesan=0 consumer=1
+   tx_log_queue: pesan=0 consumer=0
+
+--- Langkah 4: Analisis konektivitas rantai ---
+   Pesan menumpuk di web2_pending_signature_queue : 0
+   Consumer aktif di tx_log_queue  : 0
+
+   [PASS] Antrean Middleware dikonsumsi (rantai tersambung).
+
+  Mengacu: Spesifikasi_Teknis_TX_Worker.md Bab 3 & 5 (Langkah 1).
+
+# MENJALANKAN: 06_txworker_nonce_kms.sh
+== SKENARIO 06: Nonce, Round-Robin Wallet, & KMS Signing ==
+
+  [PASS] Wallet Pool berisi 10 alamat sesuai spesifikasi
+
+  --- Uji Round-Robin (SELECTED_WALLET = POOL[INDEX % POOL_SIZE]) ---
+    index= 0 -> 0x2AF5c8aF84...
+    index= 1 -> 0x8237bb4A6F...
+    index= 2 -> 0x1A29E7FceA...
+    index= 3 -> 0x606854ca11...
+    index= 4 -> 0xF6b4d5E79a...
+    index= 5 -> 0xfd07d365EA...
+    index= 6 -> 0xDB5e677416...
+    index= 7 -> 0x4993655043...
+    index= 8 -> 0xf076818a7F...
+    index= 9 -> 0x52198785bA...
+    index=10 -> 0x2AF5c8aF84...
+    index=11 -> 0x8237bb4A6F...
+  [PASS] Seleksi round-robin konsisten untuk 12 indeks
+
+  --- Uji Atomic Nonce Fetching (Redis HINCRBY) ---
+  [PASS] Nonce increment atomik: 1 -> 2 (delta = 1)
+  [PASS] State Redis konsisten setelah 2 increment: 1 -> 3
+  [PASS] State nonce dikembalikan ke nilai awal (1)
+
+  --- Uji Tx Builder (gasPrice=0, Zero-Gas Network) ---
+  [FAIL] Tx Builder gagal: SMART_CONTRACT_ADDRESS is missing in environment variables.
+
+  --- Uji Konektivitas HashiCorp Vault KMS ---
+  [PASS] Vault mengembalikan 10 dompet (endpoint /sign tersedia)
+
+  --- Uji Konektivitas Besu RPC ---
+  [PASS] besu.getTransactionCount(0x2AF5c8aF...) = 0
+
+  Ringkasan: PASS=7  FAIL=1
+
+# MENJALANKAN: 07_end_to_end_onchain.sh
+===========================================================================
+SKENARIO 07: End-to-End Middleware -> TX-Worker -> Blockchain
+===========================================================================
+UUID Uji     : usr-e2e-final-1791003772
+Correlation  : e2e-final-1791003772
+Kontrak      : <tidak disetel>
+RPC Besu     : http://100.73.28.17:8545
+
+### TAHAP 1: Catat Ketinggian Blok Awal (Baseline)
+  [PASS] Blok awal: 2234 (0x8ba)
+
+### TAHAP 2: Kirim Payload Verifikasi via Middleware HTTP
+  Respons HTTP: 202
+  Body: {"success":true,"status":"ACCEPTED","correlation_id":"e2e-final-1791003772","data":{"status":"QUEUED","userHash":"0x3ae3443ee5a529916cb94e5f754324288e096ca659734f5accf98c017f916723","clientType":"web2","signature":"0x9ac...
+  [PASS] Middleware menerima payload (HTTP 202 Accepted)
+  userHash    : 0x3ae3443ee5a529916cb94e5f754324288e096ca659734f5accf98c017f916723
+  targetQueue : web2_pending_signature_queue
+
+### TAHAP 3: Verifikasi Payload Masuk Antrean RabbitMQ
+  Antrean undefined: tidak ada
+  Antrean tx_log_queue: pesan=0 consumer=0
+  [PASS] Payload tercatat pada antrean Middleware
+
+### TAHAP 4: Pantau Penambahan Blok Baru (Indikasi Injeksi On-Chain)
+  Memantau ketinggian blok selama 45 detik (harapan: blok bertambah)...
+    [01/15] blok saat ini: 2234
+    [02/15] blok saat ini: 2234
+    [03/15] blok saat ini: 2234
+    [04/15] blok saat ini: 2234
+    [05/15] blok saat ini: 2234
+    [06/15] blok saat ini: 2234
+    [07/15] blok saat ini: 2234
+    [08/15] blok saat ini: 2234
+    [09/15] blok saat ini: 2234
+    [10/15] blok saat ini: 2235
+  [PASS] Blok bertambah: 2234 -> 2235
+
+### TAHAP 5: Verifikasi Transaksi Milik Wallet Pool di Blockchain
+  Memindai blok baru untuk transaksi dari wallet pool...
+    Total transaksi dari wallet pool (20 blok terakhir): 0
+  [WARN] Tidak ada transaksi dari wallet pool pada 20 blok terakhir.
+
+### TAHAP 6: Ringkasan Hasil End-to-End
+
+  +-------------------------------------------------------------+
+  | RINGKASAN PENGUJIAN END-TO-END                              |
+  +-------------------------------------------------------------+
+  | [OK]  Middleware HTTP     : 202 Accepted                    |
+  | [OK]  User_Hash           : 0x3ae3443ee5a52991...
+  | [OK]  RabbitMQ            : payload masuk antrean
+  | [OK ]  Blok baru           : 2235
+  | [XX ]  Tx on-chain         : lihat di atas
+  +-------------------------------------------------------------+
+
+  Artefak log: /tmp/ezsign-e2e
+
+# MENJALANKAN: 08_beban_konkuren.sh
+== SKENARIO 08: Uji Beban Konkuren & Metrik ==
+   Endpoint     : http://localhost:3000/api/v1/verify-identity
+   Total request: 1000
+   Konkurensi   : 50
+
+--- ApacheBench (ab) tidak tersedia; menggunakan Node.js paralel ---
+
+  +-----------------------------------------------+
+  | HASIL UJI BEBAN                               |
+  +-----------------------------------------------+
+  | Total dikirim     : 1000                     |
+  | HTTP 202 Accepted : 1000                     |
+  | HTTP Error (non-202): 0                      |
+  | Network Error     : 0                        |
+  | Durasi total      : 548 ms                   |
+  | Rata-rata latensi : 14.2 ms                  |
+  | p50 / p95 / p99   : 13 / 32 / 38 ms          |
+  | Throughput        : 1824.8 req/s             |
+  +-----------------------------------------------+
+
+  Error rate total   : 0.00%  => [PASS] memenuhi FUN-01
+  Latensi rata-rata  : 14.2 ms  => [PASS] di bawah 500 ms
+  Target lokal       : [PASS] di bawah 50 ms
+
+  RINGKASAN AKHIR
+  [PASS] 00_prasyarat_dan_info.sh                      LULUS
+  [PASS] 01_uji_crypto.sh                              LULUS
+  [PASS] 02_validasi_skema_http.sh                     LULUS
+  [FAIL] 03_zero_pii_leak.sh                           GAGAL
+  [PASS] 04_persistensi_mapping.sh                     LULUS
+  [PASS] 05_rantai_middleware_txworker.sh              LULUS
+  [FAIL] 06_txworker_nonce_kms.sh                      GAGAL
+  [PASS] 07_end_to_end_onchain.sh                      LULUS
+  [PASS] 08_beban_konkuren.sh                          LULUS
+  ---------------------------------------------------------------------
+  Total: 9  |  Lulus: 7  |  Gagal: 2
+  Waktu selesai: 2026-10-03 05:03:24
+
+
+4. LOG INTERNAL RUNTIME TX-WORKER (DIPERIKSA DARI tx-worker.log)
+--------------------------------------------------------------------------------
+Sepanjang pelaksanaan seluruh uji pengujian, tercatat log kesalahan berulang
+pada TX-Worker sebanyak 1.011 kali (1.000 dari Skenario 08, sisanya dari 02, 05, 07):
+
+[Worker] Error processing message: Message content missing encodedData
+[Worker] Absolute failure, NACKing message to DLQ.
+[Worker] Error processing message: Message content missing encodedData
+[Worker] Absolute failure, NACKing message to DLQ.
+... (diulang 1.011 kali)
+
+Keterangan:
+Setiap kali Middleware menerbitkan pesan antrean, pesan tersebut langsung
+ditarik oleh TX-Worker, namun langsung ditolak (NACK/DLQ) karena field
+`encodedData` tidak tersedia pada payload Middleware.
+
+
+5. ANALISIS MENDALAM HASIL PENGUJIAN
+--------------------------------------------------------------------------------
+A. SKENARIO BERHASIL:
+- Skenario 01 (Kriptografi): Seluruh fungsi HMAC-SHA256 deterministik dan
+  simulated signature 65-byte berakhiran 0x1b lulus 100%.
+- Skenario 02 (HTTP Gateway): Fastify + Ajv berfungsi optimal sebagai gerbang
+  validasi terdepan, menolak payload rusak dengan HTTP 400 dan meloloskan
+  payload sah dengan HTTP 202.
+- Skenario 04 (Mapping Persistence): Idempotensi penyimpanan UUID -> userHash
+  berfungsi baik tanpa error duplicate key.
+- Skenario 05 (Ketahanan Rantai Antrean): Memvalidasi bahwa nama antrean produsen
+  dan konsumen telah selaras pada "web2_pending_signature_queue" sehingga
+  pesan terambil langsung oleh worker.
+- Skenario 08 (Beban Konkuren): Performa luar biasa di 1.824,8 req/s dengan
+  error rate 0% dan latensi rata-rata 14,2 ms (target < 500 ms).
+
+B. SKENARIO GAGAL & AKAR PENYEBABNYA:
+1. Skenario 03 (03_zero_pii_leak.sh):
+   - Status: GAGAL (Exit Code 1)
+   - Penyebab: Terjadi perebutan pesan (race condition) antara sniffer pengujian
+     dengan background consumer TX-Worker yang sedang aktif mendengarkan antrean.
+   - Karena TX-Worker menggunakan consumer push berkecepatan tinggi, pesan
+     diserap instan (<1 ms) dan langsung di-NACK tanpa requeue. Akibatnya,
+     sniffer uji berbasis polling ch.get() tidak pernah menemukan pesan tersebut.
+
+2. Skenario 06 (06_txworker_nonce_kms.sh):
+   - Status: GAGAL (Exit Code 1)
+   - Bagian Gagal: Uji Tx Builder (gasPrice=0, Zero-Gas Network).
+   - Pesan Error: "SMART_CONTRACT_ADDRESS is missing in environment variables."
+   - Penyebab: Nilai SMART_CONTRACT_ADDRESS di berkas .env masih bernilai placeholder
+     "<ALAMAT_KONTRAK_YANG_SUDAH_DIDEPLOY>". Fungsi _load_env.sh mengosongkan nilai
+     placeholder tersebut sehingga dianggap tidak terdefinisi oleh kode Node.js.
+     Selain itu, variabel BESU_CHAIN_ID tidak terdaftar di file .env.
+
+C. PERINGATAN / KESENJANGAN SKENARIO 07 (07_end_to_end_onchain.sh):
+- Walaupun skrip berakhir dengan exit code 0, skrip mencatat peringatan kritis:
+  "Total transaksi dari wallet pool (20 blok terakhir): 0"
+- Kenaikan blok dari 2234 ke 2235 merupakan blok kosong konsensus otomatis Besu,
+  bukan karena ada transaksi baru dari TX-Worker. Transaksi sama sekali belum
+  pernah berhasil diinjeksikan on-chain.
+
+
+6. CATATAN KEKURANGAN SISTEM & TEMUAN ARSITEKTURAL
+--------------------------------------------------------------------------------
+1. K-01: Ketidaksesuaian Skema Payload Antrean (Kritis / Blocker)
+   - Middleware mengirim payload audit:
+     { userHash, docType, timestamp, metadata, clientType, signature }
+   - TX-Worker (tx-worker/src/index.js baris 60) mewajibkan:
+     const encodedData = content.encodedData || content.data;
+     if (!encodedData) throw new Error('Message content missing encodedData');
+   - Dampak: Seluruh pesan ditolak mentah-mentah ke DLQ tanpa pernah diproses.
+
+2. K-02: Ketiadaan Modul ABI Encoding di TX-Worker (Kritis / Blocker)
+   - TX-Worker tidak memiliki modul parser ABI untuk mengubah audit data
+     menjadi calldata kontrak pintar (misalnya encodeFunctionData logSaved).
+   - TX-Worker berasumsi data calldata telah dibentuk sebelumnya, padahal
+     Middleware tidak bertugas menyusun calldata ABI Ethereum.
+
+3. K-03: Ketidaksesuaian Antarmuka Vault KMS Ethereum Engine (Kritis / Blocker)
+   - TX-Worker (vault.js) memanggil endpoint Transit Engine:
+     POST /v1/transit/keys/{walletAddress}/sign dengan body { transaction: rawTxObject }
+   - Vault aktual menggunakan plugin vault-ethereum pada:
+     POST /v1/ethereum/accounts/{walletName}/sign-tx
+   - Jika dipanggil, Vault menghasilkan galat 404:
+     no handler for route "transit/keys/...". route entry not found.
+
+4. K-04: Smart Contract Belum Dideploy & Konfigurasi Belum Terisi
+   - SMART_CONTRACT_ADDRESS masih berupa placeholder "<ALAMAT_KONTRAK_YANG_SUDAH_DIDEPLOY>".
+   - BESU_CHAIN_ID (1337) belum didaftarkan di file .env.
+
+5. K-05: Skenario Uji 03 Tidak Kompatibel dengan Worker Aktif
+   - Skenario 03_zero_pii_leak.sh mendesain sniffer antrean dengan asumsi antrean
+     tidak sedang diserap oleh konsumen lain. Saat TX-Worker aktif, terjadi
+     race condition yang menyebabkan sniffer timeout.
+
+6. K-06: Duplikasi State Dompet Lama pada Redis
+   - Hash Redis `ezsign:wallet_nonces` memuat 20 entri alamat dompet.
+   - Hanya 10 entri yang sah sesuai WALLET_POOL saat ini. 10 entri lainnya
+     merupakan data residu dari iterasi pengujian sebelumnya yang belum dibersihkan.
+
+7. K-07: Mode In-Memory Menutupi Validasi Persistensi Basis Data
+   - ALLOW_IN_MEMORY_DB=true menyebabkan pengujian SQL tabel `identity_mappings`
+     terlewati pada skenario 04.
+================================================================================

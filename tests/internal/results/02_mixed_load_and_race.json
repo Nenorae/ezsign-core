@@ -1,0 +1,87 @@
+{
+  "suite": "INTERNAL_02_MIXED_LOAD_AND_RACE",
+  "startedAt": "2026-12-15T12:08:38.279Z",
+  "finishedAt": "2026-12-15T12:17:09.183Z",
+  "targets": {
+    "middlewareUrl": "https://api.nenorae.my.id",
+    "besuRpcUrl": "https://besu.nenorae.my.id",
+    "graphqlUrl": "https://indexer.nenorae.my.id/graphql"
+  },
+  "passed": 9,
+  "failed": 0,
+  "total": 9,
+  "overallStatus": "LULUS",
+  "metrics": {
+    "gapResolverEmptyTxInjections": 0,
+    "confirmedValidCount": 1000,
+    "stuckSubmittedCount": 0,
+    "concurrency": 60,
+    "httpDispatchDurationMs": 8453,
+    "totalEndToEndMs": 497516,
+    "throughputHttpReqPerSec": 121.26,
+    "throughputOnChainTxPerSec": 2.01,
+    "web2HttpLatencyMs": {
+      "min": 98.21,
+      "avg": 223.12,
+      "p50": 170.81,
+      "p95": 624.48,
+      "p99": 901.53,
+      "max": 1125.64
+    },
+    "web3ChallengeSignVerifyLatencyMs": {
+      "min": 303.07,
+      "avg": 724.87,
+      "p50": 596.7,
+      "p95": 1457.4,
+      "p99": 1497.74,
+      "max": 1635.31
+    }
+  },
+  "checks": [
+    {
+      "name": "1000/1000 request valid (500 Web2 + 500 Web3) diterima HTTP 202",
+      "passed": true,
+      "detail": "web2=500/500, web3=500/500"
+    },
+    {
+      "name": "25/25 racun HTTP di tengah beban ditolak 4xx",
+      "passed": true,
+      "detail": "25/25"
+    },
+    {
+      "name": "1000/1000 transaksi valid berstatus CONFIRMED di ezsign.audit_log_cache",
+      "passed": true,
+      "detail": "confirmed=1000/1000, submittedStuck=0, rpcTxNullSample=0/0"
+    },
+    {
+      "name": "1000/1000 transaksi valid mined status === 0x1 di Besu",
+      "passed": true,
+      "detail": "1000/1000"
+    },
+    {
+      "name": "Audit kriptografi 25/25 sampel Web3 di tengah beban: ecrecover calldata === wallet klien asli",
+      "passed": true,
+      "detail": "25/25"
+    },
+    {
+      "name": "25/25 racun antrean (0x, spoof, high-s, expired) terisolasi ke FAILED (WORKER_ABI_ENCODE) & web3_ready_queue_dlq tanpa memblokir antrean",
+      "passed": true,
+      "detail": "dbFailed=25/25, dlqMatched=25/25"
+    },
+    {
+      "name": "0 error 'nonce too low' di log TX-Worker selama beban",
+      "passed": true,
+      "detail": "count=0"
+    },
+    {
+      "name": "0 injeksi empty-tx palsu oleh GapResolver selama antrean mempool sehat",
+      "passed": true,
+      "detail": "gapResolverEmptyTxInjections=0"
+    },
+    {
+      "name": "0 Nonce Drift di seluruh 10 wallet pool pasca beban campuran",
+      "passed": true,
+      "detail": "totalDrift=0"
+    }
+  ]
+}

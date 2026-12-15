@@ -5,6 +5,7 @@ const { ethers } = require('ethers');
 const defaultDatabase = require('../repository/database');
 const defaultRedisStore = require('../repository/redis_store');
 const web3Crypto = require('../../../shared/web3Crypto');
+const piiGuard = require('../../../shared/piiGuard');
 
 let ValidationFailError;
 try {
@@ -18,9 +19,12 @@ function isClientError(err) {
   return Boolean(
     (ValidationFailError && err instanceof ValidationFailError) ||
     err instanceof web3Crypto.Web3SignatureValidationError ||
+    err instanceof piiGuard.PiiValidationError ||
     err.name === 'ValidationFailError' ||
     err.name === 'Web3SignatureValidationError' ||
+    err.name === 'PiiValidationError' ||
     err.code === 'VALIDATION_FAILED' ||
+    err.code === 'VALIDATION_PII_FORBIDDEN' ||
     String(err.code || '').startsWith('VALIDATION_WEB3_') ||
     err.code === 'BAD_REQUEST' ||
     (err.statusCode >= 400 && err.statusCode < 500) ||
@@ -99,6 +103,7 @@ function createController(injectedLoggerCore, injectedDeps = {}) {
         });
       }
       try {
+        piiGuard.assertNoPiiInMetadata(request.body?.metadata);
         const challenge = await loggerCore.issueWeb3Challenge(request.body || {}, {
           correlationId: request.id
         });
@@ -162,6 +167,19 @@ function createController(injectedLoggerCore, injectedDeps = {}) {
           ? body.timestamp
           : Math.floor(Date.now() / 1000)
       };
+
+      try {
+        piiGuard.assertNoPiiInMetadata(cleanPayload.metadata);
+      } catch (piiErr) {
+        return reply.code(400).send({
+          success: false,
+          error: {
+            code: piiErr.code || 'VALIDATION_PII_FORBIDDEN',
+            message: piiErr.message
+          },
+          correlation_id: request.id
+        });
+      }
 
       const idempotencyKey = String(request.headers['idempotency-key'] || '').trim();
       const idemEndpoint = '/api/v1/verify-identity';
@@ -260,6 +278,19 @@ function createController(injectedLoggerCore, injectedDeps = {}) {
         metadata: body.metadata || {},
         timestamp: body.timestamp ?? Math.floor(Date.now() / 1000)
       };
+
+      try {
+        piiGuard.assertNoPiiInMetadata(cleanPayload.metadata);
+      } catch (piiErr) {
+        return reply.code(400).send({
+          success: false,
+          error: {
+            code: piiErr.code || 'VALIDATION_PII_FORBIDDEN',
+            message: piiErr.message
+          },
+          correlation_id: request.id
+        });
+      }
 
       const idempotencyKey = String(request.headers['idempotency-key'] || '').trim();
       const idemEndpoint = '/api/v1/web3/verify-eip191';

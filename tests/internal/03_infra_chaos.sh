@@ -2,10 +2,10 @@
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 BESU_DIR="/home/ganen/besu"
 HELPER="$SCRIPT_DIR/_chaos_helper.js"
-OUT_JSON="$SCRIPT_DIR/results/05_brutal_infra_chaos.json"
+OUT_JSON="$SCRIPT_DIR/results/03_infra_chaos.json"
 CREDS_FILE="$REPO_ROOT/.vault-credentials.json"
 
 mkdir -p "$SCRIPT_DIR/results"
@@ -46,7 +46,7 @@ start_besu_node() {
       cd "$BESU_DIR/node${idx}" && \
       JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 \
       PATH="/opt/besu/bin:$JAVA_HOME/bin:$PATH" \
-      setsid nohup besu --config-file="config-node${idx}.toml" >> "node${idx}.log" 2>&1 </dev/null &
+      setsid -f besu --config-file="config-node${idx}.toml" >> "node${idx}.log" 2>&1 </dev/null
     )
   fi
 }
@@ -54,7 +54,7 @@ start_besu_node() {
 ensure_vault_up() {
   export VAULT_ADDR="http://127.0.0.1:8200"
   if ! pgrep -x vault >/dev/null 2>&1; then
-    (cd "$REPO_ROOT" && setsid nohup vault server -config="$REPO_ROOT/vault-config.hcl" >> "$REPO_ROOT/vault.log" 2>&1 </dev/null &)
+    (cd "$REPO_ROOT" && setsid -f vault server -config="$REPO_ROOT/vault-config.hcl" >> "$REPO_ROOT/vault.log" 2>&1 </dev/null)
     for _ in $(seq 1 20); do
       if curl -s "$VAULT_ADDR/v1/sys/seal-status" >/dev/null 2>&1; then
         break
@@ -75,7 +75,7 @@ ensure_vault_up() {
 
 ensure_tx_worker_up() {
   if ! pgrep -f "[n]ode .*tx-worker/src/index.js" >/dev/null 2>&1; then
-    (cd "$REPO_ROOT" && setsid nohup node tx-worker/src/index.js >> "$REPO_ROOT/tx-worker.log" 2>&1 </dev/null &)
+    (cd "$REPO_ROOT" && setsid -f node tx-worker/src/index.js >> "$REPO_ROOT/tx-worker.log" 2>&1 </dev/null)
     sleep 2
   fi
 }
@@ -89,7 +89,7 @@ cleanup_restore() {
 }
 trap cleanup_restore EXIT INT TERM
 
-echo "=== [05] BRUTAL INFRASTRUCTURE CHAOS & RECOVERY ENGINEERING ==="
+echo "=== [03] INTERNAL INFRASTRUCTURE CHAOS & RECOVERY ENGINEERING ==="
 
 # Pre-flight
 node "$HELPER" clear_dlq >/dev/null
@@ -193,7 +193,6 @@ fi
 echo ""
 echo "--- Fase 5C: Kill & Restart Paksa tx-worker, Vault, dan Redis di Tengah Antrean ---"
 SEND_5C_OUT="$(node "$HELPER" send 20 p1-chaos-5c 2>&1 || echo "FAIL")"
-# Tunggu sangat singkat agar tx-worker mulai memproses beberapa pesan (mid-queue!)
 sleep 0.25
 
 TX_PIDS_5C="$(pgrep -f "[n]ode .*tx-worker/src/index.js" || true)"
@@ -269,7 +268,7 @@ node -e '
   const pass = Number(process.argv[2]);
   const fail = Number(process.argv[3]);
   const report = {
-    suite: "FASE_1_05_BRUTAL_INFRA_CHAOS",
+    suite: "INTERNAL_03_INFRA_CHAOS",
     finishedAt: new Date().toISOString(),
     passed: pass,
     failed: fail,
@@ -282,7 +281,7 @@ node -e '
 
 echo ""
 echo "=========================================================================="
-echo "RINGKASAN FASE_1_05_BRUTAL_INFRA_CHAOS: PASS=$PASS | FAIL=$FAIL | STATUS=$([ "$FAIL" -eq 0 ] && echo LULUS || echo GAGAL)"
+echo "RINGKASAN INTERNAL_03_INFRA_CHAOS: PASS=$PASS | FAIL=$FAIL | STATUS=$([ "$FAIL" -eq 0 ] && echo LULUS || echo GAGAL)"
 echo "=========================================================================="
 
 [ "$FAIL" -eq 0 ] || exit 1

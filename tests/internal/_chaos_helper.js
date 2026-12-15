@@ -18,7 +18,7 @@ const {
   requestChallengeAndSign
 } = require('./_common');
 
-const STATE_FILE = path.join(__dirname, 'results/05_chaos_state.json');
+const STATE_FILE = path.join(__dirname, 'results/03_chaos_state.json');
 
 function loadState() {
   if (!fs.existsSync(STATE_FILE)) return {};
@@ -45,7 +45,7 @@ async function sendBatch(count, prefix) {
           method: 'POST',
           headers: { 'x-correlation-id': corrId },
           body: { uuid: `${prefix}-w2-${i}-${ts}`, client_type: 'web2', docType: 'KTP', metadata: { chaos: prefix, i } },
-          timeoutMs: 10000
+          timeoutMs: 12000
         }).then((r) => ({ corrId, status: r.status, type: 'web2' }))
       );
     } else {
@@ -70,7 +70,7 @@ async function sendBatch(count, prefix) {
               timestamp: ch.timestamp,
               metadata
             },
-            timeoutMs: 10000
+            timeoutMs: 12000
           });
           return { corrId, status: r.status, type: 'web3' };
         })
@@ -165,7 +165,10 @@ async function main() {
   } else if (cmd === 'test_gap_resolver') {
     // Uji langsung GapResolver pada drift artifisial +7 setelah semua antrean kosong
     const gapResolver = require(path.join(CONFIG.repoRoot, 'tx-worker/src/jobs/gapResolver'));
+    const besuService = require(path.join(CONFIG.repoRoot, 'tx-worker/src/services/besu'));
     const txRedisService = require(path.join(CONFIG.repoRoot, 'tx-worker/src/services/redis'));
+    besuService.rpcUrl = CONFIG.besuRpcUrl;
+
     const wallet0 = CONFIG.walletPool[0];
     const client = redis.createClient({ url: CONFIG.redisUrl });
     await client.connect();

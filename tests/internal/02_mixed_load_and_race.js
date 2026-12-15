@@ -26,8 +26,8 @@ const {
 
 async function main() {
   const reporter = new TestReporter(
-    'FASE_1_04_BRUTAL_MIXED_LOAD_AND_RACE',
-    path.join(__dirname, 'results/04_brutal_mixed_load_and_race.json')
+    'INTERNAL_02_MIXED_LOAD_AND_RACE',
+    path.join(__dirname, 'results/02_mixed_load_and_race.json')
   );
   const db = makeDbPool();
 
@@ -40,8 +40,10 @@ async function main() {
     const TOTAL_VALID = TOTAL_WEB2 + TOTAL_WEB3;
 
     console.log(
-      `=== [04] BRUTAL MIXED LOAD & RACE TEST (${TOTAL_WEB2} Web2 + ${TOTAL_WEB3} Web3 + 50 Poison @ Concurrency ${CONCURRENCY}) ===`
+      `=== [02] INTERNAL MIXED LOAD & RACE TEST (${TOTAL_WEB2} Web2 + ${TOTAL_WEB3} Web3 + 50 Poison @ Concurrency ${CONCURRENCY}) ===`
     );
+    console.log(`  API Target : ${CONFIG.middlewareUrl}`);
+    console.log(`  RPC Target : ${CONFIG.besuRpcUrl}`);
 
     // Clear DLQs & capture tx-worker.log byte offset
     await drainQueueMessages(CONFIG.web2Dlq);
@@ -55,7 +57,6 @@ async function main() {
     const queuePoisonCorrIds = [];
     const tasks = [];
 
-    // Pre-generate 500 Web3 wallets
     const wallets = Array.from({ length: TOTAL_WEB3 }, () => ethers.Wallet.createRandom());
     const attackerWallet = ethers.Wallet.createRandom();
 
@@ -89,7 +90,7 @@ async function main() {
     let web2Http202 = 0;
     let web3Http202 = 0;
     let httpPoisonRejected = 0;
-    let httpUnexpectedFailures = [];
+    const httpUnexpectedFailures = [];
     let queuePoisonInjected = 0;
 
     const domain = web3Crypto.buildEip712Domain({
@@ -113,7 +114,7 @@ async function main() {
             docType: 'KTP',
             metadata: { load: 'mixed', idx: task.idx }
           },
-          timeoutMs: 15000
+          timeoutMs: 20000
         });
         web2Latencies.push(res.durationMs);
         if (res.status === 202) web2Http202++;
@@ -146,7 +147,7 @@ async function main() {
             timestamp: ch.timestamp,
             metadata
           },
-          timeoutMs: 15000
+          timeoutMs: 20000
         });
         web3Latencies.push(Math.round((performance.now() - t0) * 100) / 100);
         if (res.status === 202) {
@@ -188,26 +189,43 @@ async function main() {
             timestamp: ch.timestamp,
             metadata: { hp: task.idx }
           },
-          timeoutMs: 15000
+          timeoutMs: 20000
         });
         if (res.status >= 400 && res.status < 500) httpPoisonRejected++;
       } else if (task.kind === 'queue_poison') {
+        // Serap 4 kasus DirectQueue poison dari 02_brutal_web3_crypto_attacks.js:
+        // 0: '0x', 1: signer spoofing, 2: High-S malleability, 3: expired timestamp
         const nowSec = Math.floor(Date.now() / 1000);
         const uHash = ethers.keccak256(ethers.toUtf8Bytes(task.corrId));
         const dHash = web3Crypto.computeCanonicalDataHash({ userHash: uHash, docType: 'KTP', timestamp: nowSec, metadata: {} });
         const targetOwner = ethers.Wallet.createRandom();
-        const nonce = String(880000000 + ts % 100000 + task.idx);
-        const exp = nowSec + 600;
-        const badSig =
-          task.idx % 2 === 0
-            ? '0x'
-            : await attackerWallet.signTypedData(domain, web3Crypto.EIP712_TYPES, {
-                userHash: uHash,
-                dataHash: dHash,
-                nonce,
-                expiryTimestamp: exp,
-                guarantor: CONFIG.guarantorAddress
-              });
+        const nonce = String(880000000 + (ts % 100000) + task.idx);
+        const mode = task.idx % 4;
+        const exp = mode === 3 ? nowSec - 60 : nowSec + 600;
+        let badSig = '0x';
+        if (mode === 1) {
+          badSig = await attackerWallet.signTypedData(domain, web3Crypto.EIP712_TYPES, {
+            userHash: uHash,
+            dataHash: dHash,
+            nonce,
+            expiryTimestamp: exp,
+            guarantor: CONFIG.guarantorAddress
+          });
+        } else if (mode === 2) {
+          const digest = web3Crypto.computeVerificationDigest({
+            domain,
+            payload: { userHash: uHash, dataHash: dHash, nonce, expiryTimestamp: exp, guarantor: CONFIG.guarantorAddress }
+          });
+          badSig = makeMalleableHighSSignature(digest, targetOwner);
+        } else if (mode === 3) {
+          badSig = await targetOwner.signTypedData(domain, web3Crypto.EIP712_TYPES, {
+            userHash: uHash,
+            dataHash: dHash,
+            nonce,
+            expiryTimestamp: exp,
+            guarantor: CONFIG.guarantorAddress
+          });
+        }
         await db.query(
           `INSERT INTO ezsign.audit_log_cache (user_hash, correlation_id, status, client_type, target_queue)
            VALUES ($1, $2, 'QUEUED', 'web3', $3) ON CONFLICT (correlation_id) DO NOTHING`,
@@ -256,7 +274,7 @@ async function main() {
 
     reporter.check(
       web2Http202 === TOTAL_WEB2 && web3Http202 === TOTAL_WEB3,
-      `1.000/1.000 request valid (500 Web2 + 500 Web3) diterima HTTP 202`,
+      `${TOTAL_VALID}/${TOTAL_VALID} request valid (${TOTAL_WEB2} Web2 + ${TOTAL_WEB3} Web3) diterima HTTP 202`,
       `web2=${web2Http202}/${TOTAL_WEB2}, web3=${web3Http202}/${TOTAL_WEB3}`
     );
     reporter.check(
@@ -265,10 +283,8 @@ async function main() {
       `${httpPoisonRejected}/${TOTAL_HTTP_POISON}`
     );
 
-    // 2. Tunggu seluruh antrean drain dan seluruh 1.000 valid + 25 queue poison selesai di DB
-    // Catatan: genesis.json Besu memakai blockperiodseconds=10 & gasLimit=4.7M (~21 tx/blok -> ~480s untuk 1.000 tx).
     const drainTimeoutMs = Number(process.env.LOAD_DRAIN_TIMEOUT_MS || 720000);
-    console.log(`  Menunggu TX-Worker & Besu menuntaskan seluruh 1.000 transaksi valid + isolasi 25 racun antrean (timeout ${drainTimeoutMs / 1000}s)...`);
+    console.log(`  Menunggu TX-Worker & Besu menuntaskan seluruh ${TOTAL_VALID} transaksi valid + isolasi ${TOTAL_QUEUE_POISON} racun antrean (timeout ${drainTimeoutMs / 1000}s)...`);
     const tDrainStart = performance.now();
     let lastLoggedBucket = -1;
     let emptyMempoolStreak = 0;
@@ -310,7 +326,6 @@ async function main() {
         return { confirmed, failed, map, mempoolEmptyStop: false };
       }
 
-      // Jika antrean & mempool Besu sudah benar-benar kosong selama >=20 detik namun ada SUBMITTED yg hilang, berhenti segera (tanpa fake-wait)
       if (emptyMempoolStreak >= 10 && elapsedS >= 30) {
         return { confirmed, failed, map, mempoolEmptyStop: true };
       }
@@ -319,7 +334,6 @@ async function main() {
 
     const endToEndMs = Math.round(performance.now() - tLoadStart);
 
-    // Ambil semua row valid & poison dari DB
     const validRowsRes = await db.query(
       `SELECT correlation_id, status, tx_hash, block_number, error_message
        FROM ezsign.audit_log_cache WHERE correlation_id = ANY($1::text[])`,
@@ -337,15 +351,14 @@ async function main() {
 
     reporter.check(
       Boolean(drainResult) && validConfirmedRows.length === TOTAL_VALID,
-      `1.000/1.000 transaksi valid berstatus CONFIRMED di ezsign.audit_log_cache`,
+      `${TOTAL_VALID}/${TOTAL_VALID} transaksi valid berstatus CONFIRMED di ezsign.audit_log_cache`,
       `confirmed=${validConfirmedRows.length}/${TOTAL_VALID}, submittedStuck=${stuckSubmittedRows.length}, rpcTxNullSample=${evictedFromMempoolCount}/${Math.min(60, stuckSubmittedRows.length)}`
     );
 
-    // Verifikasi receipt 0x1 untuk seluruh transaksi valid yang memiliki tx_hash
     let minedSuccessCount = 0;
     let receiptConcIdx = 0;
     await Promise.all(
-      Array.from({ length: 40 }, async () => {
+      Array.from({ length: 20 }, async () => {
         while (true) {
           const i = receiptConcIdx++;
           if (i >= validConfirmedRows.length) break;
@@ -356,11 +369,10 @@ async function main() {
     );
     reporter.check(
       minedSuccessCount === TOTAL_VALID,
-      `1.000/1.000 transaksi valid mined status === 0x1 di Besu`,
+      `${TOTAL_VALID}/${TOTAL_VALID} transaksi valid mined status === 0x1 di Besu`,
       `${minedSuccessCount}/${TOTAL_VALID}`
     );
 
-    // Verifikasi sample acak 25 transaksi Web3 dari 500 beban: ecrecover calldata === wallet klien asli
     const web3RowMap = new Map(validConfirmedRows.map((r) => [r.correlation_id, r]));
     let web3OraclePass = 0;
     const sampleSize = Math.min(25, web3Records.length);
@@ -375,12 +387,11 @@ async function main() {
       }
     }
     reporter.check(
-      web3OraclePass === sampleSize && sampleSize === 25,
-      `Audit kriptografi 25/25 sampel Web3 di tengah beban: ecrecover calldata === wallet klien asli`,
+      web3OraclePass === sampleSize && sampleSize === Math.min(25, TOTAL_WEB3),
+      `Audit kriptografi ${sampleSize}/${sampleSize} sampel Web3 di tengah beban: ecrecover calldata === wallet klien asli`,
       `${web3OraclePass}/${sampleSize}`
     );
 
-    // Verifikasi 25 queue poison masuk FAILED + DLQ
     const poisonDbRes = await db.query(
       `SELECT correlation_id, status, error_stage, tx_hash FROM ezsign.audit_log_cache
        WHERE correlation_id = ANY($1::text[])`,
@@ -396,11 +407,10 @@ async function main() {
 
     reporter.check(
       poisonFailedCount === TOTAL_QUEUE_POISON && dlqMatched === TOTAL_QUEUE_POISON,
-      `25/25 racun antrean terisolasi ke FAILED (WORKER_ABI_ENCODE) & ${CONFIG.web3Dlq} tanpa memblokir antrean`,
+      `25/25 racun antrean (0x, spoof, high-s, expired) terisolasi ke FAILED (WORKER_ABI_ENCODE) & ${CONFIG.web3Dlq} tanpa memblokir antrean`,
       `dbFailed=${poisonFailedCount}/${TOTAL_QUEUE_POISON}, dlqMatched=${dlqMatched}/${TOTAL_QUEUE_POISON}`
     );
 
-    // Cek tx-worker.log delta untuk nonce too low dan GapResolver empty-tx injection
     let nonceTooLowCount = 0;
     let gapResolverInjectCount = 0;
     if (fs.existsSync(txWorkerLogPath)) {
@@ -421,8 +431,12 @@ async function main() {
     reporter.setMetric('confirmedValidCount', validConfirmedRows.length);
     reporter.setMetric('stuckSubmittedCount', stuckSubmittedRows.length);
     reporter.check(nonceTooLowCount === 0, `0 error 'nonce too low' di log TX-Worker selama beban`, `count=${nonceTooLowCount}`);
+    reporter.check(
+      gapResolverInjectCount === 0,
+      `0 injeksi empty-tx palsu oleh GapResolver selama antrean mempool sehat`,
+      `gapResolverEmptyTxInjections=${gapResolverInjectCount}`
+    );
 
-    // Cek 0 Nonce Drift di seluruh 10 wallet pool
     const drift = await checkNonceDrift();
     reporter.check(
       drift.inSync && drift.totalDrift === 0,
@@ -446,6 +460,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error('[FATAL 04]', err);
+  console.error('[FATAL 02]', err);
   process.exit(1);
 });

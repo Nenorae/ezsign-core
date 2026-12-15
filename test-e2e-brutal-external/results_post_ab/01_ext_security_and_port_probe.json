@@ -1,0 +1,498 @@
+{
+  "suite": "FASE_2_01_EXT_SECURITY_AND_PORT_PROBE",
+  "startedAt": "2026-12-15T12:06:16.143Z",
+  "finishedAt": "2026-12-15T12:06:29.029Z",
+  "targets": {
+    "apiUrl": "https://api.nenorae.my.id",
+    "wsUrl": "wss://api.nenorae.my.id/api/v1/ws/handshake",
+    "graphqlUrl": "https://indexer.nenorae.my.id/graphql",
+    "explorerUrl": "https://explorer.nenorae.my.id",
+    "rpcUrl": "https://besu.nenorae.my.id"
+  },
+  "passed": 27,
+  "failed": 0,
+  "total": 27,
+  "overallStatus": "LULUS",
+  "metrics": {
+    "probeTargets": [
+      "104.21.69.182",
+      "172.67.211.124",
+      "2606:4700:3031::ac43:d37c",
+      "2606:4700:3036::6815:45b6",
+      "103.24.56.35"
+    ],
+    "ipv6ProbeStatus": {
+      "2606:4700:3031::ac43:d37c": {
+        "status": "SKIP/UNVERIFIED (Client lacks IPv6 route)",
+        "internal": [
+          "5432:BLOCKED:ENETUNREACH",
+          "5672:BLOCKED:ENETUNREACH",
+          "15672:BLOCKED:ENETUNREACH",
+          "6379:BLOCKED:ENETUNREACH",
+          "8200:BLOCKED:ENETUNREACH"
+        ],
+        "rawBackend": [
+          "3000:BLOCKED:ENETUNREACH",
+          "4000:BLOCKED:ENETUNREACH",
+          "3001:BLOCKED:ENETUNREACH",
+          "8545:BLOCKED:ENETUNREACH"
+        ]
+      },
+      "2606:4700:3036::6815:45b6": {
+        "status": "SKIP/UNVERIFIED (Client lacks IPv6 route)",
+        "internal": [
+          "5432:BLOCKED:ENETUNREACH",
+          "5672:BLOCKED:ENETUNREACH",
+          "15672:BLOCKED:ENETUNREACH",
+          "6379:BLOCKED:ENETUNREACH",
+          "8200:BLOCKED:ENETUNREACH"
+        ],
+        "rawBackend": [
+          "3000:BLOCKED:ENETUNREACH",
+          "4000:BLOCKED:ENETUNREACH",
+          "3001:BLOCKED:ENETUNREACH",
+          "8545:BLOCKED:ENETUNREACH"
+        ]
+      }
+    },
+    "portProbes": {
+      "104.21.69.182": {
+        "internal": [
+          {
+            "host": "104.21.69.182",
+            "port": 5432,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "104.21.69.182",
+            "port": 5672,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "104.21.69.182",
+            "port": 15672,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "104.21.69.182",
+            "port": 6379,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "104.21.69.182",
+            "port": 8200,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          }
+        ],
+        "rawBackend": [
+          {
+            "host": "104.21.69.182",
+            "port": 3000,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "104.21.69.182",
+            "port": 4000,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "104.21.69.182",
+            "port": 3001,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "104.21.69.182",
+            "port": 8545,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          }
+        ]
+      },
+      "172.67.211.124": {
+        "internal": [
+          {
+            "host": "172.67.211.124",
+            "port": 5432,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "172.67.211.124",
+            "port": 5672,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "172.67.211.124",
+            "port": 15672,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "172.67.211.124",
+            "port": 6379,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "172.67.211.124",
+            "port": 8200,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          }
+        ],
+        "rawBackend": [
+          {
+            "host": "172.67.211.124",
+            "port": 3000,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "172.67.211.124",
+            "port": 4000,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "172.67.211.124",
+            "port": 3001,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "172.67.211.124",
+            "port": 8545,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          }
+        ]
+      },
+      "2606:4700:3031::ac43:d37c": {
+        "internal": [
+          {
+            "host": "2606:4700:3031::ac43:d37c",
+            "port": 5432,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          },
+          {
+            "host": "2606:4700:3031::ac43:d37c",
+            "port": 5672,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          },
+          {
+            "host": "2606:4700:3031::ac43:d37c",
+            "port": 15672,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          },
+          {
+            "host": "2606:4700:3031::ac43:d37c",
+            "port": 6379,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          },
+          {
+            "host": "2606:4700:3031::ac43:d37c",
+            "port": 8200,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          }
+        ],
+        "rawBackend": [
+          {
+            "host": "2606:4700:3031::ac43:d37c",
+            "port": 3000,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          },
+          {
+            "host": "2606:4700:3031::ac43:d37c",
+            "port": 4000,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          },
+          {
+            "host": "2606:4700:3031::ac43:d37c",
+            "port": 3001,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          },
+          {
+            "host": "2606:4700:3031::ac43:d37c",
+            "port": 8545,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          }
+        ]
+      },
+      "2606:4700:3036::6815:45b6": {
+        "internal": [
+          {
+            "host": "2606:4700:3036::6815:45b6",
+            "port": 5432,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          },
+          {
+            "host": "2606:4700:3036::6815:45b6",
+            "port": 5672,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          },
+          {
+            "host": "2606:4700:3036::6815:45b6",
+            "port": 15672,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          },
+          {
+            "host": "2606:4700:3036::6815:45b6",
+            "port": 6379,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          },
+          {
+            "host": "2606:4700:3036::6815:45b6",
+            "port": 8200,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          }
+        ],
+        "rawBackend": [
+          {
+            "host": "2606:4700:3036::6815:45b6",
+            "port": 3000,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          },
+          {
+            "host": "2606:4700:3036::6815:45b6",
+            "port": 4000,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          },
+          {
+            "host": "2606:4700:3036::6815:45b6",
+            "port": 3001,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          },
+          {
+            "host": "2606:4700:3036::6815:45b6",
+            "port": 8545,
+            "state": "BLOCKED",
+            "detail": "ENETUNREACH"
+          }
+        ]
+      },
+      "103.24.56.35": {
+        "internal": [
+          {
+            "host": "103.24.56.35",
+            "port": 5432,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "103.24.56.35",
+            "port": 5672,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "103.24.56.35",
+            "port": 15672,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "103.24.56.35",
+            "port": 6379,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "103.24.56.35",
+            "port": 8200,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          }
+        ],
+        "rawBackend": [
+          {
+            "host": "103.24.56.35",
+            "port": 3000,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "103.24.56.35",
+            "port": 4000,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "103.24.56.35",
+            "port": 3001,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          },
+          {
+            "host": "103.24.56.35",
+            "port": 8545,
+            "state": "TIMEOUT",
+            "detail": "No SYN-ACK within 2000ms"
+          }
+        ]
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "API: URL publik valid (HTTPS & non-loopback)",
+      "passed": true,
+      "detail": "https://api.nenorae.my.id"
+    },
+    {
+      "name": "GraphQL: URL publik valid (HTTPS & non-loopback)",
+      "passed": true,
+      "detail": "https://indexer.nenorae.my.id/graphql"
+    },
+    {
+      "name": "Explorer: URL publik valid (HTTPS & non-loopback)",
+      "passed": true,
+      "detail": "https://explorer.nenorae.my.id"
+    },
+    {
+      "name": "Besu RPC: URL publik valid (HTTPS & non-loopback)",
+      "passed": true,
+      "detail": "https://besu.nenorae.my.id"
+    },
+    {
+      "name": "API: Resolusi DNS publik (api.nenorae.my.id) berhasil",
+      "passed": true,
+      "detail": "ips=104.21.69.182,172.67.211.124,2606:4700:3031::ac43:d37c,2606:4700:3036::6815:45b6"
+    },
+    {
+      "name": "GraphQL: Resolusi DNS publik (indexer.nenorae.my.id) berhasil",
+      "passed": true,
+      "detail": "ips=104.21.69.182,172.67.211.124,2606:4700:3036::6815:45b6,2606:4700:3031::ac43:d37c"
+    },
+    {
+      "name": "Explorer: Resolusi DNS publik (explorer.nenorae.my.id) berhasil",
+      "passed": true,
+      "detail": "ips=104.21.69.182,172.67.211.124,2606:4700:3031::ac43:d37c,2606:4700:3036::6815:45b6"
+    },
+    {
+      "name": "Besu RPC: Resolusi DNS publik (besu.nenorae.my.id) berhasil",
+      "passed": true,
+      "detail": "ips=172.67.211.124,104.21.69.182,2606:4700:3036::6815:45b6,2606:4700:3031::ac43:d37c"
+    },
+    {
+      "name": "API: Sertifikat WebPKI TLS valid (strict CA + SAN match)",
+      "passed": true,
+      "detail": "issuer=\"Let's Encrypt\", proto=TLSv1.3, validTo=Mar 11 07:33:36 2027 GMT"
+    },
+    {
+      "name": "GraphQL: Sertifikat WebPKI TLS valid (strict CA + SAN match)",
+      "passed": true,
+      "detail": "issuer=\"Let's Encrypt\", proto=TLSv1.3, validTo=Mar 11 07:33:36 2027 GMT"
+    },
+    {
+      "name": "Besu RPC: Sertifikat WebPKI TLS valid (strict CA + SAN match)",
+      "passed": true,
+      "detail": "issuer=\"Let's Encrypt\", proto=TLSv1.3, validTo=Mar 11 07:33:36 2027 GMT"
+    },
+    {
+      "name": "Explorer: Sertifikat WebPKI TLS valid (strict CA + SAN match)",
+      "passed": true,
+      "detail": "issuer=\"Let's Encrypt\", proto=TLSv1.3, validTo=Mar 11 07:33:36 2027 GMT"
+    },
+    {
+      "name": "API: Respons HTTPS live sehat",
+      "passed": true,
+      "detail": "status=200, hsts=missing"
+    },
+    {
+      "name": "GraphQL: Respons HTTPS live sehat",
+      "passed": true,
+      "detail": "status=200, hsts=missing"
+    },
+    {
+      "name": "Besu RPC: Respons HTTPS live sehat",
+      "passed": true,
+      "detail": "status=200, hsts=missing"
+    },
+    {
+      "name": "Explorer: Respons HTTPS live sehat",
+      "passed": true,
+      "detail": "status=200, hsts=missing"
+    },
+    {
+      "name": "WSS: URL publik valid (WSS & non-loopback)",
+      "passed": true,
+      "detail": "wss://api.nenorae.my.id/api/v1/ws/handshake"
+    },
+    {
+      "name": "WSS: Upgrade & ping-pong handshake via TLS berhasil",
+      "passed": true,
+      "detail": "{\"ok\":true,\"durationMs\":236.92,\"msg\":\"{\\\"action\\\":\\\"pong\\\",\\\"type\\\":\\\"heartbeat_ack\\\",\\\"timestamp\\\":1797336376}\"}"
+    },
+    {
+      "name": "CORS API Publik: Preflight OPTIONS mengizinkan Origin eksternal & header Idempotency-Key",
+      "passed": true,
+      "detail": "status=204, acao=https://explorer.nenorae.my.id, acah=content-type, authorization, idempotency-key, idempotency-key, x-correlation-id, x-request-id"
+    },
+    {
+      "name": "CORS GraphQL Publik: Preflight OPTIONS mengizinkan Origin eksternal",
+      "passed": true,
+      "detail": "status=204, acao=https://explorer.nenorae.my.id"
+    },
+    {
+      "name": "Port Closure IPv4 Target: Tersedia minimal 1 host/IPv4 publik terukur",
+      "passed": true,
+      "detail": "ipv4Targets=104.21.69.182,172.67.211.124,103.24.56.35"
+    },
+    {
+      "name": "Port Closure Internal (104.21.69.182): Port 5432,5672,15672,6379,8200 wajib TIMEOUT/REFUSED",
+      "passed": true,
+      "detail": "5432:TIMEOUT, 5672:TIMEOUT, 15672:TIMEOUT, 6379:TIMEOUT, 8200:TIMEOUT"
+    },
+    {
+      "name": "Port Backend Langsung Tanpa TLS (104.21.69.182): Port 3000,4000,3001,8545 tertutup dari luar (TIMEOUT/REFUSED, hanya via 443)",
+      "passed": true,
+      "detail": "3000:TIMEOUT, 4000:TIMEOUT, 3001:TIMEOUT, 8545:TIMEOUT"
+    },
+    {
+      "name": "Port Closure Internal (172.67.211.124): Port 5432,5672,15672,6379,8200 wajib TIMEOUT/REFUSED",
+      "passed": true,
+      "detail": "5432:TIMEOUT, 5672:TIMEOUT, 15672:TIMEOUT, 6379:TIMEOUT, 8200:TIMEOUT"
+    },
+    {
+      "name": "Port Backend Langsung Tanpa TLS (172.67.211.124): Port 3000,4000,3001,8545 tertutup dari luar (TIMEOUT/REFUSED, hanya via 443)",
+      "passed": true,
+      "detail": "3000:TIMEOUT, 4000:TIMEOUT, 3001:TIMEOUT, 8545:TIMEOUT"
+    },
+    {
+      "name": "Port Closure Internal (103.24.56.35): Port 5432,5672,15672,6379,8200 wajib TIMEOUT/REFUSED",
+      "passed": true,
+      "detail": "5432:TIMEOUT, 5672:TIMEOUT, 15672:TIMEOUT, 6379:TIMEOUT, 8200:TIMEOUT"
+    },
+    {
+      "name": "Port Backend Langsung Tanpa TLS (103.24.56.35): Port 3000,4000,3001,8545 tertutup dari luar (TIMEOUT/REFUSED, hanya via 443)",
+      "passed": true,
+      "detail": "3000:TIMEOUT, 4000:TIMEOUT, 3001:TIMEOUT, 8545:TIMEOUT"
+    }
+  ]
+}

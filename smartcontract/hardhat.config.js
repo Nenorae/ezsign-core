@@ -39,7 +39,11 @@ module.exports = {
 
     // Besu QBFT production
     besu: {
-      url: process.env.BESU_RPC_URL || "http://127.0.0.1:8545",
+      url:
+        process.env.EXTERNAL_RPC_URL ||
+        (process.env.BESU_RPC_URL && !/^(https?:\/\/)?(127\.0\.0\.1|localhost)(:\d+)?/i.test(process.env.BESU_RPC_URL)
+          ? process.env.BESU_RPC_URL
+          : "https://besu.nenorae.my.id"),
       chainId: parseInt(process.env.BESU_CHAIN_ID || "1337"),
       gasPrice: 0,
       gas: 8_000_000,

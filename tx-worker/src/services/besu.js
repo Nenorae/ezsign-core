@@ -67,6 +67,76 @@ class BesuService {
       throw error;
     }
   }
+
+  /**
+   * Mengambil daftar transaksi pending/queued untuk alamat tertentu dari mempool Besu
+   * apabila modul RPC TXPOOL diaktifkan. Jika TXPOOL dinonaktifkan (-32601), mengembalikan null.
+   *
+   * @param {string} address
+   * @returns {Promise<{supported: boolean, method: string, pendingNonces: Set<number>, queuedNonces: Set<number>}|null>}
+   */
+  async getTxPoolStatusForAddress(address) {
+    const targetLower = String(address || '').trim().toLowerCase();
+    if (!targetLower) return null;
+
+    const parseHexOrNum = (val) => {
+      if (typeof val === 'number' && Number.isFinite(val)) return val;
+      const s = String(val || '').trim();
+      if (!s) return NaN;
+      return s.startsWith('0x') ? parseInt(s, 16) : Number(s);
+    };
+
+    try {
+      const response = await axios.post(
+        this.rpcUrl,
+        { jsonrpc: '2.0', method: 'txpool_besuTransactions', params: [], id: Date.now() },
+        { headers: { 'Content-Type': 'application/json' }, timeout: 4000 }
+      );
+      if (!response.data?.error && Array.isArray(response.data?.result)) {
+        const pendingNonces = new Set();
+        const queuedNonces = new Set();
+        for (const tx of response.data.result) {
+          if (String(tx.from || '').toLowerCase() !== targetLower) continue;
+          const n = parseHexOrNum(tx.nonce);
+          if (Number.isFinite(n)) {
+            pendingNonces.add(n);
+          }
+        }
+        return { supported: true, method: 'txpool_besuTransactions', pendingNonces, queuedNonces };
+      }
+    } catch {
+      // Lanjut fallback txpool_content atau null
+    }
+
+    try {
+      const response = await axios.post(
+        this.rpcUrl,
+        { jsonrpc: '2.0', method: 'txpool_content', params: [], id: Date.now() },
+        { headers: { 'Content-Type': 'application/json' }, timeout: 4000 }
+      );
+      if (!response.data?.error && response.data?.result && typeof response.data.result === 'object') {
+        const pendingNonces = new Set();
+        const queuedNonces = new Set();
+        const collectBucket = (bucket, targetSet) => {
+          if (!bucket || typeof bucket !== 'object') return;
+          for (const [fromAddr, nonceMap] of Object.entries(bucket)) {
+            if (fromAddr.toLowerCase() !== targetLower || !nonceMap || typeof nonceMap !== 'object') continue;
+            for (const nonceKey of Object.keys(nonceMap)) {
+              const n = parseHexOrNum(nonceKey);
+              if (Number.isFinite(n)) targetSet.add(n);
+            }
+          }
+        };
+        collectBucket(response.data.result.pending, pendingNonces);
+        collectBucket(response.data.result.queued, queuedNonces);
+        return { supported: true, method: 'txpool_content', pendingNonces, queuedNonces };
+      }
+    } catch {
+      // TXPOOL RPC tidak aktif
+    }
+
+    return null;
+  }
 }
 
 module.exports = new BesuService();

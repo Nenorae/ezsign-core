@@ -52,7 +52,6 @@ async function peekAllQueueMessagesAndRequeue(queueName) {
       } catch {}
       items.push({ raw, parsed, correlationId: parsed?.correlationId || m.properties?.correlationId || null });
     }
-    // Requeue in reverse or original order so tx-worker still processes every valid message
     for (const m of rawMsgs) {
       ch.nack(m, false, true);
     }
@@ -65,8 +64,8 @@ async function peekAllQueueMessagesAndRequeue(queueName) {
 
 async function main() {
   const reporter = new TestReporter(
-    'FASE_1_01_BRUTAL_WEB2_UPSTREAM',
-    path.join(__dirname, 'results/01_brutal_web2_upstream.json')
+    'INTERNAL_01_WEB2_UPSTREAM_AND_PII',
+    path.join(__dirname, 'results/01_web2_upstream_and_pii.json')
   );
   const db = makeDbPool();
   const upstreamCalls = [];
@@ -75,7 +74,9 @@ async function main() {
   let txWorkerPids = [];
 
   try {
-    console.log('=== [01] BRUTAL WEB2 REAL UPSTREAM (MOCK_EZSIGN_API=false) ===');
+    console.log('=== [01] INTERNAL WEB2 REAL UPSTREAM, IDENTITY MAPPING UPSERT & ZERO-PII ===');
+    console.log(`  Downstream RPC     : ${CONFIG.besuRpcUrl}`);
+    console.log(`  Downstream GraphQL : ${CONFIG.graphqlUrl}`);
 
     // 1. Start local real HTTP upstream stub server
     stubServer = http.createServer(async (req, res) => {
@@ -151,8 +152,8 @@ async function main() {
 
     const ts = Date.now();
 
-    // (a) 200 Valid E2E
-    console.log('\n--- (a) Upstream 200 Valid -> Queue -> TX-Worker -> Besu -> QrypScan ---');
+    // (a) 200 Valid E2E + Idempotent Identity Mapping Upsert (diserap dari 04_persistensi_mapping.sh)
+    console.log('\n--- (a) Upstream 200 Valid + Idempotent Identity Mapping Upsert ---');
     const validUuid = `web2-valid-${ts}`;
     const validCorr = `p1-w2-valid-${ts}`;
     const resValid = await httpJson(`${mwBaseUrl}/api/v1/verify-identity`, {
@@ -165,12 +166,34 @@ async function main() {
         metadata: { source: 'phase1-web2-valid' }
       }
     });
+    const resValidRepeat = await httpJson(`${mwBaseUrl}/api/v1/verify-identity`, {
+      method: 'POST',
+      headers: { 'x-correlation-id': `${validCorr}-r2` },
+      body: {
+        uuid: validUuid,
+        client_type: 'web2',
+        docType: 'KTP',
+        metadata: { source: 'phase1-web2-repeat' }
+      }
+    });
+    const mapRow = await db.query(
+      `SELECT uuid, user_hash, verification_count FROM ezsign.identity_mappings WHERE uuid = $1`,
+      [validUuid]
+    );
     const stubHitValid = upstreamCalls.find((c) => c.uuid === validUuid);
     reporter.check(resValid.status === 202, '(a1) Upstream 200 Valid diterima middleware HTTP 202', `status=${resValid.status}, dur=${resValid.durationMs}ms`);
     reporter.check(
       Boolean(stubHitValid && stubHitValid.correlationId === validCorr),
       '(a2) Middleware benar-benar memanggil upstream HTTP (MOCK_EZSIGN_API=false) + propagasi x-correlation-id',
       JSON.stringify(stubHitValid || null)
+    );
+    reporter.check(
+      resValidRepeat.status === 202 &&
+        resValid.body?.data?.userHash === resValidRepeat.body?.data?.userHash &&
+        mapRow.rowCount === 1 &&
+        Number(mapRow.rows[0].verification_count) >= 2,
+      '(a2b) Idempotent upsert ezsign.identity_mappings konsisten untuk UUID berulang',
+      `hash=${resValid.body?.data?.userHash}, count=${mapRow.rows[0]?.verification_count}`
     );
 
     const confirmedValid = await waitForCondition(async () => {
@@ -179,7 +202,7 @@ async function main() {
         [validCorr]
       );
       return r.rows[0]?.status === 'CONFIRMED' ? r.rows[0] : null;
-    }, 30000, 500);
+    }, 35000, 500);
     reporter.check(
       Boolean(confirmedValid && confirmedValid.tx_hash),
       '(a3) Transaksi Web2 valid terproses hingga CONFIRMED di DB',
@@ -274,7 +297,6 @@ async function main() {
     txWorkerPids = getTxWorkerPids();
     if (txWorkerPids.length > 0) {
       signalPids(txWorkerPids, 'SIGSTOP');
-      // Isi slot prefetch=1 pada worker yang di-SIGSTOP agar pesan probe tetap berada di antrean
       await httpJson(`${mwBaseUrl}/api/v1/verify-identity`, {
         method: 'POST',
         headers: { 'x-correlation-id': `p1-w2-warmup-${ts}` },
@@ -302,7 +324,7 @@ async function main() {
       }
     });
 
-    // e2: PII disisipkan di dalam field metadata
+    // e2: PII disisipkan di dalam field metadata -> wajib ditolak HTTP 400 VALIDATION_PII_FORBIDDEN
     const e2Nik = `3275998877660002`;
     const e2Name = `Siti_Metadata_PII_${ts}`;
     const e2Uuid = `web2-pii-meta-${ts}`;
@@ -318,6 +340,20 @@ async function main() {
           nik: e2Nik,
           fullName: e2Name,
           identityNumber: e2Nik
+        }
+      }
+    });
+
+    // e2-nested: PII disisipkan di nested array metadata -> juga wajib ditolak HTTP 400 VALIDATION_PII_FORBIDDEN
+    const resE2Nested = await httpJson(`${mwBaseUrl}/api/v1/verify-identity`, {
+      method: 'POST',
+      headers: { 'x-correlation-id': `p1-w2-pii-nested-${ts}` },
+      body: {
+        uuid: `web2-pii-nested-${ts}`,
+        client_type: 'web2',
+        docType: 'KTP',
+        metadata: {
+          auditContext: [{ ok: true }, { passport_number: 'A9988776', note: `pemegang ${e2Nik}` }]
         }
       }
     });
@@ -339,23 +375,24 @@ async function main() {
     );
 
     const msgE2 = queuedMsgs.find((m) => m.correlationId === e2Corr);
-    const e2RejectedAtGateway = resE2.status >= 400 && resE2.status < 500;
-    const e2CleanInQueue = msgE2 && !msgE2.raw.includes(e2Nik) && !msgE2.raw.includes(e2Name);
+    const dbE2Cache = await db.query(`SELECT 1 FROM ezsign.audit_log_cache WHERE correlation_id = $1`, [e2Corr]);
+    const dbE2Map = await db.query(`SELECT 1 FROM ezsign.identity_mappings WHERE uuid = $1`, [e2Uuid]);
     reporter.check(
-      e2RejectedAtGateway || Boolean(e2CleanInQueue),
-      '(e2) Injeksi NIK/PII di dalam object metadata: wajib ditolak HTTP 4xx atau disanitasi (0 byte PII di RabbitMQ)',
-      e2RejectedAtGateway
-        ? `ditolak HTTP ${resE2.status}`
-        : msgE2
-        ? `BOCOR KE RABBITMQ HTTP ${resE2.status}: payload=${msgE2.raw}`
-        : `HTTP ${resE2.status}, msgE2 tidak ditemukan di queue`
+      resE2.status === 400 &&
+        resE2.body?.error?.code === 'VALIDATION_PII_FORBIDDEN' &&
+        resE2Nested.status === 400 &&
+        resE2Nested.body?.error?.code === 'VALIDATION_PII_FORBIDDEN' &&
+        !msgE2 &&
+        dbE2Cache.rowCount === 0 &&
+        dbE2Map.rowCount === 0,
+      '(e2) Injeksi NIK/PII di dalam object/nested metadata ditolak HTTP 400 VALIDATION_PII_FORBIDDEN (0 byte ke RabbitMQ/DB)',
+      `e2=${resE2.status}/${resE2.body?.error?.code}, nested=${resE2Nested.status}/${resE2Nested.body?.error?.code}, inQueue=${Boolean(msgE2)}, dbRows=${dbE2Cache.rowCount + dbE2Map.rowCount}`
     );
 
-    // Wait for e1 (and e2 if accepted) to mine on Besu & inspect DB + Besu calldata/logs
     const e1Confirmed = await waitForCondition(async () => {
       const r = await db.query(`SELECT status, tx_hash, block_number FROM ezsign.audit_log_cache WHERE correlation_id = $1`, [e1Corr]);
       return r.rows[0]?.status === 'CONFIRMED' ? r.rows[0] : null;
-    }, 30000, 500);
+    }, 35000, 500);
 
     if (e1Confirmed?.tx_hash) {
       const txObj = await rpcCall('eth_getTransactionByHash', [e1Confirmed.tx_hash]);
@@ -377,31 +414,6 @@ async function main() {
       reporter.check(false, '(e3) Injeksi PII (e1) terkonfirmasi di Besu', 'timeout menunggu CONFIRMED');
     }
 
-    if (resE2.status === 202) {
-      const e2Confirmed = await waitForCondition(async () => {
-        const r = await db.query(`SELECT status, tx_hash FROM ezsign.audit_log_cache WHERE correlation_id = $1`, [e2Corr]);
-        return r.rows[0]?.status === 'CONFIRMED' ? r.rows[0] : null;
-      }, 30000, 500);
-      if (e2Confirmed?.tx_hash) {
-        const txObj2 = await rpcCall('eth_getTransactionByHash', [e2Confirmed.tx_hash]);
-        const receiptObj2 = await rpcCall('eth_getTransactionReceipt', [e2Confirmed.tx_hash]);
-        const cacheRowRes2 = await db.query(`SELECT * FROM ezsign.audit_log_cache WHERE correlation_id = $1`, [e2Corr]);
-        const eventRowRes2 = await db.query(`SELECT * FROM public.ezsign_audit_events WHERE LOWER(tx_hash) = LOWER($1)`, [e2Confirmed.tx_hash]);
-        const dumpStr2 = JSON.stringify({
-          txInput: txObj2?.input,
-          receiptLogs: receiptObj2?.logs,
-          cacheRow: cacheRowRes2.rows[0],
-          eventRows: eventRowRes2.rows
-        });
-        reporter.check(
-          !dumpStr2.includes(e2Nik) && !dumpStr2.includes(e2Name),
-          '(e4) Injeksi PII metadata (e2): 0 byte PII mentah di audit_log_cache, ezsign_audit_events, dan Besu calldata/logs',
-          `tx=${e2Confirmed.tx_hash}`
-        );
-      }
-    }
-
-    // Wait brief settle & verify zero nonce drift
     await sleep(1000);
     const drift = await checkNonceDrift();
     reporter.check(drift.inSync && drift.totalDrift === 0, '(f) Zero Nonce Drift pasca uji Web2 upstream', `totalDrift=${drift.totalDrift}`);

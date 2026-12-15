@@ -9,17 +9,16 @@ const amqp = require('amqplib');
 const redis = require('redis');
 const { ethers } = require('ethers');
 
-const REPO_ROOT = path.resolve(__dirname, '..');
+const REPO_ROOT = path.resolve(__dirname, '../..');
 dotenv.config({ path: path.join(REPO_ROOT, '.env'), quiet: true });
 
 const web3Crypto = require(path.join(REPO_ROOT, 'shared/web3Crypto'));
 
 const CONFIG = {
   repoRoot: REPO_ROOT,
-  middlewareUrl: `http://127.0.0.1:${process.env.PORT || 3000}`,
-  besuRpcUrl: process.env.BESU_RPC_URL || 'http://127.0.0.1:8545',
-  besuLocalRpcUrl: 'http://127.0.0.1:8545',
-  graphqlUrl: process.env.QRYPSCAN_GRAPHQL_URL || 'http://127.0.0.1:4000/graphql',
+  middlewareUrl: (process.env.EXTERNAL_API_URL || 'https://api.nenorae.my.id').replace(/\/+$/, ''),
+  besuRpcUrl: process.env.EXTERNAL_RPC_URL || 'https://besu.nenorae.my.id',
+  graphqlUrl: process.env.EXTERNAL_GRAPHQL_URL || 'https://indexer.nenorae.my.id/graphql',
   rabbitmqUrl: process.env.RABBITMQ_URL || 'amqp://localhost:5672',
   redisUrl: process.env.REDIS_URL || 'redis://localhost:6379',
   dbUrl:
@@ -75,6 +74,11 @@ class TestReporter {
       suite: this.suiteName,
       startedAt: this.startedAt,
       finishedAt,
+      targets: {
+        middlewareUrl: CONFIG.middlewareUrl,
+        besuRpcUrl: CONFIG.besuRpcUrl,
+        graphqlUrl: CONFIG.graphqlUrl
+      },
       passed,
       failed,
       total: this.checks.length,
@@ -95,7 +99,7 @@ class TestReporter {
   }
 }
 
-async function httpJson(url, { method = 'GET', headers = {}, body = undefined, timeoutMs = 10000 } = {}) {
+async function httpJson(url, { method = 'GET', headers = {}, body = undefined, timeoutMs = 15000 } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const t0 = performance.now();
@@ -133,12 +137,15 @@ async function httpJson(url, { method = 'GET', headers = {}, body = undefined, t
   }
 }
 
-async function rpcCall(method, params = [], rpcUrl = CONFIG.besuLocalRpcUrl) {
+async function rpcCall(method, params = [], rpcUrl = CONFIG.besuRpcUrl) {
   const res = await httpJson(rpcUrl, {
     method: 'POST',
     body: { jsonrpc: '2.0', id: Date.now(), method, params },
-    timeoutMs: 8000
+    timeoutMs: 12000
   });
+  if (res.status < 200 || res.status >= 300) {
+    throw new Error(`RPC HTTP ${res.status}: ${String(res.rawText || '').slice(0, 200)}`);
+  }
   if (res.body?.error) {
     throw new Error(`RPC ${method} error: ${res.body.error.message || JSON.stringify(res.body.error)}`);
   }
@@ -149,7 +156,7 @@ async function graphqlQuery(query, variables = {}, graphqlUrl = CONFIG.graphqlUr
   const res = await httpJson(graphqlUrl, {
     method: 'POST',
     body: { query, variables },
-    timeoutMs: 8000
+    timeoutMs: 12000
   });
   if (res.status !== 200) {
     throw new Error(`GraphQL HTTP ${res.status}: ${res.rawText}`);
@@ -254,7 +261,7 @@ async function publishDirectToQueue(queueName, payload, options = {}) {
   }
 }
 
-async function checkNonceDrift(rpcUrl = CONFIG.besuLocalRpcUrl) {
+async function checkNonceDrift(rpcUrl = CONFIG.besuRpcUrl) {
   const client = redis.createClient({ url: CONFIG.redisUrl });
   await client.connect();
   try {

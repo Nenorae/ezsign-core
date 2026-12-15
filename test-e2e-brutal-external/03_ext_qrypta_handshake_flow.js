@@ -112,6 +112,7 @@ async function main() {
   const latencies = [];
   let touristWs = null;
   let merchantWs = null;
+  let rejectMerchantWs = null;
 
   try {
     console.log('=== [03] EXTERNAL QRYPTA END-TO-END HANDSHAKE FLOW (WITHOUT FLUTTER) ===');
@@ -473,12 +474,80 @@ async function main() {
       `status=${revokeRes.status}, tx=${revokeCache?.txHash}, onChainOk=${revokeOnChainOk}, gqlOk=${revokeGqlOk}`
     );
 
+    // 7. Skenario Negatif Penolakan Consent (REJECTED + WS consent_rejected < 5s)
+    console.log('\n--- [3G] Skenario Negatif Penolakan Verification Request (REJECTED) ---');
+    const rejSessionId = `ext-sess-rej-${ts}`;
+    const rejNonce = `ext-qr-rej-${ts}`;
+    const rejExpSec = Math.floor(Date.now() / 1000) + 60;
+    const rejCanonicalQr = `v=1&sessionId=${rejSessionId}&nonce=${rejNonce}&exp=${rejExpSec}&wallet=${touristWallet.address.toLowerCase()}&btid=${btidNumber}`;
+    const rejQrSig = await touristWallet.signMessage(rejCanonicalQr);
+
+    rejectMerchantWs = await openWsClient(`${CONFIG.wsUrl}${wsSep}sessionId=${encodeURIComponent(rejSessionId)}`);
+    const touristRejReqPromise = touristWs.waitFor(
+      (m) => m.action === 'consent_request' && m.sessionId === rejSessionId,
+      5000
+    );
+    const rejQrCreateRes = await httpRequest(`${CONFIG.apiUrl}/api/v1/verification/requests`, {
+      method: 'POST',
+      body: {
+        v: 1,
+        sessionId: rejSessionId,
+        nonce: rejNonce,
+        exp: rejExpSec,
+        sig: rejQrSig,
+        merchantId: merchant.merchantId || 'MCH-3311',
+        merchantName: merchant.displayName || 'Bali Coffee House - Canggu',
+        merchantCategory: merchant.category || 'cafe',
+        staffName: 'External POS',
+        staffRole: 'Cashier',
+        purposeTemplate: 'cafe_checkin',
+        requestedFields: ['name'],
+        retentionPolicy: 'Retained for 30 days',
+        targetWallet: touristWallet.address,
+        targetBtid: btidNumber
+      }
+    });
+    latencies.push(rejQrCreateRes.durationMs);
+    await touristRejReqPromise;
+
+    const tRejStart = performance.now();
+    const merchantRejectedPromise = rejectMerchantWs.waitFor(
+      (m) => m.action === 'consent_rejected' && m.sessionId === rejSessionId,
+      5000
+    );
+    const rejRespondRes = await httpRequest(
+      `${CONFIG.apiUrl}/api/v1/verification/requests/${encodeURIComponent(rejSessionId)}/respond`,
+      {
+        method: 'POST',
+        body: { status: 'REJECTED' }
+      }
+    );
+    latencies.push(rejRespondRes.durationMs);
+    const merchantRejectedMsg = await merchantRejectedPromise;
+    const wsRejectLatencyMs = Math.round((merchantRejectedMsg._receivedAt - tRejStart) * 100) / 100;
+    const rejCheckRes = await httpRequest(
+      `${CONFIG.apiUrl}/api/v1/verification/requests/${encodeURIComponent(rejSessionId)}`
+    );
+
+    reporter.check(
+      rejQrCreateRes.status === 201 &&
+        rejRespondRes.status === 200 &&
+        rejRespondRes.body?.status === 'REJECTED' &&
+        merchantRejectedMsg.status === 'REJECTED' &&
+        wsRejectLatencyMs < 5000 &&
+        rejCheckRes.body?.status === 'REJECTED',
+      'Penolakan POST /verification/requests/:sessionId/respond (REJECTED) membalas 200 & mengirim WS consent_rejected < 5 detik',
+      `create=${rejQrCreateRes.status}, respond=${rejRespondRes.status}, wsRejectLatency=${wsRejectLatencyMs}ms, dbStatus=${rejCheckRes.body?.status}`
+    );
+
     reporter.setMetric('wsPushLatencyMs', wsPushLatencyMs);
     reporter.setMetric('wsApproveLatencyMs', wsApproveLatencyMs);
+    reporter.setMetric('wsRejectLatencyMs', wsRejectLatencyMs);
     reporter.setMetric('httpLatencyMs', calculateLatencyStats(latencies));
   } finally {
     if (touristWs) touristWs.close();
     if (merchantWs) merchantWs.close();
+    if (rejectMerchantWs) rejectMerchantWs.close();
   }
 
   const summary = reporter.summarize();

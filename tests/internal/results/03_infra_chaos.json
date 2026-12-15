@@ -1,0 +1,75 @@
+{
+  "suite": "INTERNAL_03_INFRA_CHAOS",
+  "finishedAt": "2026-12-15T12:26:27.190Z",
+  "passed": 13,
+  "failed": 0,
+  "total": 13,
+  "overallStatus": "LULUS",
+  "checks": [
+    {
+      "name": "Pre-flight: Drift awal === 0 dan DLQ bersih",
+      "passed": true,
+      "detail": "{\"inSync\":true,\"totalDrift\":0}"
+    },
+    {
+      "name": "5A.1: 2 validator dimatikan, tersisa 4/6 node Besu aktif",
+      "passed": true,
+      "detail": "alive=4"
+    },
+    {
+      "name": "5A.2: 10 transaksi (5 Web2 + 5 Web3) dikirim saat 2 validator mati",
+      "passed": true,
+      "detail": "accepted=10/10"
+    },
+    {
+      "name": "5A.3: Konsensus QBFT tetap berjalan (4/6) dan 10/10 transaksi mined 0x1 tanpa duplikat",
+      "passed": true,
+      "detail": "block 2354->2355, {\"prefix\":\"p1-chaos-5a\",\"expected\":10,\"foundInDb\":10,\"confirmed\":10,\"failed\":0,\"receiptOk\":10,\"duplicateEvents\":0,\"queues\":{\"web2_pending_signature_queue\":0,\"web3_ready_queue\":0,\"web2_pending_signature_queue_dlq\":0,\"web3_ready_queue_dlq\":0},\"ok\":true}"
+    },
+    {
+      "name": "5B.1: Dengan 3/6 validator mati, konsensus QBFT berhenti memproduksi blok baru",
+      "passed": true,
+      "detail": "alive=3, block=2355->2355"
+    },
+    {
+      "name": "5B.2: Nonce Redis vs Besu pending tetap sinkron (0 korupsi) saat konsensus berhenti",
+      "passed": true,
+      "detail": "{\"inSync\":true,\"totalDrift\":0}"
+    },
+    {
+      "name": "5B.3: Seluruh 6/6 validator pulih & 3 transaksi tertunda di mempool otomatis mined 0x1",
+      "passed": true,
+      "detail": "{\"prefix\":\"p1-chaos-5b\",\"expected\":3,\"foundInDb\":3,\"confirmed\":3,\"failed\":0,\"receiptOk\":3,\"duplicateEvents\":0,\"queues\":{\"web2_pending_signature_queue\":0,\"web3_ready_queue\":0,\"web2_pending_signature_queue_dlq\":0,\"web3_ready_queue_dlq\":0},\"ok\":true}"
+    },
+    {
+      "name": "5C.1: tx-worker & Vault dimatikan paksa (SIGKILL) + Redis di-restart di tengah antrean",
+      "passed": true,
+      "detail": "txDown=true, vaultDown=true, redis=active"
+    },
+    {
+      "name": "5C.2: Vault ter-unseal & TX-Worker pulih dengan heartbeat Redis aktif",
+      "passed": true,
+      "detail": "heartbeat=2026-12-15T12:26:11.902Z"
+    },
+    {
+      "name": "5C.3: 20/20 pesan valid tuntas CONFIRMED (0 hilang, 0 duplikat, DLQ=0)",
+      "passed": true,
+      "detail": "{\"prefix\":\"p1-chaos-5c\",\"expected\":20,\"foundInDb\":20,\"confirmed\":20,\"failed\":0,\"receiptOk\":20,\"duplicateEvents\":0,\"queues\":{\"web2_pending_signature_queue\":0,\"web3_ready_queue\":0,\"web2_pending_signature_queue_dlq\":0,\"web3_ready_queue_dlq\":0},\"ok\":true}"
+    },
+    {
+      "name": "5C.4: GapResolver menyembuhkan phantom nonce drift +7 secara otomatis ke 0",
+      "passed": true,
+      "detail": "[Gap Resolver] No pending txs in mempool. Resyncing Redis directly to on-chain nonce 333...\n{\"wallet0\":\"0x4eeDAE5A93aB51B1D6e83da585C4575060b8ba50\",\"injectedDrift\":7,\"resolverAction\":\"resync_drift\",\"totalDriftAfter\":0}"
+    },
+    {
+      "name": "5C.5: Audit akhir totalDrift === 0 di seluruh 10 dompet pool",
+      "passed": true,
+      "detail": "{\"inSync\":true,\"totalDrift\":0}"
+    },
+    {
+      "name": "5C.6: QrypScan sinkron dengan Besu (syncLag === 0, syncStatus === SYNCED)",
+      "passed": true,
+      "detail": "{\"ok\":true,\"systemHealth\":{\"besu\":{\"status\":\"UP\",\"blockHeight\":\"2357\",\"peerCount\":5},\"vault\":{\"status\":\"UP\"},\"rabbitmq\":{\"status\":\"UP\",\"queueReady\":0,\"queueUnacked\":0,\"dlqCount\":0},\"redis\":{\"status\":\"UP\"},\"txWorker\":{\"status\":\"UP\",\"lastHeartbeat\":\"2026-12-15T12:26:21.905Z\"},\"middleware\":{\"status\":\"UP\"},\"syncLag\":0,\"syncStatus\":\"SYNCED\"}}"
+    }
+  ]
+}

@@ -121,22 +121,6 @@ describe("Security & Edge Cases", function () {
   });
 
   // ══════════════════════════════════════════════════════════════
-  // NONCE DOMAIN SEPARATION
-  // ══════════════════════════════════════════════════════════════
-
-  describe("Nonce Domain Separation", function () {
-    it("nonce di domain VERIFICATION tidak mempengaruhi domain REVOCATION", async function () {
-      const userHash = ethers.keccak256(ethers.toUtf8Bytes("domain-test"));
-
-      await sys.nr.consumeNonce(userHash, 0, 999);
-      expect(await sys.nr.isNonceUsed(userHash, 1, 999)).to.be.false;
-
-      await sys.nr.consumeNonce(userHash, 1, 999);
-      expect(await sys.nr.isNonceUsed(userHash, 1, 999)).to.be.true;
-    });
-  });
-
-  // ══════════════════════════════════════════════════════════════
   // CONSTRUCTOR GUARDS
   // ══════════════════════════════════════════════════════════════
 

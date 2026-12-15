@@ -296,13 +296,18 @@ async function main() {
   heavyLatencies.push(monDur);
 
   const sh = monData?.systemHealth;
-  const allSixUp =
-    sh?.besu?.status === 'UP' &&
-    sh?.vault?.status === 'UP' &&
-    sh?.rabbitmq?.status === 'UP' &&
-    sh?.redis?.status === 'UP' &&
-    sh?.txWorker?.status === 'UP' &&
-    sh?.middleware?.status === 'UP';
+  const serviceStatuses = [
+    ['besu', sh?.besu],
+    ['vault', sh?.vault],
+    ['rabbitmq', sh?.rabbitmq],
+    ['redis', sh?.redis],
+    ['txWorker', sh?.txWorker],
+    ['middleware', sh?.middleware]
+  ];
+  const downServices = serviceStatuses
+    .filter(([, s]) => s?.status !== 'UP')
+    .map(([name, s]) => `${name}:${s?.status || 'MISSING'}${s?.error ? `(${s.error})` : ''}`);
+  const allSixUp = downServices.length === 0;
 
   let rpcHeightMatch = false;
   let rpcHeight = null;
@@ -313,10 +318,11 @@ async function main() {
     rpcHeightMatch = Math.abs(rpcHeight - healthHeight) <= 2;
   } catch {}
 
+  const healthDetail = `besu=${sh?.besu?.blockHeight}/rpc=${rpcHeight}, peers=${sh?.besu?.peerCount}, syncLag=${sh?.syncLag}, status=${sh?.syncStatus}, dlq=${sh?.rabbitmq?.dlqCount}${downServices.length ? `, down=[${downServices.join('; ')}]` : ', down=none'}`;
   reporter.check(
     allSixUp && sh?.syncStatus === 'SYNCED' && Number(sh?.syncLag ?? 999) <= 2 && rpcHeightMatch,
     'Akurasi monitoring systemHealth: 6/6 layanan UP, syncStatus=SYNCED, syncLag<=2, & cocok dengan RPC eth_blockNumber',
-    `besu=${sh?.besu?.blockHeight}/rpc=${rpcHeight}, peers=${sh?.besu?.peerCount}, syncLag=${sh?.syncLag}, status=${sh?.syncStatus}, dlq=${sh?.rabbitmq?.dlqCount}`
+    healthDetail
   );
   reporter.check(
     Boolean(monData?.pipelineSummary) && Array.isArray(monData?.pipelineMonitor),

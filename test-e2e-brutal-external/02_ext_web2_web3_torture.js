@@ -13,6 +13,7 @@ const {
   graphqlQuery,
   sleep,
   waitForCondition,
+  canonicalJsonStringify,
   makeMalleableHighSSignature,
   decodeRecordVerificationCalldata,
   requestChallengeAndSign,
@@ -155,9 +156,9 @@ async function main() {
     web2Row ? `status=${web2Row.status}, tx=${web2Row.txHash}, rpc=${web2RpcOk}, gqlEvent=${web2GqlOk}` : 'timeout'
   );
 
-  // 4. Alur Web3 EIP-712 Autentik (5 Dompet Independen) + Oracle Kriptografi Black-Box
-  console.log('\n--- [2B] Web3 EIP-712 E2E (5 Dompet) & Cryptographic Calldata Proof ---');
-  const WEB3_COUNT = 5;
+  // 4. Alur Web3 EIP-712 Autentik (Configurable via EXTERNAL_WEB3_COUNT, default 5) + Oracle Kriptografi Black-Box
+  const WEB3_COUNT = Math.max(1, Number(process.env.EXTERNAL_WEB3_COUNT || 5));
+  console.log(`\n--- [2B] Web3 EIP-712 E2E (${WEB3_COUNT} Dompet) & Cryptographic Calldata Proof ---`);
   const web3Submitted = [];
   for (let i = 0; i < WEB3_COUNT; i++) {
     const wallet = ethers.Wallet.createRandom();
@@ -263,7 +264,7 @@ async function main() {
   );
 
   // 5. Serangan Kriptografi Web3 dari Luar Jaringan
-  console.log('\n--- [2C] Serangan Kriptografi Web3 (Spoofing, Replay, Tampering, High-S, 0x) ---');
+  console.log('\n--- [2C] Serangan Kriptografi Web3 (0x, Garbage, Spoofing, High-S, v/r Invalid, Tampering, Replay, Parallel Race, Expired) ---');
   const walletA = ethers.Wallet.createRandom();
   const walletB = ethers.Wallet.createRandom();
 
@@ -388,6 +389,128 @@ async function main() {
     `0x=${atk0x.status}, spoof=${atkSpoof.status}, highS=${atkHighS.status}, tamper=${atkTamper.status}, once=${atkUseOnce.status}, replay=${atkReplay.status}`
   );
 
+  // (f) Random 65-byte garbage + v invalid (0,1,99) + r=0
+  const chVec = (
+    await httpRequest(`${CONFIG.apiUrl}/api/v1/web3/challenge`, {
+      method: 'POST',
+      body: { uuid: `ext-atk-vec-${ts}`, walletAddress: walletA.address, docType: 'KTP', metadata: { atk: 2 } }
+    })
+  ).body.data;
+  const realVecSig = await walletA.signTypedData(chVec.domain, chVec.types, chVec.message);
+  const randomGarbage65 = '0x' + crypto.randomBytes(65).toString('hex');
+  const lowSGarbage65 =
+    '0x' +
+    crypto.randomBytes(32).toString('hex') +
+    '0'.repeat(16) +
+    crypto.randomBytes(24).toString('hex') +
+    '1b';
+  const sigV0 = realVecSig.slice(0, 130) + '00';
+  const sigV1 = realVecSig.slice(0, 130) + '01';
+  const sigV99 = realVecSig.slice(0, 130) + '63';
+  const sigR0 = '0x' + '0'.repeat(64) + realVecSig.slice(66);
+
+  const vecResults = [];
+  for (const [label, sig] of [
+    ['garbage_raw', randomGarbage65],
+    ['garbage_lows', lowSGarbage65],
+    ['v=0', sigV0],
+    ['v=1', sigV1],
+    ['v=99', sigV99],
+    ['r=0', sigR0]
+  ]) {
+    const r = await httpRequest(`${CONFIG.apiUrl}/api/v1/verify-identity`, {
+      method: 'POST',
+      body: {
+        uuid: `ext-atk-vec-${ts}`,
+        client_type: 'web3',
+        walletAddress: walletA.address,
+        signature: sig,
+        challengeId: chVec.challengeId,
+        nonce: chVec.nonce,
+        expiryTimestamp: chVec.expiryTimestamp,
+        docType: chVec.docType,
+        timestamp: chVec.timestamp,
+        metadata: { atk: 2 }
+      }
+    });
+    vecResults.push({ label, status: r.status, code: r.body?.error?.code });
+  }
+  const garbageOk = vecResults.slice(0, 2).every((x) => x.status >= 400 && x.status < 500);
+  const vrOk = vecResults.slice(2).every((x) => x.status === 400 && x.code === 'VALIDATION_WEB3_SIG_INVALID');
+  reporter.check(
+    garbageOk && vrOk,
+    'Serangan Web3 Lanjutan (65-byte garbage, v=0/1/99, r=0) ditolak HTTP 400/401',
+    JSON.stringify(vecResults)
+  );
+
+  // (g) Expired challenge (ttlSeconds=1, tunggu 2.2s) & 5x Parallel Replay Race
+  const { ch: chExp, signature: sigExp } = await requestChallengeAndSign({
+    wallet: walletA,
+    uuid: `ext-atk-exp-${ts}`,
+    docType: 'KTP',
+    metadata: { atk: 'expired' },
+    ttlSeconds: 1
+  });
+  await sleep(2200);
+  const atkExpired = await httpRequest(`${CONFIG.apiUrl}/api/v1/verify-identity`, {
+    method: 'POST',
+    body: {
+      uuid: `ext-atk-exp-${ts}`,
+      client_type: 'web3',
+      walletAddress: walletA.address,
+      signature: sigExp,
+      challengeId: chExp.challengeId,
+      nonce: chExp.nonce,
+      expiryTimestamp: chExp.expiryTimestamp,
+      dataHash: chExp.dataHash,
+      docType: chExp.docType,
+      timestamp: chExp.timestamp,
+      metadata: { atk: 'expired' }
+    }
+  });
+
+  const { ch: chRace, signature: sigRace } = await requestChallengeAndSign({
+    wallet: walletA,
+    uuid: `ext-atk-race-${ts}`,
+    docType: 'KTP',
+    metadata: { atk: 'parallel-race' }
+  });
+  const raceBody = {
+    uuid: `ext-atk-race-${ts}`,
+    client_type: 'web3',
+    walletAddress: walletA.address,
+    signature: sigRace,
+    challengeId: chRace.challengeId,
+    nonce: chRace.nonce,
+    expiryTimestamp: chRace.expiryTimestamp,
+    dataHash: chRace.dataHash,
+    docType: chRace.docType,
+    timestamp: chRace.timestamp,
+    metadata: { atk: 'parallel-race' }
+  };
+  const raceRes = await Promise.all(
+    Array.from({ length: 5 }, (_, idx) =>
+      httpRequest(`${CONFIG.apiUrl}/api/v1/verify-identity`, {
+        method: 'POST',
+        headers: {
+          'Idempotency-Key': `ext-race-idem-${idx}-${ts}`,
+          'x-correlation-id': `ext-race-corr-${idx}-${ts}`
+        },
+        body: raceBody
+      })
+    )
+  );
+  const race202 = raceRes.filter((r) => r.status === 202).length;
+  const race401 = raceRes.filter((r) => r.status === 401).length;
+  reporter.check(
+    atkExpired.status === 401 &&
+      atkExpired.body?.error?.code === 'VALIDATION_WEB3_CHALLENGE_EXPIRED' &&
+      race202 === 1 &&
+      race401 === 4,
+    'Expired Challenge (401) & 5x Parallel Replay Race (1x 202, 4x 401) tertangani atomik',
+    `expired=${atkExpired.status}/${atkExpired.body?.error?.code}, race202=${race202}, race401=${race401}`
+  );
+
   // 6. Malformed & Oversized Payload
   console.log('\n--- [2D] Malformed & Oversized Payload ---');
   const malJson = await httpRequest(`${CONFIG.apiUrl}/api/v1/verify-identity`, {
@@ -409,12 +532,23 @@ async function main() {
     },
     timeoutMs: 15000
   });
+  const malPii = await httpRequest(`${CONFIG.apiUrl}/api/v1/verify-identity`, {
+    method: 'POST',
+    body: {
+      uuid: `ext-pii-${ts}`,
+      client_type: 'web2',
+      docType: 'KTP',
+      metadata: { nik: '3275998877660002', fullName: 'PII_Blocked_External' }
+    }
+  });
   reporter.check(
     malJson.status === 400 &&
       malSchema.status === 400 &&
-      (malOversized.status === 413 || malOversized.status === 400),
-    'Payload malformed JSON, schema ilegal, & oversized (>1MB) ditolak HTTP 400/413',
-    `malJson=${malJson.status}, malSchema=${malSchema.status}, oversized=${malOversized.status}`
+      (malOversized.status === 413 || malOversized.status === 400) &&
+      malPii.status === 400 &&
+      malPii.body?.error?.code === 'VALIDATION_PII_FORBIDDEN',
+    'Payload malformed JSON, schema ilegal, oversized (>1MB), & PII metadata ditolak HTTP 400/413',
+    `malJson=${malJson.status}, malSchema=${malSchema.status}, oversized=${malOversized.status}, pii=${malPii.status}/${malPii.body?.error?.code}`
   );
 
   // 7. Duplicate Idempotency-Key Paralel 10x + Conflict Test
@@ -480,6 +614,94 @@ async function main() {
       idemConflict.status === 409,
     'Duplicate Idempotency-Key paralel 10x mengembalikan 1 correlation_id & 1 tx on-chain; payload berbeda ditolak 409',
     `202=${idem202.length}/10, uniqueCorr=${uniqueReturnedCorrIds.size}, tx=${idemConfirmedTx}, conflict=${idemConflict.status}`
+  );
+
+  // 7B. Offline Audit EIP-191 (/api/v1/web3/verify-eip191)
+  console.log('\n--- [2G] Offline Audit EIP-191 (/api/v1/web3/verify-eip191) ---');
+  const eipWallet = ethers.Wallet.createRandom();
+  const eipAttacker = ethers.Wallet.createRandom();
+  const eipUuid = `ext-eip191-${ts}`;
+  const eipTs = Math.floor(Date.now() / 1000);
+  const eipMeta = { zone: 'external', flow: 'offline-audit' };
+  const eipCanonicalMsg = canonicalJsonStringify({
+    uuid: eipUuid,
+    walletAddress: eipWallet.address.toLowerCase(),
+    docType: 'BTID_CONSENT',
+    timestamp: eipTs,
+    metadata: eipMeta
+  });
+  const eipValidSig = await eipWallet.signMessage(eipCanonicalMsg);
+  const eipSpoofSig = await eipAttacker.signMessage(eipCanonicalMsg);
+  const eipTamperedMsg = canonicalJsonStringify({
+    uuid: `${eipUuid}-tampered`,
+    walletAddress: eipWallet.address.toLowerCase(),
+    docType: 'BTID_CONSENT',
+    timestamp: eipTs,
+    metadata: eipMeta
+  });
+  const eipTamperSig = await eipWallet.signMessage(eipTamperedMsg);
+
+  const [eipOkRes, eipSpoofRes, eipTamperRes, eipBadSigRes] = await Promise.all([
+    httpRequest(`${CONFIG.apiUrl}/api/v1/web3/verify-eip191`, {
+      method: 'POST',
+      headers: { 'Idempotency-Key': `ext-eip191-idem-${ts}` },
+      body: {
+        uuid: eipUuid,
+        walletAddress: eipWallet.address,
+        signature: eipValidSig,
+        canonicalMessage: eipCanonicalMsg,
+        docType: 'BTID_CONSENT',
+        timestamp: eipTs,
+        metadata: eipMeta
+      }
+    }),
+    httpRequest(`${CONFIG.apiUrl}/api/v1/web3/verify-eip191`, {
+      method: 'POST',
+      body: {
+        uuid: eipUuid,
+        walletAddress: eipWallet.address,
+        signature: eipSpoofSig,
+        canonicalMessage: eipCanonicalMsg,
+        docType: 'BTID_CONSENT',
+        timestamp: eipTs,
+        metadata: eipMeta
+      }
+    }),
+    httpRequest(`${CONFIG.apiUrl}/api/v1/web3/verify-eip191`, {
+      method: 'POST',
+      body: {
+        uuid: eipUuid,
+        walletAddress: eipWallet.address,
+        signature: eipTamperSig,
+        canonicalMessage: eipTamperedMsg,
+        docType: 'BTID_CONSENT',
+        timestamp: eipTs,
+        metadata: eipMeta
+      }
+    }),
+    httpRequest(`${CONFIG.apiUrl}/api/v1/web3/verify-eip191`, {
+      method: 'POST',
+      body: {
+        uuid: eipUuid,
+        walletAddress: eipWallet.address,
+        signature: '0x',
+        canonicalMessage: eipCanonicalMsg,
+        docType: 'BTID_CONSENT',
+        timestamp: eipTs,
+        metadata: eipMeta
+      }
+    })
+  ]);
+
+  reporter.check(
+    eipOkRes.status === 200 &&
+      eipOkRes.body?.data?.status === 'EIP191_VERIFIED' &&
+      eipOkRes.body?.data?.walletAddress?.toLowerCase() === eipWallet.address.toLowerCase() &&
+      eipSpoofRes.status === 401 &&
+      eipTamperRes.status === 400 &&
+      eipBadSigRes.status === 400,
+    'Endpoint POST /api/v1/web3/verify-eip191 menerima signature sah (200 EIP191_VERIFIED) & menolak spoof/tamper/invalid (4xx)',
+    `ok=${eipOkRes.status}/${eipOkRes.body?.data?.status}, spoof=${eipSpoofRes.status}, tamper=${eipTamperRes.status}, badSig=${eipBadSigRes.status}`
   );
 
   // 8. Rate-Limit Burst Melewati Batas (HTTP 429)

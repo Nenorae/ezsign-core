@@ -26,9 +26,11 @@ Dokumentasi repositori telah dirapikan ke dalam struktur modular berikut:
 - `REKAP_PERUBAHAN_ENV_DAN_KESIAPAN_KONTRAK_2026-10-20.md`: Konfigurasi environment dan deployment Hyperledger Besu.
 - `analisa-kontrak.md`: Analisis keamanan dan arsitektur smart contract EIP-1967.
 - `PANDUAN_SIMULASI_VERIFIKASI_WEB2_WEB3.md`: Panduan eksekusi simulasi perutean klien Web2 dan Web3.
+- `RENCANA_KONSOLIDASI_DAN_PENGHAPUSAN_TEST_PRODUKSI.md`: Rencana standarisasi suite pengujian produksi (`tests/unit/`, `tests/internal/`, `test-e2e-brutal-external/`).
+- `REKAP_KERJA_FASE_0_PENGUJIAN_BRUTAL.md` / `FASE_1` / `FASE_2` / `FASE_A_DAN_B`: Rekap kerja pengujian brutal dan remediasi produksi.
 - `bali-tourist-id Mock Up Final Version.html`: Purwarupa antarmuka implementasi use-case.
 
-## 4. Bank Data & Bukti Hasil Uji (`docs/data_pengujian/`)
+## 4. Bank Data, Arsip Legacy, & Bukti Hasil Uji (`docs/data_pengujian/` & `docs/archive/`)
 - `DATA_HASIL_UJI_KOMPREHENSIF_EZSIGN.md`: Rekapitulasi lengkap metrik empiris, 262 poin assertion lulus, throughput, latensi, dan konsistensi nonce.
 - `DATA_HASIL_UJI_KOMPREHENSIF_EZSIGN.json`: Dataset JSON mentah untuk pemrosesan visualisasi grafik.
 

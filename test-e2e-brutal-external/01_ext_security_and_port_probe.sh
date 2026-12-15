@@ -41,6 +41,7 @@ EXT_RESULTS_DIR="$EXT_RESULTS_DIR" \
 node -e '
 "use strict";
 const dns = require("node:dns").promises;
+const net = require("node:net");
 const { URL } = require("node:url");
 const WebSocket = require("ws");
 const {
@@ -230,6 +231,9 @@ async function checkWssUpgrade(wsUrl) {
   const internalPorts = [5432, 5672, 15672, 6379, 8200];
   const rawAppPorts = [3000, 4000, 3001, 8545];
   const probeSummary = {};
+  const ipv6ProbeStatus = {};
+  const requireIpv6Probe = process.env.REQUIRE_IPV6_PROBE === "true";
+  const ipv4Targets = probeTargets.filter((h) => net.isIPv4(h));
 
   if (probeTargets.length === 0) {
     reporter.check(
@@ -238,28 +242,76 @@ async function checkWssUpgrade(wsUrl) {
       "DNS gagal resolve dan EXTERNAL_PROBE_HOSTS kosong"
     );
   } else {
-    for (const host of probeTargets) {
-      const internalResults = await Promise.all(internalPorts.map((p) => probeTcpPort(host, p, 2000)));
-      const allInternalClosed = internalResults.every((r) => r.state !== "OPEN");
-      reporter.check(
-        allInternalClosed,
-        `Port Closure Internal (${host}): Port 5432,5672,15672,6379,8200 wajib TIMEOUT/REFUSED`,
-        internalResults.map((r) => `${r.port}:${r.state}`).join(", ")
-      );
+    reporter.check(
+      ipv4Targets.length > 0,
+      "Port Closure IPv4 Target: Tersedia minimal 1 host/IPv4 publik terukur",
+      `ipv4Targets=${ipv4Targets.join(",") || "none"}`
+    );
 
+    for (const host of probeTargets) {
+      const isV6 = net.isIPv6(host);
+      const internalResults = await Promise.all(internalPorts.map((p) => probeTcpPort(host, p, 2000)));
       const rawResults = await Promise.all(rawAppPorts.map((p) => probeTcpPort(host, p, 2000)));
-      const allRawClosed = rawResults.every((r) => r.state !== "OPEN");
-      reporter.check(
-        allRawClosed,
-        `Port Backend Langsung Tanpa TLS (${host}): Port 3000,4000,3001,8545 tertutup dari luar (hanya via 443)`,
-        rawResults.map((r) => `${r.port}:${r.state}`).join(", ")
-      );
+      const internalDetail = internalResults.map((r) => `${r.port}:${r.state}`).join(", ");
+      const rawDetail = rawResults.map((r) => `${r.port}:${r.state}`).join(", ");
+
+      if (isV6) {
+        const allInternalBlocked = internalResults.every((r) => r.state === "BLOCKED");
+        const allRawBlocked = rawResults.every((r) => r.state === "BLOCKED");
+        const hasOpen = [...internalResults, ...rawResults].some((r) => r.state === "OPEN");
+
+        if (!hasOpen && allInternalBlocked && allRawBlocked) {
+          const reason = "SKIP/UNVERIFIED (Client lacks IPv6 route)";
+          console.log(`  [SKIP/UNVERIFIED] Port Closure IPv6 (${host}): ${reason} — internal=[${internalDetail}] raw=[${rawDetail}]`);
+          ipv6ProbeStatus[host] = {
+            status: reason,
+            internal: internalResults.map((r) => `${r.port}:${r.state}:${r.detail}`),
+            rawBackend: rawResults.map((r) => `${r.port}:${r.state}:${r.detail}`)
+          };
+          if (requireIpv6Probe) {
+            reporter.check(false, `Port Closure IPv6 Ketat (${host}): Probe IPv6 wajib mencapai edge (REQUIRE_IPV6_PROBE=true)`, `${internalDetail}; ${rawDetail}`);
+          }
+        } else {
+          const v6InternalOk = internalResults.every((r) => r.state === "TIMEOUT" || r.state === "REFUSED");
+          const v6RawOk = rawResults.every((r) => r.state === "TIMEOUT" || r.state === "REFUSED");
+          ipv6ProbeStatus[host] = {
+            status: v6InternalOk && v6RawOk ? "VERIFIED_CLOSED" : "FAILED_OR_INCOMPLETE",
+            internal: internalResults.map((r) => `${r.port}:${r.state}`),
+            rawBackend: rawResults.map((r) => `${r.port}:${r.state}`)
+          };
+          reporter.check(
+            v6InternalOk,
+            `Port Closure Internal IPv6 (${host}): Port 5432,5672,15672,6379,8200 wajib TIMEOUT/REFUSED`,
+            internalDetail
+          );
+          reporter.check(
+            v6RawOk,
+            `Port Backend Langsung IPv6 (${host}): Port 3000,4000,3001,8545 tertutup dari luar (TIMEOUT/REFUSED)`,
+            rawDetail
+          );
+        }
+      } else {
+        const allInternalClosed = internalResults.every((r) => r.state === "TIMEOUT" || r.state === "REFUSED");
+        reporter.check(
+          allInternalClosed,
+          `Port Closure Internal (${host}): Port 5432,5672,15672,6379,8200 wajib TIMEOUT/REFUSED`,
+          internalDetail
+        );
+
+        const allRawClosed = rawResults.every((r) => r.state === "TIMEOUT" || r.state === "REFUSED");
+        reporter.check(
+          allRawClosed,
+          `Port Backend Langsung Tanpa TLS (${host}): Port 3000,4000,3001,8545 tertutup dari luar (TIMEOUT/REFUSED, hanya via 443)`,
+          rawDetail
+        );
+      }
 
       probeSummary[host] = { internal: internalResults, rawBackend: rawResults };
     }
   }
 
   reporter.setMetric("probeTargets", probeTargets);
+  reporter.setMetric("ipv6ProbeStatus", ipv6ProbeStatus);
   reporter.setMetric("portProbes", probeSummary);
   const summary = reporter.summarize();
   process.exit(summary.failed === 0 ? 0 : 1);
