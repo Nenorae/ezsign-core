@@ -14,7 +14,7 @@ Repositori inti sistem logging audit identitas digital **ezSign** berbasis arsit
 - **`tests/unit/`**: Unit test Node murni (`node:test`) untuk kriptografi EIP-712/EIP-191, `piiGuard`, rate-limiter Fastify, dan `GapResolver`.
 - **`tests/internal/`**: Audit white-box komponen privat (Web2 upstream stub, RabbitMQ Zero-PII, mixed load 1.000 tx, chaos engineering, worker nonce recovery, dan DB hardening) yang diarahkan ke endpoint produksi Cloudflare.
 - **`test-e2e-brutal-external/`**: Suite black-box produksi kanonikal (`npm run test:prod`) melalui domain Cloudflare publik (`https://*.nenorae.my.id`).
-- **`docs/`**: Dokumentasi modular terpadu ([Indeks & Tatacara Kerja](docs/README.md): Rekapitulasi Milestone Core, Pengujian Brutal, Migrasi Database, Sistem Monitoring, Arsitektur & Panduan, Data Pengujian, Arsip Legacy, dan Skripsi).
+- **`docs/`**: Dokumentasi modular terpadu ([Indeks & Tatacara Kerja](docs/README.md): Rekapitulasi Milestone Core, Portal Audit QrypScan, Dokumentasi Teknis Lintas Proyek, Pengujian Brutal, Migrasi Database, Sistem Monitoring, Arsitektur & Panduan, Data Pengujian, Arsip Legacy, dan Skripsi).
 - **`todo/`**: Daftar rencana kerja dan milestone aktif yang belum tuntas atau belum memiliki rekap kerja ([Daftar Backlog](todo/README.md)).
 - **`visualisasi_hasil_uji/`**: Artifak grafis dan notebook visualisasi presentasi dosen (300 DPI, rasio 16:9).
 

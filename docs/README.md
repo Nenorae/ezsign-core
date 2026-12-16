@@ -16,8 +16,6 @@ Dokumentasi repositori telah dipisahkan secara tegas berdasarkan **status penger
 ezsign-core/
 ├── todo/                                  # Backlog aktif: belum selesai / belum ada rekap kerja
 │   ├── README.md                          # Urutan prioritas & ringkasan backlog aktif
-│   ├── RENCANA_KERJA_DOKUMENTASI_TEKNIS_LINTAS_PROYEK.md
-│   ├── RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md
 │   ├── RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md
 │   ├── RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md
 │   └── TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md
@@ -28,6 +26,8 @@ ezsign-core/
     ├── migrasi_database/                  # Hasil kerja Modul 2: Migrasi Database Terpadu (M1–M4)
     ├── laporan_monitoring/                # Hasil kerja Modul 3: Sistem Monitoring (M1–M4)
     ├── rekap_pengujian_brutal/            # Hasil kerja Modul 4: Pengujian Brutal & Konsolidasi
+    ├── rekap_portal_audit/                # Hasil kerja Modul 5: Portal Audit QrypScan (Tahap 1–8)
+    ├── rekap_dokumentasi_teknis/          # Hasil kerja Modul 6: Dokumentasi Teknis Lintas Proyek (W-DOC-1..4)
     ├── data_pengujian/                    # Bank data CSV/JSON & matriks uji Bab 3
     ├── archive/                           # Arsip hasil Fase 1, test-e2e lama, & panduan legacy
     └── skripsi/                           # Referensi naskah skripsi Bab 3
@@ -41,8 +41,6 @@ ezsign-core/
 
 | Berkas / Pekerjaan | Status | Keterangan Detail (Yang Sudah vs Yang Belum) | Target Folder Rekap |
 | :--- | :---: | :--- | :--- |
-| [RENCANA_KERJA_DOKUMENTASI_TEKNIS_LINTAS_PROYEK.md](../todo/RENCANA_KERJA_DOKUMENTASI_TEKNIS_LINTAS_PROYEK.md) | ⬜ **Belum Dikerjakan** | Rencana kerja penyusunan dokumentasi teknis lintas repo untuk progres kode yang **sudah berjalan** tetapi belum terdokumentasi: rekap Portal Audit `qrypscan` (`W-DOC-1`), pembaruan `SYSTEM_TECHNICAL_DOCUMENTATION.md` & monitoring `qrypscan` (`W-DOC-2`), laporan Fase 0 `K-W3` di `qrypta` (`W-DOC-3`), serta pemutakhiran doc teknis `smartcontract/`, `middleware/`, & `tx-worker/` (`W-DOC-4`). | `docs/rekap_portal_audit/`, `qrypscan/`, `qrypta/docs/work/`, & doc komponen `ezsign-core` |
-| [RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md](../todo/RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md) | ⚠️ **Implementasi Ada, Belum Ada Rekap** | Kode backend GraphQL (`latestAuditEvents`, `auditStats`) dan halaman QrypScan (`/audits`, `/audit/[id]`, `/audit/user/[userHash]`, `LatestAuditEvents`, `SearchBar.js`, `/tx/[txHash]`, `lib/api.js`) **sudah diimplementasikan di `/home/ganen/qrypscan`** sejak 22 Okt 2026 dan diuji di `04_ext_qrypscan_explorer_audit.js`. **Belum ada:** verifikasi checklist detail Tahap 1–8 (termasuk fitur cetak/unduh JSON) serta **dokumen rekap kerjanya** *(termasuk `W-DOC-1`)*. | `docs/rekap_portal_audit/` *(buat saat rekap ditulis)* |
 | [RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md](../todo/RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md) | ⬜ **Belum Dikerjakan** | Perbaikan wajib di repo `/home/ganen/qrypta` (**P0 #1–#4**, **P1 #5–#6**, **P2 #7–#9**): injeksi `web3Client` di `txRecoveryServiceProvider`, startup recovery & `outboxWorker` di `main.dart`, guard transfer & nonce lokal, keputusan FCM/CSCA, hardening `network_security_config.xml`, perbaikan `_deriveWsUrl`, pembuatan `verify_web3_signature.js`, pembaruan `L4_E2E_TEST_SHEET.md`, dan rebuild APK `*.nenorae.my.id`. | `qrypta/docs/work/` & [docs/rekap_pengujian_brutal/](./rekap_pengujian_brutal/) |
 | [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](../todo/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md) | 🟡 **Parsial (Fase 3 & 4 Belum)** | • **Sudah selesai & ada rekap:** Fase 0, Fase 1, Fase 2, dan Fase A/B (lihat [rekap_pengujian_brutal/](./rekap_pengujian_brutal/)).<br>• **Sisa minor Fase D.1 / A.4.1:** Aktivasi manual **HSTS** di Dashboard Cloudflare `nenorae.my.id`, serta rerun `run_all_phase2.sh` dari laptop eksternal (`tailscale down` + jaringan IPv6 dual-stack).<br>• **Belum dikerjakan:** **Fase 3** (uji perangkat fisik HP Android NFC `E1`–`E24` & ≥ 2 e-Paspor RI) dan **Fase 4 / Fase E** (regenerasi dataset CSV/grafik `v2` & penutupan `REALITY_GATE_STATUS.md`). | [docs/rekap_pengujian_brutal/](./rekap_pengujian_brutal/) |
 | [TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md](../todo/TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md) | ⬜ **Belum Dikerjakan** | Bagian **Milestone 5** dari [rencana_pembuatan_sistem_monitoring_terpadu.md](./laporan_monitoring/rencana_pembuatan_sistem_monitoring_terpadu.md): deploy Prometheus & Grafana, aktivasi native metrics (Besu, RabbitMQ, Vault, Fastify), pembuatan Custom Exporter Node.js, dan Dashboard-as-Code JSON. *(Milestone 1–4 sudah selesai.)* | [docs/laporan_monitoring/](./laporan_monitoring/) |
@@ -90,6 +88,14 @@ ezsign-core/
 - [REKAP_KERJA_FASE_2_PENGUJIAN_BRUTAL.md](./rekap_pengujian_brutal/REKAP_KERJA_FASE_2_PENGUJIAN_BRUTAL.md): Fase 2 — Uji eksternal black-box via Cloudflare (`56/60`), inventaris menyeluruh masalah lintas komponen, & rencana Fase A–E.
 - [REKAP_KERJA_FASE_A_DAN_B_PENGUJIAN_BRUTAL.md](./rekap_pengujian_brutal/REKAP_KERJA_FASE_A_DAN_B_PENGUJIAN_BRUTAL.md): Fase A & Fase B — Remediasi `server.js` (`HTTP 429` & `cf-connecting-ip`), `shared/piiGuard.js`, `gapResolver.js`, pembersihan string loopback frontend, penambahan unit/contract test (`13/13` & `107/107`), penghapusan 21 skrip legacy, serta re-verifikasi `69/69` eksternal & `1.000/1.000` mixed load.
 - **Fase 3 & 4 (Belum):** Lihat [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](../todo/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md) dan [RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md](../todo/RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md).
+
+#### Modul 5: Portal Audit Publik QrypScan (`docs/rekap_portal_audit/`) — ✅ Selesai 100% (Tahap 1–8)
+- [RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md](./rekap_portal_audit/RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md): Spesifikasi arsitektur GraphQL & UI Portal Audit EzSign di QrypScan (Tahap 1–8).
+- [REKAP_KERJA_PORTAL_AUDIT_EZSIGN.md](./rekap_portal_audit/REKAP_KERJA_PORTAL_AUDIT_EZSIGN.md): Rekap verifikasi nyata (`W-DOC-1`, 16 Des 2026) mencakup `ezsign.{schema,resolver,service}.js`, `/audits`, `/audit/[id]` (cetak & unduh JSON `Blob`), `/audit/user/[userHash]`, `LatestAuditEvents`, `/tx/[txHash]`, `next build` + `../.env`, uji live `HTTP/2 200` publik, serta temuan residual `100.92.191.4` pada modul kontrak umum.
+
+#### Modul 6: Pemutakhiran Dokumentasi Teknis Lintas Proyek (`docs/rekap_dokumentasi_teknis/`) — ✅ Selesai 100% (`W-DOC-1` s.d. `W-DOC-4`)
+- [RENCANA_KERJA_DOKUMENTASI_TEKNIS_LINTAS_PROYEK.md](./rekap_dokumentasi_teknis/RENCANA_KERJA_DOKUMENTASI_TEKNIS_LINTAS_PROYEK.md): Peta kesenjangan & cakupan `W-DOC-1` s.d. `W-DOC-4`.
+- [REKAP_KERJA_DOKUMENTASI_TEKNIS_LINTAS_PROYEK.md](./rekap_dokumentasi_teknis/REKAP_KERJA_DOKUMENTASI_TEKNIS_LINTAS_PROYEK.md): Rekap hasil pemutakhiran dokumentasi lintas repositori (`ezsign-core`, `qrypscan`, `besu`, `qrypta`) disertai bukti eksekusi test suite (`13/13` unit, `107/107` contracts, `292/292` Qrypta, `13/13` reality guard) tanpa fake-pass.
 
 ---
 
