@@ -1,38 +1,155 @@
-# Indeks Dokumentasi Modular ezSign Core
+# Indeks Dokumentasi Modular & Tatacara Kerja (`ezsign-core`)
 
-Dokumentasi repositori telah dirapikan ke dalam struktur modular berikut:
+Dokumentasi repositori telah dipisahkan secara tegas berdasarkan **status pengerjaan** dan **modulnya**, sehingga tidak lagi bercampur di satu folder:
 
-## 1. Rekapitulasi Milestone Pengerjaan (`docs/rekap_milestone/`)
-- `MILESTONE_PERBAIKAN_SISTEM_EZSIGN.md`: Master roadmap dan acuan pengerjaan perbaikan sistem.
-- `LAPORAN_PENYELESAIAN_PERBAIKAN_EZSIGN.md`: Laporan komprehensif penyelesaian seluruh milestone (1 s.d. 6).
-- `LAPORAN_PROGRES_PPT_EZSIGN.md`: Bahan narasi dan struktur materi presentasi progres sistem.
-- `REKAP_PENGERJAAN_MILESTONE_1.md`: Milestone 1 (KMS Vault Transit Engine & Gas Limit Fix).
-- `REKAP_PENGERJAAN_MILESTONE_2.md`: Milestone 2 (Multi-Worker Concurrency & Round-Robin Pool).
-- `REKAP_PENGERJAAN_MILESTONE_3.md`: Milestone 3 (Atomic Recovery, Nonce Drift Resolution & Rollback).
-- `REKAP_PENGERJAAN_MILESTONE_4.md`: Milestone 4 (Multi-Queue RabbitMQ & Database Hardening).
-- `REKAP_PENGERJAAN_MILESTONE_5.md`: Milestone 5 (Eliminasi Fake-Pass & Strict Exit Codes).
-- `REKAP_PENGERJAAN_MILESTONE_6.md`: Milestone 6 (Forensic Audit, Event LogSaved, 2.714+ Audits Mined).
+- **`../todo/`** — Khusus berisi dokumen rencana (`RENCANA_*`) dan daftar tugas (`TODO_*`) yang **belum selesai dikerjakan atau belum memiliki dokumen rekap kerja**.
+- **`docs/arsitektur_dan_panduan/`** *(sebelumnya `arsitektur_dan_rencana/`)* — Khusus berisi dokumen arsitektur sistem, analisis domain, purwarupa mockup, dan panduan setup operasional aktif.
+- **`docs/rekap_*` / `docs/migrasi_database/` / `docs/laporan_monitoring/`** — Berisi hasil rekap kerja nyata (*Zero Fake-Pass*) yang **dipisahkan per modul**.
+- **`docs/data_pengujian/`** — Bank data CSV/JSON dan daftar uji Bab 3 yang sudah selesai.
+- **`docs/archive/`** — Arsip hasil uji dan panduan legacy yang sudah digantikan.
 
-## 2. Migrasi & Pemodelan Basis Data (`docs/migrasi_database/`)
-- `RENCANA_MIGRASI_DATABASE_TERPADU.md`: Rencana induk arsitektur migrasi database ke TimescaleDB PostgreSQL.
-- `REKAP_MIGRASI_DATABASE_MILESTONE_1.md`: Migrasi skema dasar identity mapping.
-- `REKAP_MIGRASI_DATABASE_MILESTONE_2.md`: Optimasi connection pool & isolasi peran user database.
-- `REKAP_MIGRASI_DATABASE_MILESTONE_3.md`: Partisi hypertable time-series audit events.
-- `REKAP_MIGRASI_DATABASE_MILESTONE_4.md`: Kompresi hypertable, sandbox disaster recovery AES-256-GCM.
+---
 
-## 3. Arsitektur & Perencanaan Sistem (`docs/arsitektur_dan_rencana/`)
-- `RENCANA_PERBAIKAN_SISTEM_EZSIGN.md`: Desain perbaikan arsitektur sistem hulu-ke-hilir.
-- `RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md`: Desain GraphQL dan UI Portal Audit QrypScan.
-- `REKAP_PERUBAHAN_ENV_DAN_KESIAPAN_KONTRAK_2026-10-20.md`: Konfigurasi environment dan deployment Hyperledger Besu.
-- `analisa-kontrak.md`: Analisis keamanan dan arsitektur smart contract EIP-1967.
-- `PANDUAN_SIMULASI_VERIFIKASI_WEB2_WEB3.md`: Panduan eksekusi simulasi perutean klien Web2 dan Web3.
-- `RENCANA_KONSOLIDASI_DAN_PENGHAPUSAN_TEST_PRODUKSI.md`: Rencana standarisasi suite pengujian produksi (`tests/unit/`, `tests/internal/`, `test-e2e-brutal-external/`).
-- `REKAP_KERJA_FASE_0_PENGUJIAN_BRUTAL.md` / `FASE_1` / `FASE_2` / `FASE_A_DAN_B`: Rekap kerja pengujian brutal dan remediasi produksi.
-- `bali-tourist-id Mock Up Final Version.html`: Purwarupa antarmuka implementasi use-case.
+## 1. Peta Struktur Direktori
 
-## 4. Bank Data, Arsip Legacy, & Bukti Hasil Uji (`docs/data_pengujian/` & `docs/archive/`)
-- `DATA_HASIL_UJI_KOMPREHENSIF_EZSIGN.md`: Rekapitulasi lengkap metrik empiris, 262 poin assertion lulus, throughput, latensi, dan konsistensi nonce.
-- `DATA_HASIL_UJI_KOMPREHENSIF_EZSIGN.json`: Dataset JSON mentah untuk pemrosesan visualisasi grafik.
+```text
+ezsign-core/
+├── todo/                                  # Backlog aktif: belum selesai / belum ada rekap kerja
+│   ├── README.md                          # Urutan prioritas & ringkasan backlog aktif
+│   ├── RENCANA_KERJA_DOKUMENTASI_TEKNIS_LINTAS_PROYEK.md
+│   ├── RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md
+│   ├── RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md
+│   ├── RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md
+│   └── TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md
+└── docs/
+    ├── README.md                          # Berkas ini: indeks status & tatacara kerja
+    ├── arsitektur_dan_panduan/            # Arsitektur final, analisis, & panduan operasional
+    ├── rekap_milestone/                   # Hasil kerja Modul 1: Perbaikan Sistem Core (M1–M6)
+    ├── migrasi_database/                  # Hasil kerja Modul 2: Migrasi Database Terpadu (M1–M4)
+    ├── laporan_monitoring/                # Hasil kerja Modul 3: Sistem Monitoring (M1–M4)
+    ├── rekap_pengujian_brutal/            # Hasil kerja Modul 4: Pengujian Brutal & Konsolidasi
+    ├── data_pengujian/                    # Bank data CSV/JSON & matriks uji Bab 3
+    ├── archive/                           # Arsip hasil Fase 1, test-e2e lama, & panduan legacy
+    └── skripsi/                           # Referensi naskah skripsi Bab 3
+```
 
-## 5. Referensi Skripsi (`docs/skripsi/`)
-- `bab 3 revisian draf 4 full..pdf..pdf`: Berkas draf Bab 3 metodologi dan desain sistem yang menjadi pedoman pengujian (FUN-01 s/d FUN-04, PERF-01, SEC-01).
+---
+
+## 2. Dashboard Status: Mana yang Belum vs Mana yang Sudah
+
+### A. BELUM SELESAI / BELUM ADA REKAP KERJA (`../todo/`)
+
+| Berkas / Pekerjaan | Status | Keterangan Detail (Yang Sudah vs Yang Belum) | Target Folder Rekap |
+| :--- | :---: | :--- | :--- |
+| [RENCANA_KERJA_DOKUMENTASI_TEKNIS_LINTAS_PROYEK.md](../todo/RENCANA_KERJA_DOKUMENTASI_TEKNIS_LINTAS_PROYEK.md) | ⬜ **Belum Dikerjakan** | Rencana kerja penyusunan dokumentasi teknis lintas repo untuk progres kode yang **sudah berjalan** tetapi belum terdokumentasi: rekap Portal Audit `qrypscan` (`W-DOC-1`), pembaruan `SYSTEM_TECHNICAL_DOCUMENTATION.md` & monitoring `qrypscan` (`W-DOC-2`), laporan Fase 0 `K-W3` di `qrypta` (`W-DOC-3`), serta pemutakhiran doc teknis `smartcontract/`, `middleware/`, & `tx-worker/` (`W-DOC-4`). | `docs/rekap_portal_audit/`, `qrypscan/`, `qrypta/docs/work/`, & doc komponen `ezsign-core` |
+| [RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md](../todo/RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md) | ⚠️ **Implementasi Ada, Belum Ada Rekap** | Kode backend GraphQL (`latestAuditEvents`, `auditStats`) dan halaman QrypScan (`/audits`, `/audit/[id]`, `/audit/user/[userHash]`, `LatestAuditEvents`, `SearchBar.js`, `/tx/[txHash]`, `lib/api.js`) **sudah diimplementasikan di `/home/ganen/qrypscan`** sejak 22 Okt 2026 dan diuji di `04_ext_qrypscan_explorer_audit.js`. **Belum ada:** verifikasi checklist detail Tahap 1–8 (termasuk fitur cetak/unduh JSON) serta **dokumen rekap kerjanya** *(termasuk `W-DOC-1`)*. | `docs/rekap_portal_audit/` *(buat saat rekap ditulis)* |
+| [RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md](../todo/RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md) | ⬜ **Belum Dikerjakan** | Perbaikan wajib di repo `/home/ganen/qrypta` (**P0 #1–#4**, **P1 #5–#6**, **P2 #7–#9**): injeksi `web3Client` di `txRecoveryServiceProvider`, startup recovery & `outboxWorker` di `main.dart`, guard transfer & nonce lokal, keputusan FCM/CSCA, hardening `network_security_config.xml`, perbaikan `_deriveWsUrl`, pembuatan `verify_web3_signature.js`, pembaruan `L4_E2E_TEST_SHEET.md`, dan rebuild APK `*.nenorae.my.id`. | `qrypta/docs/work/` & [docs/rekap_pengujian_brutal/](./rekap_pengujian_brutal/) |
+| [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](../todo/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md) | 🟡 **Parsial (Fase 3 & 4 Belum)** | • **Sudah selesai & ada rekap:** Fase 0, Fase 1, Fase 2, dan Fase A/B (lihat [rekap_pengujian_brutal/](./rekap_pengujian_brutal/)).<br>• **Sisa minor Fase D.1 / A.4.1:** Aktivasi manual **HSTS** di Dashboard Cloudflare `nenorae.my.id`, serta rerun `run_all_phase2.sh` dari laptop eksternal (`tailscale down` + jaringan IPv6 dual-stack).<br>• **Belum dikerjakan:** **Fase 3** (uji perangkat fisik HP Android NFC `E1`–`E24` & ≥ 2 e-Paspor RI) dan **Fase 4 / Fase E** (regenerasi dataset CSV/grafik `v2` & penutupan `REALITY_GATE_STATUS.md`). | [docs/rekap_pengujian_brutal/](./rekap_pengujian_brutal/) |
+| [TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md](../todo/TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md) | ⬜ **Belum Dikerjakan** | Bagian **Milestone 5** dari [rencana_pembuatan_sistem_monitoring_terpadu.md](./laporan_monitoring/rencana_pembuatan_sistem_monitoring_terpadu.md): deploy Prometheus & Grafana, aktivasi native metrics (Besu, RabbitMQ, Vault, Fastify), pembuatan Custom Exporter Node.js, dan Dashboard-as-Code JSON. *(Milestone 1–4 sudah selesai.)* | [docs/laporan_monitoring/](./laporan_monitoring/) |
+
+---
+
+### B. SUDAH SELESAI & SUDAH ADA REKAP KERJA (Dipisahkan Per Modul)
+
+#### Modul 1: Perbaikan Sistem Core (`docs/rekap_milestone/`) — ✅ Selesai 100% (M1–M6 + Env/Kontrak)
+- [RENCANA_PERBAIKAN_SISTEM_EZSIGN.md](./rekap_milestone/RENCANA_PERBAIKAN_SISTEM_EZSIGN.md): Rencana induk perbaikan akar masalah `P-01` s.d. `P-06`.
+- [MILESTONE_PERBAIKAN_SISTEM_EZSIGN.md](./rekap_milestone/MILESTONE_PERBAIKAN_SISTEM_EZSIGN.md): Peta jalan 6 milestone perbaikan sistem.
+- [REKAP_PERUBAHAN_ENV_DAN_KESIAPAN_KONTRAK_2026-10-20.md](./rekap_milestone/REKAP_PERUBAHAN_ENV_DAN_KESIAPAN_KONTRAK_2026-10-20.md): Rekap penyelarasan `.env`, deployment 5 kontrak EIP-1967 Besu, dan otorisasi worker pool.
+- [REKAP_PENGERJAAN_MILESTONE_1.md](./rekap_milestone/REKAP_PENGERJAAN_MILESTONE_1.md): Milestone 1 — KMS Vault Signing & Gas Limit / EIP-155 Fix.
+- [REKAP_PENGERJAAN_MILESTONE_2.md](./rekap_milestone/REKAP_PENGERJAAN_MILESTONE_2.md): Milestone 2 — Rekonstruksi ABI Encoder & Dual Signature EIP-712.
+- [REKAP_PENGERJAAN_MILESTONE_3.md](./rekap_milestone/REKAP_PENGERJAAN_MILESTONE_3.md): Milestone 3 — Tata Kelola Nonce Redis, Atomic Rollback, & Gap Recovery.
+- [REKAP_PENGERJAAN_MILESTONE_4.md](./rekap_milestone/REKAP_PENGERJAAN_MILESTONE_4.md): Milestone 4 — Saluran Konsumen Multi-Queue Web2 & Web3 RabbitMQ.
+- [REKAP_PENGERJAAN_MILESTONE_5.md](./rekap_milestone/REKAP_PENGERJAAN_MILESTONE_5.md): Milestone 5 — Eliminasi *Fake-Pass* & Penegakan Strict Exit Code E2E.
+- [REKAP_PENGERJAAN_MILESTONE_6.md](./rekap_milestone/REKAP_PENGERJAAN_MILESTONE_6.md): Milestone 6 — Validasi Forensik End-to-End Holistik.
+- [LAPORAN_PENYELESAIAN_PERBAIKAN_EZSIGN.md](./rekap_milestone/LAPORAN_PENYELESAIAN_PERBAIKAN_EZSIGN.md): Laporan penutupan resmi penyelesaian Milestone 1–6.
+- [LAPORAN_PROGRES_PPT_EZSIGN.md](./rekap_milestone/LAPORAN_PROGRES_PPT_EZSIGN.md): Materi narasi progres sistem untuk presentasi.
+
+#### Modul 2: Migrasi & Pemodelan Basis Data (`docs/migrasi_database/`) — ✅ Selesai 100% (M1–M4)
+- [RENCANA_MIGRASI_DATABASE_TERPADU.md](./migrasi_database/RENCANA_MIGRASI_DATABASE_TERPADU.md): Rencana induk arsitektur migrasi ke TimescaleDB PostgreSQL 16 (skema `public` & `ezsign`).
+- [002_qrypta_backend_tables.sql](./migrasi_database/002_qrypta_backend_tables.sql): Skrip migrasi SQL tabel Qrypta (`btid_credentials`, `konsorsium_merchants`, `verification_requests`, `device_push_tokens`, `idempotency_keys`) — dieksekusi & terverifikasi pada Fase 0.
+- [REKAP_MIGRASI_DATABASE_MILESTONE_1.md](./migrasi_database/REKAP_MIGRASI_DATABASE_MILESTONE_1.md): Milestone 1 — Fondasi satu database dua schema & migrasi `identity_mappings`.
+- [REKAP_MIGRASI_DATABASE_MILESTONE_2.md](./migrasi_database/REKAP_MIGRASI_DATABASE_MILESTONE_2.md): Milestone 2 — Hypertable `ezsign_audit_events` & `audit_log_cache`.
+- [REKAP_MIGRASI_DATABASE_MILESTONE_3.md](./migrasi_database/REKAP_MIGRASI_DATABASE_MILESTONE_3.md): Milestone 3 — *Closing the loop* observabilitas siklus status & API GraphQL.
+- [REKAP_MIGRASI_DATABASE_MILESTONE_4.md](./migrasi_database/REKAP_MIGRASI_DATABASE_MILESTONE_4.md): Milestone 4 — Hardening pool koneksi (43%), kompresi hypertable, & disaster recovery AES-256-GCM.
+
+#### Modul 3: Sistem Monitoring Terpadu (`docs/laporan_monitoring/`) — 🟡 M1–M4 Selesai (100%), M5 di `../todo/`
+- [README.md](./laporan_monitoring/README.md): Indeks & panduan menjalankan dashboard `/monitor`.
+- [rencana_pembuatan_sistem_monitoring_terpadu.md](./laporan_monitoring/rencana_pembuatan_sistem_monitoring_terpadu.md): Spesifikasi kebutuhan & peta jalan Milestone 1–5.
+- [ANALISIS_INTERAKSI_SISTEM_MONITORING.md](./laporan_monitoring/ANALISIS_INTERAKSI_SISTEM_MONITORING.md): Analisis interaksi antar-layanan (Besu, Vault, RabbitMQ, Redis, Middleware, Indexer).
+- [DOKUMENTASI_RESET_BLOCKCHAIN_DAN_REDEPLOYMENT.md](./laporan_monitoring/DOKUMENTASI_RESET_BLOCKCHAIN_DAN_REDEPLOYMENT.md): Prosedur operasional reset Besu QBFT 6-node & redeployment.
+- [REKAP_KERJA_MILESTONE_1.md](./laporan_monitoring/REKAP_KERJA_MILESTONE_1.md): Milestone 1 — Ekspansi skema `error_stage` & heartbeat Redis (`TTL 15s`).
+- [REKAP_KERJA_MILESTONE_2.md](./laporan_monitoring/REKAP_KERJA_MILESTONE_2.md): Milestone 2 — Backend GraphQL `systemHealth`, `pipelineMonitor`, `pipelineSummary`.
+- [REKAP_KERJA_MILESTONE_3.md](./laporan_monitoring/REKAP_KERJA_MILESTONE_3.md): Milestone 3 — Antarmuka Web `/monitor` (*Single-Pane-of-Glass*).
+- [REKAP_KERJA_MILESTONE_4.md](./laporan_monitoring/REKAP_KERJA_MILESTONE_4.md): Milestone 4 — *Chaos Testing* & validasi demo via Headless Chrome CDP.
+- **Milestone 5 (Belum):** Lihat [TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md](../todo/TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md).
+
+#### Modul 4: Pengujian Brutal Web2/Web3 & Konsolidasi Suite (`docs/rekap_pengujian_brutal/`) — 🟡 Fase 0, 1, 2, A & B Selesai; Fase 3 & 4 di `../todo/`
+- [RENCANA_KONSOLIDASI_DAN_PENGHAPUSAN_TEST_PRODUKSI.md](./rekap_pengujian_brutal/RENCANA_KONSOLIDASI_DAN_PENGHAPUSAN_TEST_PRODUKSI.md): Rencana standarisasi suite pengujian produksi & penghapusan 21 skrip tumpang tindih (sudah tuntas dieksekusi di Fase A & B).
+- [REKAP_KERJA_FASE_0_PENGUJIAN_BRUTAL.md](./rekap_pengujian_brutal/REKAP_KERJA_FASE_0_PENGUJIAN_BRUTAL.md): Fase 0 — Pemulihan infra, deploy `GoldToken` IDRT, eliminasi fallback `'0x'` Web3 (`K-W3`), hardening firewall UFW/loopback. *(KPI `0.6b` pada domain lama `qrypta.id` selanjutnya diselesaikan melalui arsitektur Cloudflare Tunnel `nenorae.my.id`.)*
+- [REKAP_KERJA_FASE_1_PENGUJIAN_BRUTAL.md](./rekap_pengujian_brutal/REKAP_KERJA_FASE_1_PENGUJIAN_BRUTAL.md): Fase 1 — Suite uji brutal dalam server (`01`–`05`), mengungkap bug `metadata` PII (`F1-01`) dan `GapResolver` (`F1-02`).
+- [REKAP_KERJA_FASE_2_PENGUJIAN_BRUTAL.md](./rekap_pengujian_brutal/REKAP_KERJA_FASE_2_PENGUJIAN_BRUTAL.md): Fase 2 — Uji eksternal black-box via Cloudflare (`56/60`), inventaris menyeluruh masalah lintas komponen, & rencana Fase A–E.
+- [REKAP_KERJA_FASE_A_DAN_B_PENGUJIAN_BRUTAL.md](./rekap_pengujian_brutal/REKAP_KERJA_FASE_A_DAN_B_PENGUJIAN_BRUTAL.md): Fase A & Fase B — Remediasi `server.js` (`HTTP 429` & `cf-connecting-ip`), `shared/piiGuard.js`, `gapResolver.js`, pembersihan string loopback frontend, penambahan unit/contract test (`13/13` & `107/107`), penghapusan 21 skrip legacy, serta re-verifikasi `69/69` eksternal & `1.000/1.000` mixed load.
+- **Fase 3 & 4 (Belum):** Lihat [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](../todo/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md) dan [RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md](../todo/RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md).
+
+---
+
+### C. DOKUMEN ARSITEKTUR, PANDUAN AKTIF, DATA UJI, ARSIP, & REFERENSI
+
+1. **Arsitektur & Panduan Operasional (`docs/arsitektur_dan_panduan/`):**
+   - [analisa-kontrak.md](./arsitektur_dan_panduan/analisa-kontrak.md): Analisis arsitektur & keputusan desain Smart Contract EIP-1967 Transparent Proxy (sudah diimplementasikan di `smartcontract/`).
+   - [ANALISIS_MOCKUP_BALI_TOURIST_ID.md](./arsitektur_dan_panduan/ANALISIS_MOCKUP_BALI_TOURIST_ID.md): Dekonstruksi alur sistem purwarupa Bali Tourist ID & pemetaan ke komponen skripsi.
+   - [ARSITEKTUR_JARINGAN_DAN_TUNNEL_CLOUDFLARE.md](./arsitektur_dan_panduan/ARSITEKTUR_JARINGAN_DAN_TUNNEL_CLOUDFLARE.md): Desain *Zero-Exposure Origin*, strict loopback binding `127.0.0.1`, & runbook Cloudflare Tunnel `nenorae.my.id` (sudah aktif).
+   - [PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md](./arsitektur_dan_panduan/PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md): Panduan step-by-step setup tunnel & uji eksternal (`Tahap 1–5` sudah berjalan; `Tahap 6–7` mengarah ke eksekusi Fase D/Fase 3 di `../todo/`).
+   - [bali-tourist-id Mock Up Final Version.html](./arsitektur_dan_panduan/bali-tourist-id%20Mock%20Up%20Final%20Version.html): Salinan referensi purwarupa antarmuka HTML (identik dengan salinan di root repo).
+
+2. **Bank Data & Hasil Uji Baseline Bab 3 (`docs/data_pengujian/`):**
+   - [DATA_HASIL_UJI_KOMPREHENSIF_EZSIGN.md](./data_pengujian/DATA_HASIL_UJI_KOMPREHENSIF_EZSIGN.md): Rekapitulasi metrik empiris baseline (4 Nov 2026, 262 poin assertion).
+   - [DATA_HASIL_UJI_KOMPREHENSIF_EZSIGN.json](./data_pengujian/DATA_HASIL_UJI_KOMPREHENSIF_EZSIGN.json): Dataset JSON mentah baseline.
+   - [TODO_MATRIKS_PENGUJIAN_BAB3.md](./data_pengujian/TODO_MATRIKS_PENGUJIAN_BAB3.md): Checklist pengujian Bab 3 (5 Nov 2026 — **29/29 `[x] Lulus`**).
+   - `csv/`: 8 berkas CSV baseline hasil pengujian Bab 3. *(Catatan: Pembaruan dataset `v2` pasca-perbaikan Web3 & Cloudflare dijadwalkan pada Fase 4 / Fase E di `../todo/`.)*
+
+3. **Arsip Historis (`docs/archive/`):**
+   - `fase1-results/`: 6 artifak JSON hasil mentah pengujian Fase 1 sebelum konsolidasi Fase B.
+   - `legacy-test-e2e/`: 7 catatan historis dari direktori `test-e2e/` yang telah dihapus.
+   - [legacy-guides/PANDUAN_SIMULASI_VERIFIKASI_WEB2_WEB3.md](./archive/legacy-guides/PANDUAN_SIMULASI_VERIFIKASI_WEB2_WEB3.md): Panduan simulasi lama (diarsipkan karena skrip acuannya sudah dihapus pada konsolidasi Fase B).
+
+4. **Referensi Skripsi (`docs/skripsi/`):**
+   - [bab 3 revisian draf 4 full..pdf..pdf](./skripsi/bab%203%20revisian%20draf%204%20full..pdf..pdf): Naskah acuan metodologi Bab 3.
+
+5. **Dokumen di Root Repo & Komponen Teknis:**
+   - [rencana_pengerjaan_qryptaXezsigncore.md](../rencana_pengerjaan_qryptaXezsigncore.md): Rencana integrasi awal Qrypta × ezSign Core; implementasinya dilanjutkan dan direkap di repositori `/home/ganen/qrypta/docs/work/PROGRESS.md` (`Phase 0–10` & `DG2 Fase 1–6`).
+   - `BEDAH_TEKNIS_BALI_TOURIST_ID_*.md` (di root): Analisis konseptual mendalam terhadap 3 aplikasi pada mockup HTML (`Government Portal`, `Merchant App`, `Tourist App`).
+   - Dokumentasi teknis per komponen kode: [Smart Contract](../smartcontract/DOKUMENTASI_TEKNIS_DAN_LOG_PERUBAHAN.md), [Middleware](../middleware/DOKUMENTASI_TEKNIS_DAN_LOG_PERUBAHAN.md), [TX-Worker](../tx-worker/Spesifikasi_Teknis_TX_Worker.md).
+
+---
+
+## 3. Tatacara Kerja Pengelolaan Dokumen, Milestone, & Rekap Kerja
+
+Agar struktur dokumentasi tetap rapi, konsisten, dan langsung menunjukkan **mana yang belum** dan **mana yang sudah**, ikuti aturan baku berikut setiap kali merencanakan atau menyelesaikan pekerjaan:
+
+### Langkah 1 — Cek Pekerjaan Sebelum Mulai (`../todo/`)
+1. Selalu mulai dari [todo/README.md](../todo/README.md) untuk melihat daftar milestone/rencana yang statusnya masih ⬜ *Belum Dikerjakan*, 🟡 *Parsial*, atau ⚠️ *Belum Ada Rekap*.
+2. **Dilarang** menaruh dokumen rencana aktif baru atau laporan hasil kerja (`REKAP_*`) ke dalam `docs/arsitektur_dan_panduan/`.
+
+### Langkah 2 — Membuat Rencana Kerja Baru
+1. Saat membuat rencana fitur/pengujian baru yang terdiri atas beberapa milestone:
+   - Simpan berkasnya di `../todo/` dengan awalan `RENCANA_<NAMA_MODUL>.md` (atau `TODO_<NAMA_TUGAS>.md` bila berupa pecahan tugas dari rencana induk).
+   - Daftarkan baris baru di [todo/README.md](../todo/README.md) dan bagian `A` pada [docs/README.md](./README.md).
+2. Jika membuat dokumen arsitektur/desain murni atau panduan setup tanpa daftar milestone tertunda, simpan di `docs/arsitektur_dan_panduan/`.
+
+### Langkah 3 — Menulis Rekap Kerja Saat Milestone Selesai (*Zero Fake-Pass*)
+1. Setiap kali satu milestone/fase selesai dikerjakan, **wajib** tulis laporan rekap terpisah di folder modul masing-masing (jangan digabung ke folder arsitektur):
+   - Modul Core / Kontrak → `docs/rekap_milestone/REKAP_PENGERJAAN_<...>.md`
+   - Modul Basis Data → `docs/migrasi_database/REKAP_MIGRASI_DATABASE_<...>.md`
+   - Modul Monitoring → `docs/laporan_monitoring/REKAP_KERJA_MILESTONE_<N>.md`
+   - Modul Pengujian Brutal → `docs/rekap_pengujian_brutal/REKAP_KERJA_FASE_<N>_PENGUJIAN_BRUTAL.md`
+   - Modul Portal Audit Frontend → `docs/rekap_portal_audit/REKAP_KERJA_PORTAL_AUDIT_EZSIGN.md`
+   - Modul Baru Lain → buat folder `docs/rekap_<nama_modul>/` khusus untuk modul tersebut.
+2. Terapkan standar **Zero Fake-Pass**: cantumkan perintah uji yang dijalankan, metrik/log riil, `txHash`/bukti verifikasi, serta catat jujur bila ada bagian yang masih gagal atau *pending*.
+
+### Langkah 4 — Menutup & Memindahkan Rencana yang Sudah Tuntas
+1. **Belum tuntas sebagian** (contoh: masih ada Fase 3–4 yang belum dikerjakan) → biarkan `RENCANA_*.md` tetap di `../todo/`, lalu catat fase yang sudah selesai pada tabel status di `todo/README.md` dan `docs/README.md`.
+2. **Seluruh milestone sudah selesai & seluruh `REKAP_*` sudah ditulis** →
+   - Pindahkan berkas `RENCANA_*.md` dari `../todo/` ke folder `docs/rekap_<modul>/` milik modul tersebut (atau hapus/arsipkan berkas `TODO_*.md` pecahan yang sudah tuntas).
+   - Jika suatu panduan lama sudah tidak valid karena skrip acuannya dihapus, pindahkan ke `docs/archive/legacy-guides/` dan beri catatan arsip di bagian atas berkas.
+3. **Wajib perbarui indeks:** Setiap kali memindah atau menutup item, mutakhirkan status di [todo/README.md](../todo/README.md), `README.md` modul terkait (mis. [docs/laporan_monitoring/README.md](./laporan_monitoring/README.md)), dan [docs/README.md](./README.md).

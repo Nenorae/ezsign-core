@@ -15,6 +15,8 @@ Direktori ini memuat seluruh dokumen arsitektur, perencanaan kebutuhan, dan lapo
 | [**Rekap Kerja Milestone 1**](./REKAP_KERJA_MILESTONE_1.md) | **Ekspansi Skema Database & Error Instrumentation:** Penambahan kolom `error_stage` & `updated_at`, standarisasi konstanta tahap error, heartbeat Redis TTL 15s. | **Selesai (100%)** |
 | [**Rekap Kerja Milestone 2**](./REKAP_KERJA_MILESTONE_2.md) | **Backend Aggregated Health Check & Pipeline API:** GraphQL schema & resolver (`systemHealth`, `pipelineMonitor`, `pipelineSummary`), strict timeout 2.000 ms, in-memory cache 4s. | **Selesai (100%)** |
 | [**Rekap Kerja Milestone 3**](./REKAP_KERJA_MILESTONE_3.md) | **Laman Web Monitoring Terpadu (`/monitor`):** UI Single-Pane-of-Glass di Next.js frontend, 6 service health cards, visual 3-step pipeline stepper, drawer diagnostik error & saran perbaikan CLI, kontrol pause/resume. | **Selesai (100%)** |
+| [**Rekap Kerja Milestone 4**](./REKAP_KERJA_MILESTONE_4.md) | **Chaos Testing & Validasi Demo:** Pengujian injeksi kegagalan (TX-Worker crash/STUCK, Vault down, Besu RPC outage, RabbitMQ flood) via CDP headless Chrome & validasi 0 connection leak. | **Selesai (100%)** |
+| [**Milestone 5 — Prometheus + Grafana**](../../todo/TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md) | **Stack Observability Akademis (Pra-Bab 4):** Deploy Prometheus & Grafana, aktivasi native metrics (Besu, RabbitMQ, Vault, Fastify), Custom Exporter Node.js, dan Dashboard-as-Code JSON. | **Belum Dikerjakan** |
 
 ---
 

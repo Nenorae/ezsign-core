@@ -2,9 +2,9 @@
 
 **Tanggal Audit:** 15 Desember 2026  
 **Rujukan Utama:**
-- [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](file:///home/ganen/ezsign-core/docs/arsitektur_dan_rencana/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md) (Fase 2 & Fase 3: `E1`–`E24`)
+- [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](file:///home/ganen/ezsign-core/todo/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md) (Fase 2 & Fase 3: `E1`–`E24`)
 - [L4_E2E_TEST_SHEET.md](file:///home/ganen/qrypta/docs/work/L4_E2E_TEST_SHEET.md)
-- [PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md](file:///home/ganen/ezsign-core/docs/arsitektur_dan_rencana/PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md)
+- [PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md](file:///home/ganen/ezsign-core/docs/arsitektur_dan_panduan/PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md)
 
 ---
 

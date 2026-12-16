@@ -16,7 +16,7 @@ Repositori `ezsign-core` saat ini menampung **30+ skrip pengujian** dari 5 gelom
 
 1. **Tumpang Tindih 2–4 Lapis:** Skenario yang sama (uji beban 1.000 request, Zero-PII, validasi Web2/Web3, nonce drift, dan audit QrypScan) diuji berulang oleh skrip lama dan skrip baru dengan tingkat ketegasan berbeda.
 2. **Skrip Lama Rusak Terhadap Skema Produksi:** Setelah hardening **Fase 0 (`K-W3`)** di [logger_core.js](file:///home/ganen/ezsign-core/middleware/src/service/logger_core.js), [abiEncoder.js](file:///home/ganen/ezsign-core/tx-worker/src/core/abiEncoder.js), dan [tx-worker/src/index.js](file:///home/ganen/ezsign-core/tx-worker/src/index.js) yang mewajibkan alur **Two-Step EIP-712 Challenge–Sign** (`/api/v1/web3/challenge`) dan menghapus fallback Web2 untuk `client_type: "web3"`, sejumlah skrip lama kini gagal atau mengandung *hardcoded fake-pass*.
-3. **Ketergantungan `localhost` / `127.0.0.1` / `100.73.28.17`:** Seluruh skrip lama menembak alamat lokal atau IP Tailscale, padahal seluruh layanan publik kini telah online via **Cloudflare Tunnel (`*.nenorae.my.id`)** sesuai [ARSITEKTUR_JARINGAN_DAN_TUNNEL_CLOUDFLARE.md](file:///home/ganen/ezsign-core/docs/arsitektur_dan_rencana/ARSITEKTUR_JARINGAN_DAN_TUNNEL_CLOUDFLARE.md).
+3. **Ketergantungan `localhost` / `127.0.0.1` / `100.73.28.17`:** Seluruh skrip lama menembak alamat lokal atau IP Tailscale, padahal seluruh layanan publik kini telah online via **Cloudflare Tunnel (`*.nenorae.my.id`)** sesuai [ARSITEKTUR_JARINGAN_DAN_TUNNEL_CLOUDFLARE.md](file:///home/ganen/ezsign-core/docs/arsitektur_dan_panduan/ARSITEKTUR_JARINGAN_DAN_TUNNEL_CLOUDFLARE.md).
 
 ### Prinsip Pengujian Baru (Zero Overlap, Production-First)
 

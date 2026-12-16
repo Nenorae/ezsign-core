@@ -1,8 +1,8 @@
 # Rekap Kerja Fase 1 — Suite Uji Brutal Dalam Server (`ezsign-core/test-e2e-brutal-internal/`)
 
 **Dokumen Rujukan:**
-- [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](file:///home/ganen/ezsign-core/docs/arsitektur_dan_rencana/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md)
-- [REKAP_KERJA_FASE_0_PENGUJIAN_BRUTAL.md](file:///home/ganen/ezsign-core/docs/arsitektur_dan_rencana/REKAP_KERJA_FASE_0_PENGUJIAN_BRUTAL.md)
+- [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](file:///home/ganen/ezsign-core/todo/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md)
+- [REKAP_KERJA_FASE_0_PENGUJIAN_BRUTAL.md](file:///home/ganen/ezsign-core/docs/rekap_pengujian_brutal/REKAP_KERJA_FASE_0_PENGUJIAN_BRUTAL.md)
 
 **Target Fase:** Fase 1 — Suite Uji Brutal Dalam Server (White-Box, Kriptografi Web2/Web3, Beban Campuran, & Chaos Engineering)  
 **Tanggal Eksekusi & Verifikasi Akhir:** 2026-12-11  

@@ -8,7 +8,7 @@
 | **Cloudflare Tunnel UUID** | `36be31e7-e29f-4f49-a3ee-890045a10e10` |
 | **Versi `cloudflared`** | `2026.12.0` (`built 2026-12-03-14:52 UTC`, protokol `quic`) |
 | **Tanggal Penyusunan** | 11 Desember 2026 |
-| **Dokumen Terkait** | [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](file:///home/ganen/ezsign-core/docs/arsitektur_dan_rencana/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md), [PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md](file:///home/ganen/ezsign-core/docs/arsitektur_dan_rencana/PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md), [REKAP_KERJA_FASE_2_PENGUJIAN_BRUTAL.md](file:///home/ganen/ezsign-core/docs/arsitektur_dan_rencana/REKAP_KERJA_FASE_2_PENGUJIAN_BRUTAL.md) |
+| **Dokumen Terkait** | [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](file:///home/ganen/ezsign-core/todo/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md), [PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md](file:///home/ganen/ezsign-core/docs/arsitektur_dan_panduan/PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md), [REKAP_KERJA_FASE_2_PENGUJIAN_BRUTAL.md](file:///home/ganen/ezsign-core/docs/rekap_pengujian_brutal/REKAP_KERJA_FASE_2_PENGUJIAN_BRUTAL.md) |
 
 ---
 
@@ -426,4 +426,4 @@ Untuk mencegah proses anak mati ketika shell non-interaktif keluar dan mencegah 
 
 Sesuai prioritas pengerasan jaringan terlebih dahulu, hal-hal berikut merupakan perilaku aplikasi non-jaringan yang tetap terbuka untuk fase perbaikan berikutnya (di luar cakupan Cloudflare Tunnel):
 - Kegagalan uji `[2F] Rate-limit 429` pada `ezsign-core` (`RATE_LIMIT_MAX=5000`, `RATE_LIMIT_WINDOW=1 minute` belum memicu `429` pada burst 5.250 request).
-- Sanitasi metadata PII dan perbaikan logika antrean `gapResolver.js` sebagaimana dicatat pada [REKAP_KERJA_FASE_2_PENGUJIAN_BRUTAL.md](file:///home/ganen/ezsign-core/docs/arsitektur_dan_rencana/REKAP_KERJA_FASE_2_PENGUJIAN_BRUTAL.md).
+- Sanitasi metadata PII dan perbaikan logika antrean `gapResolver.js` sebagaimana dicatat pada [REKAP_KERJA_FASE_2_PENGUJIAN_BRUTAL.md](file:///home/ganen/ezsign-core/docs/rekap_pengujian_brutal/REKAP_KERJA_FASE_2_PENGUJIAN_BRUTAL.md).

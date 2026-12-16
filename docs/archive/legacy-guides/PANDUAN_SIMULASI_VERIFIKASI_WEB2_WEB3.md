@@ -1,7 +1,10 @@
+> [!NOTE]
+> **Status Arsip (Legacy):** Dokumen panduan ini diarsipkan karena kedua skrip yang dirujuk (`scripts/simulasi_live_onchain_web2_web3.js` dan `test-e2e/simulasi_verifikasi_klien_web2_web3.js`) telah dihapus saat konsolidasi suite pengujian produksi Fase B ([REKAP_KERJA_FASE_A_DAN_B_PENGUJIAN_BRUTAL.md](../../rekap_pengujian_brutal/REKAP_KERJA_FASE_A_DAN_B_PENGUJIAN_BRUTAL.md)). Untuk pengujian produksi Web2/Web3 terkini melalui Cloudflare (`*.nenorae.my.id`), gunakan `npm run test:prod` (`test-e2e-brutal-external/run_all_phase2.sh`).
+
 # PANDUAN LENGKAP SIMULASI VERIFIKASI KLIEN WEB2 & WEB3
 ## Prosedur Eksekusi, Komparasi Skrip, Prasyarat Layanan, dan Kriteria Keberhasilan On-Chain
 
-- **Status Dokumen:** Panduan Operasional Resmi
+- **Status Dokumen:** Arsip Panduan Legacy (Digantikan `test-e2e-brutal-external/`)
 - **Target Sistem:** ezSign Core Domain (Middleware, RabbitMQ, TX-Worker, Vault KMS, Hyperledger Besu QBFT)
 - **Skrip Acuan:**
   1. `scripts/simulasi_live_onchain_web2_web3.js` (Live Demonstration On-Chain)

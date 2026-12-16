@@ -1,12 +1,12 @@
 # Rekap Kerja Fase 2 — Hasil Uji Eksternal, Inventaris Masalah Lengkap, & Rencana Kerja Per Fase (`ezsign-core` × `qrypta` × `qrypscan`)
 
 **Dokumen Rujukan:**
-- [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](./RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md)
-- [ARSITEKTUR_JARINGAN_DAN_TUNNEL_CLOUDFLARE.md](./ARSITEKTUR_JARINGAN_DAN_TUNNEL_CLOUDFLARE.md)
-- [PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md](./PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md)
+- [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](../../todo/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md)
+- [ARSITEKTUR_JARINGAN_DAN_TUNNEL_CLOUDFLARE.md](../arsitektur_dan_panduan/ARSITEKTUR_JARINGAN_DAN_TUNNEL_CLOUDFLARE.md)
+- [PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md](../arsitektur_dan_panduan/PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md)
 - [REKAP_KERJA_FASE_0_PENGUJIAN_BRUTAL.md](./REKAP_KERJA_FASE_0_PENGUJIAN_BRUTAL.md)
 - [REKAP_KERJA_FASE_1_PENGUJIAN_BRUTAL.md](./REKAP_KERJA_FASE_1_PENGUJIAN_BRUTAL.md)
-- [RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md](./RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md)
+- [RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md](../../todo/RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md)
 - [RENCANA_KONSOLIDASI_DAN_PENGHAPUSAN_TEST_PRODUKSI.md](./RENCANA_KONSOLIDASI_DAN_PENGHAPUSAN_TEST_PRODUKSI.md)
 
 **Target Fase:** Fase 2 — Suite Uji Brutal Dari Luar Jaringan (`ezsign-core/test-e2e-brutal-external/`, Black-Box Real Internet / HTTPS & WSS, Zero Hardcoded Localhost)  
@@ -74,7 +74,7 @@ Seluruh masalah yang ditemukan dari Fase 1, Fase 2, audit suite uji, hingga audi
 
 ### 2.4 Kelompok D — Perubahan Wajib & Cacat Sisi Android (`qrypta`) Menuju Fase 3 (`E1`–`E24`)
 
-*(Sumber rujukan: audit langsung pada `ganen-vm:/home/ganen/qrypta` di [RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md](./RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md), [PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md](./PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md), dan [REKAP_KERJA_FASE_0_PENGUJIAN_BRUTAL.md](./REKAP_KERJA_FASE_0_PENGUJIAN_BRUTAL.md); plus inspeksi langsung repo lokal `sinen:/home/ganendra/qrypta`.)*
+*(Sumber rujukan: audit langsung pada `ganen-vm:/home/ganen/qrypta` di [RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md](../../todo/RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md), [PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md](../arsitektur_dan_panduan/PANDUAN_SETUP_EKSTERNAL_CLOUDFLARE_NENORAE.md), dan [REKAP_KERJA_FASE_0_PENGUJIAN_BRUTAL.md](./REKAP_KERJA_FASE_0_PENGUJIAN_BRUTAL.md); plus inspeksi langsung repo lokal `sinen:/home/ganendra/qrypta`.)*
 
 #### P0 — Bug Runtime Kritis (Memblokir `E6`, `E9`, `E15`, `E19`, `E20`, `E24`)
 

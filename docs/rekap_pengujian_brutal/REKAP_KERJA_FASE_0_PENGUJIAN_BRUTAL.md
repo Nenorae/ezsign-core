@@ -1,6 +1,6 @@
 # Rekap Kerja Fase 0 — Pengujian Brutal End-to-End Qrypta × EzSign
 
-**Dokumen Rujukan:** [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](file:///home/ganen/ezsign-core/docs/arsitektur_dan_rencana/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md)  
+**Dokumen Rujukan:** [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](file:///home/ganen/ezsign-core/todo/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md)  
 **Target Fase:** Fase 0 — Pemulihan Infrastruktur & Penambalan Celah Kritis (Prasyarat Mutlak)  
 **Tanggal Eksekusi & Verifikasi Akhir:** 2026-12-10  
 **Prinsip Evaluasi:** **Zero Fake-Pass** (seluruh KPI diuji nyata; item yang gagal dicatat `GAGAL` beserta akar masalah teknisnya).

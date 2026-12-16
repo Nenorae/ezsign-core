@@ -4,7 +4,7 @@
 - [REKAP_KERJA_FASE_2_PENGUJIAN_BRUTAL.md](./REKAP_KERJA_FASE_2_PENGUJIAN_BRUTAL.md)
 - [RENCANA_KONSOLIDASI_DAN_PENGHAPUSAN_TEST_PRODUKSI.md](./RENCANA_KONSOLIDASI_DAN_PENGHAPUSAN_TEST_PRODUKSI.md)
 - [REKAP_KERJA_FASE_1_PENGUJIAN_BRUTAL.md](./REKAP_KERJA_FASE_1_PENGUJIAN_BRUTAL.md)
-- [ARSITEKTUR_JARINGAN_DAN_TUNNEL_CLOUDFLARE.md](./ARSITEKTUR_JARINGAN_DAN_TUNNEL_CLOUDFLARE.md)
+- [ARSITEKTUR_JARINGAN_DAN_TUNNEL_CLOUDFLARE.md](../arsitektur_dan_panduan/ARSITEKTUR_JARINGAN_DAN_TUNNEL_CLOUDFLARE.md)
 
 **Target Kerja:** Fase A (Perbaikan Backend `ezsign-core` di `ganen-vm` + Verifikasi Edge) dan Fase B (Pengerasan Suite Eksternal, Pembersihan Bundle Frontend QrypScan, Penambahan Unit/Contract Test, & Konsolidasi/Penghapusan 21 Skrip Legacy).  
 **Tanggal Eksekusi & Verifikasi:** `2026-12-15` (`11:55Z` – `12:27Z` / `18:55` – `19:27 WIB`)  
