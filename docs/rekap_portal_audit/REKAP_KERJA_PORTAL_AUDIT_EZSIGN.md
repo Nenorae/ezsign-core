@@ -26,7 +26,7 @@ Seluruh 8 tahapan pada [RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md](./RENCANA_FRONT
 | **Tahap 8** | Build produksi (`next build` + `../.env`), verifikasi chunk HTTPS, & audit E2E eksternal | `frontend/.next/`, [04_ext_qrypscan_explorer_audit.js](../../test-e2e-brutal-external/04_ext_qrypscan_explorer_audit.js) | ✅ **Selesai** |
 
 > [!NOTE]
-> Sesuai prinsip **Zero Fake-Pass**, temuan residual di luar lingkup rencana (seperti referensi IP lama `100.92.191.4` pada modul kontrak umum `ContractDetails.js` & `ContractInteractor.js` serta `console.log` SSR di `pages/contract/[address].js`) dicatat secara terbuka pada **Bagian 5**.
+> Temuan residual pada Bagian 5 awalnya dicatat sebagai agenda transparansi pada audit awal; **seluruh temuan tersebut kini telah diperbaiki penuh pada hari yang sama (`2026-12-16`)** — lihat rincian perubahan teknis dan verifikasi pasca-perbaikannya pada **Bagian 6** di bawah.
 
 ---
 
@@ -184,4 +184,69 @@ Agar tidak ada *blind spot* yang tersembunyi di repositori `/home/ganen/qrypscan
 
 ---
 
-*Dokumen ini menutup pekerjaan [RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md](./RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md) serta Workstream 1 (`W-DOC-1`) sesuai standar Zero Fake-Pass.*
+*Dokumen awal menutup Tahap 1–8; **Bagian 6** di bawah merangkum perbaikan penuh atas seluruh temuan pada Bagian 5.*
+
+---
+
+## 6. Rekap Perbaikan Penuh atas Temuan Bagian 5 & Sanitasi Lintas Berkas (`2026-12-16`)
+
+Setelah temuan residual pada **Bagian 5** dicatat secara terbuka, dilakukan perbaikan menyeluruh di repositori `/home/ganen/qrypscan` untuk menghilangkan seluruh sisa IP lama (`100.92.191.4` & `100.73.28.17`), debug log SSR, alamat dompet dev hardcoded palsu, serta ambiguitas UI pada Portal Audit (`/audits` dan `/audit/[id]`).
+
+### 6.1 Matriks Perbaikan Teknis Per Berkas (`qrypscan`)
+
+| Item Temuan / Area | Berkas Terdampak | Kondisi Sebelumnya | Perbaikan yang Diterapkan |
+| :--- | :--- | :--- | :--- |
+| **IP Lama Snippet Verifikasi Hardhat** *(5.1)* | `frontend/components/ContractDetails.js` | URL `besu`, `apiURL`, dan `browserURL` di `VerificationInstructions` (`L331, L343, L344`) di-hardcode ke `http://100.92.191.4:{8545,4000,3000}`. | Mengganti ketiganya menjadi konfigurasi env-aware `NEXT_PUBLIC_BESU_RPC_URL`, `NEXT_PUBLIC_VERIFY_API_URL`, dan `NEXT_PUBLIC_EXPLORER_URL` dengan default Cloudflare publik `https://besu.nenorae.my.id`, `https://indexer.nenorae.my.id/api`, dan `https://explorer.nenorae.my.id`, serta menambahkan `chainId: 1337` dan `gasPrice: 0` selaras dengan `smartcontract/hardhat.config.js`. |
+| **IP Lama Read/Write Smart Contract + Bug `ethers` v6** *(5.1)* | `frontend/components/ContractInteractor.js` | `JsonRpcProvider('http://100.92.191.4:8545')` hardcoded; fungsi *Write* memakai `contract.address` (bernilai `undefined` pada `ethers@^6.14.4`); `JSON.stringify(res)` crash pada hasil `BigInt`; `alert()` saat dompet tidak ada. | Menetapkan `BESU_RPC_URL = process.env.NEXT_PUBLIC_BESU_RPC_URL \|\| 'https://besu.nenorae.my.id'`; mengganti target Write menjadi `contract.target \|\| contractAddress`; menambahkan replacer `BigInt -> String` di `JSON.stringify`; menambahkan state error `initError` dan `walletError` (menghapus `alert()`). |
+| **Log Debug SSR Kontrak** *(5.2)* | `frontend/pages/contract/[address].js` | `getServerSideProps` mencetak 4 baris `console.log('[Frontend SSR] ...')` (termasuk dump seluruh objek `contract` pada setiap request SSR). | Menghapus keempat baris `console.log` debug SSR dan variabel `loading` yang tidak dipakai, dengan tetap mempertahankan `console.error` khusus penanganan kegagalan Apollo/jaringan. |
+| **Rumus `Confirmation Rate` Statis** *(5.3a)* | `frontend/pages/audits.js` | `confirmationRate` di-hardcode `stats.totalAudits > 0 ? "100%" : "0%"` tanpa memperhitungkan status antrean cache. | Menghitung rasio nyata `confirmedAudits / (confirmedAudits + queuedAudits) * 100` (berbasis data `GET_AUDITS_DATA`) dengan fallback on-chain bila cache kosong, serta menampilkan rincian `<confirmed> confirmed / <queued> queued` pada subjudul kartu KPI ke-3. |
+| **Timestamp Footer Render-Time & Fallback Wallet Palsu** *(5.3b)* | `frontend/pages/audit/[id].js` & `frontend/components/ezsign/formatters.js` | Footer sertifikat merender `new Date().toISOString()` saat render klien (rawan SSR hydration mismatch & bukan waktu transaksi); `recordedBy` kosong jatuh ke alamat dev hardcoded `"0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73"`; `<Link>` dibuat meski nilai null. | Menambahkan helper `parseTimestamp` & `formatIsoUtc` di `formatters.js`; footer kini menampilkan `Waktu Konsensus On-Chain: <authoritativeIsoUtc>` yang berasal deterministik dari `blockTimestamp`/`confirmedAt`/`submittedAt`/`queuedAt` (atau `verifiedAt` dari SSR prop); mengganti fallback `0xFE3B...` dengan label jujur `(Menunggu eksekusi TX-Worker KMS)`; melindungi `<Link>` (`guarantorAddress`, `recordedBy`, `txHash`, `blockNumber`) agar hanya dirender saat nilai tersedia. |
+| **Resolusi GraphQL SSR vs HTTPS Klien** *(Lanjutan 5.1)* | `frontend/lib/api.js` | Branch default terakhir jatuh ke `"http://localhost:4000/graphql"` (rentan mismatch IPv6 `::1` vs `HOST=127.0.0.1` pada Node SSR, dan mixed-content HTTP bila diakses lewat HTTPS tanpa env build). | Mengarahkan branch `typeof window === "undefined"` ke `GRAPHQL_INTERNAL_URL \|\| NEXT_PUBLIC_GRAPHQL_API_URL \|\| "http://127.0.0.1:4000/graphql"` (ikut ter-tree-shake pada bundle klien), dan menambahkan pengaman protokol HTTPS (`https://indexer.nenorae.my.id/graphql` / `${window.location.origin}/graphql`) untuk sisi browser. |
+| **Banner IP Tailscale Lama di Skrip Start** | `start_services.sh` | Echo output masih mencetak URL VPN Tailscale lama `http://100.73.28.17:3001` dan `:4000/graphql`. | Memperbarui output ke daftar URL publik Cloudflare Tunnel (`https://explorer.nenorae.my.id{,/audits,/monitor}`, `https://indexer.nenorae.my.id/graphql`) dan bind loopback lokal (`http://127.0.0.1:3001`, `http://127.0.0.1:4000/graphql`). |
+| **URL Gambar Token Aset** | `api/src/features/token/token.service.js` | Konstruksi `imageUrl` memaksa pola `${API_HOST \|\| "http://localhost"}:${config.port}/images/...`, yang rusak jika di balik domain HTTPS tanpa port `:4000`. | Mendukung `process.env.API_PUBLIC_URL` (contoh `https://indexer.nenorae.my.id`) untuk menghasilkan URL tanpa imbuhan port, dan mengubah default lokal menjadi `http://127.0.0.1`. |
+| **Variabel Lingkungan Publik & Internal** | `.env` *(lokal gitignored)* & `.env.example` | Belum mendefinisikan `HOST`, `GRAPHQL_INTERNAL_URL`, `NEXT_PUBLIC_BESU_RPC_URL`, `NEXT_PUBLIC_VERIFY_API_URL`, `NEXT_PUBLIC_EXPLORER_URL`, dan `API_PUBLIC_URL`. | Menambahkan keenam variabel ke `.env` aktual serta template terdokumentasi `.env.example`. |
+
+### 6.2 Rincian Teknis Implementasi Kunci
+
+1. **Sanitasi `ContractDetails.js` & `ContractInteractor.js` (`ethers@^6.14.4`):**
+   - Di `ContractDetails.js` (`VerificationInstructions`), konstruksi `publicVerifyApiUrl` mendukung override langsung via `NEXT_PUBLIC_VERIFY_API_URL` ataupun derivasi otomatis dari `NEXT_PUBLIC_GRAPHQL_API_URL.replace(/\/graphql\/?$/, '/api')`, sehingga konsisten meskipun endpoint dipindahkan ke domain baru.
+   - Di `ContractInteractor.js`:
+     - Fungsi `Function({ func, contract, contractAddress })` menggunakan `const targetAddress = contract.target || contractAddress;` karena pada Ethers v6 properti `Contract.address` dihapus dan diganti menjadi `Contract.target`.
+     - Penambahan `JSON.stringify(res, (_, value) => (typeof value === 'bigint' ? value.toString() : value), 2)` mencegah crash saat memanggil fungsi *Read* yang mengembalikan `uint256` atau tuple berisi `bigint`.
+2. **Penghilangan Mismatch Hidrasi & Data Fiktif pada `/audit/[id]`:**
+   - Pada `getServerSideProps` (`pages/audit/[id].js`), ditambahkan prop `verifiedAt: new Date().toISOString()` sebagai cap waktu deterministik dari server, sementara footer utama menggunakan `authoritativeIsoUtc = formatIsoUtc(event?.blockTimestamp || cache?.confirmedAt || cache?.submittedAt || cache?.queuedAt || event?.createdAt || null)` yang diparsing aman lewat `parseTimestamp()` di `components/ezsign/formatters.js` (mendukung epoch detik, milidetik, maupun ISO-8601 UTC).
+   - Hilangnya fallback literal `"0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73"` mencegah Explorer menampilkan alamat akun developer Besu yang menyesatkan pada audit berstatus cache/antrean (`QUEUED`) atau event `LogSaved` tanpa kolom `recordedBy`.
+3. **Perhitungan Dinamis `Confirmation Rate` di `/audits`:**
+   - Rumus kini memanfaatkan metrik off-chain yang sudah disediakan query `auditStats` (`confirmedAudits` & `queuedAudits`): bila `totalPipeline = confirmedAudits + queuedAudits > 0`, maka `confirmationRate = (confirmedAudits / totalPipeline) * 100` (dibulatkan 1 desimal bila tidak bulat); bila tabel cache off-chain kosong namun event on-chain ada (`totalAudits > 0`), ditampilkan `100%`.
+
+### 6.3 Hasil Verifikasi Empiris Pasca-Perbaikan (`2026-12-16`)
+
+Seluruh pemeriksaan ulang dijalankan langsung setelah perubahan diterapkan, `next build` selesai, dan layanan `qrypscan/api` (`:4000`) + `qrypscan/frontend` (`:3001`) dijalankan ulang:
+
+1. **Audit Statis Kode Sumber & Konfigurasi (`/home/ganen/qrypscan`):**
+   - `grep` kemunculan `100.92.` (non-doc/non-log) = **`0`**
+   - `grep` kemunculan `100.73.` (non-doc/non-log) = **`0`**
+   - `grep` kemunculan `0xFE3B` pada `frontend/` = **`0`**
+   - `grep` kemunculan `console.log` pada `frontend/` = **`0`**
+   - `node --check api/src/features/token/token.service.js` → **Exit code `0`**
+2. **Production Build Next.js `14.2.5` & Audit Chunk `.next/static/`:**
+   - `cd /home/ganen/qrypscan/frontend && npx dotenv -e ../.env -- npm run build` → **Exit code `0`** (`Linting and checking validity of types ✓`, 13/13 rute terkompilasi).
+   - Pemindaian `.next/static/`: **`0`** kemunculan `100.92.*`, `100.73.*`, `0xFE3B557E`, maupun endpoint aktif `localhost:4000`/`127.0.0.1:4000`.
+   - Verifikasi bundle `/contract/[address]` melalui Cloudflare (`/_next/static/chunks/pages/contract/%5Baddress%5D-f24c98db96ea7b0d.js`) menyematkan tepat `https://besu.nenorae.my.id`, `https://explorer.nenorae.my.id`, dan `https://indexer.nenorae.my.id/api`.
+3. **Verifikasi Rute Publik Cloudflare HTTPS & SSR Live (`2026-12-16`):**
+   - `GET https://explorer.nenorae.my.id/` → **`HTTP/2 200`**
+   - `GET https://explorer.nenorae.my.id/audits` → **`HTTP/2 200`** (memuat `Confirmation Rate` beserta subjudul `confirmed / queued`)
+   - `GET https://explorer.nenorae.my.id/audit/0x2fd5c23a8602abef599d444ffe799a7bea0e3b57d41184cb1698d869474e389f` → **`HTTP/2 200`** (footer merender `Waktu Konsensus On-Chain: 2026-12-15T12:26:14.000Z`; Worker Submitter merender alamat eksekutor riil `0x248Bf05300F839fa4ECAb31196294c3e81de80AB`; `0` kemunculan `0xFE3B...`)
+   - `GET https://explorer.nenorae.my.id/audit/user/0x8e2c49ee1fb29d6597ddd836f313c03524d247599d28e3e555e32f048d4dbd94` → **`HTTP/2 200`**
+   - `GET https://explorer.nenorae.my.id/audit/non-existent-id` → **`HTTP/2 200`** (fallback kartu "Bukti Audit Tidak Ditemukan" bersih)
+   - `GET https://explorer.nenorae.my.id/contract/0x2E1f232a9439C3D459FcEca0BeEf13acc8259Dd8` *(verified proxy)* → **`HTTP/2 200`** (`0` kemunculan IP lama)
+   - `GET https://explorer.nenorae.my.id/contract/0x338F940F4231662Dd9a689DdC4691450de932Be5` *(unverified IDRT)* → **`HTTP/2 200`**, snippet instruksi Hardhat merender `besu.nenorae.my.id`, `indexer.nenorae.my.id/api`, `explorer.nenorae.my.id` (`0` kemunculan `100.92.191.4`)
+   - `GET https://explorer.nenorae.my.id/contract/invalid-address` → **`HTTP/2 404`**
+   - `GET https://explorer.nenorae.my.id/monitor` → **`HTTP/2 200`**
+   - `POST https://indexer.nenorae.my.id/graphql` → **`HTTP/2 200`** (`auditStats` `6688`, `contracts` `6` entri)
+   - Log `/home/ganen/qrypscan/logs/frontend.log` pasca-kunjungan `/contract/*` mencatat `ssr_debug_lines = 0` (`[Frontend SSR]` hilang total).
+   - *Catatan transparansi:* Pada waktu verifikasi ulang (`2026-12-16T04:28Z`), node Hyperledger Besu di host masih dalam kondisi berhenti (`127.0.0.1:8545 -> 000`), sehingga skrip penuh `04_ext_qrypscan_explorer_audit.js` yang menguji `systemHealth` `6/6 UP` tidak dijalankan ulang; eksekusi tombol *Query* on-chain langsung di tab `Read Contract` membutuhkan cluster Besu aktif agar RPC `https://besu.nenorae.my.id` dapat merespons.
+
+---
+
+*Dokumen ini menutup pekerjaan [RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md](./RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md), Workstream 1 (`W-DOC-1`), serta perbaikan penuh seluruh temuan pada Bagian 5 sesuai standar Zero Fake-Pass.*

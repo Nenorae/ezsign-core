@@ -32,7 +32,7 @@
      - Kueri live `127.0.0.1:4000/graphql` mengembalikan `totalAudits: 6688`, `confirmedAudits: 3344`, `queuedAudits: 0`, `totalUniqueUsers: 3331`, `verifications24h: 2202`.
      - Permintaan publik `https://explorer.nenorae.my.id/audits`, `/audit/0x2fd5...`, `/audit/user/0x8e2c...`, dan `/_next/static/chunks/pages/_app-2dd20ad02e4788ea.js` seluruhnya mengembalikan **`HTTP/2 200`**.
      - *Catatan jujur:* Pada `2026-12-16`, kluster Besu di host berada dalam status `[STOPPED]` (`./ezsign-ctl.sh status`), sehingga eksekusi penuh `04_ext_qrypscan_explorer_audit.js` tetap merujuk pada artefak valid `2026-12-15T12:07:39Z` ([results_post_ab/04_ext_qrypscan_explorer_audit.json](../../test-e2e-brutal-external/results_post_ab/04_ext_qrypscan_explorer_audit.json) — `11/11 LULUS`).
-  4. **Blind Spot di Luar Lingkup yang Dicatat Terbuka:** Sisa URL `100.92.191.4` ditemukan pada `ContractDetails.js:331,343,344` & `ContractInteractor.js:117`, serta 4 baris `console.log` SSR pada `pages/contract/[address].js:74,77,89,95`.
+  4. **Blind Spot Awal yang Kemudian Diselesaikan Penuh (`2026-12-16`):** Sisa URL `100.92.191.4` pada `ContractDetails.js` & `ContractInteractor.js`, 4 baris `console.log` SSR pada `pages/contract/[address].js`, formula statis `confirmationRate`, serta timestamp/fallback `0xFE3B...` pada `audit/[id].js` seluruhnya telah diperbaiki penuh (lihat **Bagian 6** pada [REKAP_KERJA_PORTAL_AUDIT_EZSIGN.md](../rekap_portal_audit/REKAP_KERJA_PORTAL_AUDIT_EZSIGN.md)).
 
 ---
 
