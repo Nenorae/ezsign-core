@@ -18,6 +18,7 @@ ezsign-core/
 │   ├── README.md                          # Urutan prioritas & ringkasan backlog aktif
 │   ├── RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md
 │   ├── RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md
+│   ├── RENCANA_KERJA_DATA_DAN_VISUALISASI_SISTEM_LENGKAP.md
 │   └── TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md
 └── docs/
     ├── README.md                          # Berkas ini: indeks status & tatacara kerja
@@ -41,8 +42,8 @@ ezsign-core/
 
 | Berkas / Pekerjaan | Status | Keterangan Detail (Yang Sudah vs Yang Belum) | Target Folder Rekap |
 | :--- | :---: | :--- | :--- |
-| [RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md](../todo/RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md) | ⬜ **Belum Dikerjakan** | Perbaikan wajib di repo `/home/ganen/qrypta` (**P0 #1–#4**, **P1 #5–#6**, **P2 #7–#9**): injeksi `web3Client` di `txRecoveryServiceProvider`, startup recovery & `outboxWorker` di `main.dart`, guard transfer & nonce lokal, keputusan FCM/CSCA, hardening `network_security_config.xml`, perbaikan `_deriveWsUrl`, pembuatan `verify_web3_signature.js`, pembaruan `L4_E2E_TEST_SHEET.md`, dan rebuild APK `*.nenorae.my.id`. | `qrypta/docs/work/` & [docs/rekap_pengujian_brutal/](./rekap_pengujian_brutal/) |
-| [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](../todo/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md) | 🟡 **Parsial (Fase 3 & 4 Belum)** | • **Sudah selesai & ada rekap:** Fase 0, Fase 1, Fase 2, dan Fase A/B (lihat [rekap_pengujian_brutal/](./rekap_pengujian_brutal/)).<br>• **Sisa minor Fase D.1 / A.4.1:** Aktivasi manual **HSTS** di Dashboard Cloudflare `nenorae.my.id`, serta rerun `run_all_phase2.sh` dari laptop eksternal (`tailscale down` + jaringan IPv6 dual-stack).<br>• **Belum dikerjakan:** **Fase 3** (uji perangkat fisik HP Android NFC `E1`–`E24` & ≥ 2 e-Paspor RI) dan **Fase 4 / Fase E** (regenerasi dataset CSV/grafik `v2` & penutupan `REALITY_GATE_STATUS.md`). | [docs/rekap_pengujian_brutal/](./rekap_pengujian_brutal/) |
+| [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](../todo/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md) | 🟡 **Parsial (Fase 3 & 4 Belum)** | • **Sudah selesai & ada rekap:** Fase 0, Fase 1, Fase 2, Fase A/B, dan persiapan kode & APK Android Fase 3 (`P0–P2`) (lihat [rekap_pengujian_brutal/](./rekap_pengujian_brutal/)).<br>• **Sisa minor Fase D.1 / A.4.1:** Aktivasi manual **HSTS** di Dashboard Cloudflare `nenorae.my.id`, serta rerun `run_all_phase2.sh` dari laptop eksternal (`tailscale down` + jaringan IPv6 dual-stack).<br>• **Belum dikerjakan:** **Fase 3** (uji perangkat fisik HP Android NFC `E1`–`E24` & ≥ 2 e-Paspor RI) dan **Fase 4 / Fase E** (regenerasi dataset CSV/grafik `v2` & penutupan `REALITY_GATE_STATUS.md`). | [docs/rekap_pengujian_brutal/](./rekap_pengujian_brutal/) |
+| [RENCANA_KERJA_DATA_DAN_VISUALISASI_SISTEM_LENGKAP.md](../todo/RENCANA_KERJA_DATA_DAN_VISUALISASI_SISTEM_LENGKAP.md) | ⬜ **Belum Dikerjakan (Fase 0–6)** | Rencana 7 fase penyusunan **17 CSV faktual**, **6 diagram**, **8 grafik 300 DPI** (`16:9` & cetak A4), tabel `tblr`/`longtblr`, & integrasi khusus ke `bab4.tex`/`bab5.tex` di `buku-pa-pens-latex` (`bab1`–`bab3` *read-only*). | [docs/rekap_pengujian_brutal/](./rekap_pengujian_brutal/) |
 | [TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md](../todo/TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md) | ⬜ **Belum Dikerjakan** | Bagian **Milestone 5** dari [rencana_pembuatan_sistem_monitoring_terpadu.md](./laporan_monitoring/rencana_pembuatan_sistem_monitoring_terpadu.md): deploy Prometheus & Grafana, aktivasi native metrics (Besu, RabbitMQ, Vault, Fastify), pembuatan Custom Exporter Node.js, dan Dashboard-as-Code JSON. *(Milestone 1–4 sudah selesai.)* | [docs/laporan_monitoring/](./laporan_monitoring/) |
 
 ---
@@ -81,13 +82,14 @@ ezsign-core/
 - [REKAP_KERJA_MILESTONE_4.md](./laporan_monitoring/REKAP_KERJA_MILESTONE_4.md): Milestone 4 — *Chaos Testing* & validasi demo via Headless Chrome CDP.
 - **Milestone 5 (Belum):** Lihat [TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md](../todo/TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md).
 
-#### Modul 4: Pengujian Brutal Web2/Web3 & Konsolidasi Suite (`docs/rekap_pengujian_brutal/`) — 🟡 Fase 0, 1, 2, A & B Selesai; Fase 3 & 4 di `../todo/`
+#### Modul 4: Pengujian Brutal Web2/Web3 & Konsolidasi Suite (`docs/rekap_pengujian_brutal/`) — 🟡 Fase 0, 1, 2, A, B, & Persiapan Android Fase 3 Selesai; Fase 3 Hardware & Fase 4 di `../todo/`
 - [RENCANA_KONSOLIDASI_DAN_PENGHAPUSAN_TEST_PRODUKSI.md](./rekap_pengujian_brutal/RENCANA_KONSOLIDASI_DAN_PENGHAPUSAN_TEST_PRODUKSI.md): Rencana standarisasi suite pengujian produksi & penghapusan 21 skrip tumpang tindih (sudah tuntas dieksekusi di Fase A & B).
 - [REKAP_KERJA_FASE_0_PENGUJIAN_BRUTAL.md](./rekap_pengujian_brutal/REKAP_KERJA_FASE_0_PENGUJIAN_BRUTAL.md): Fase 0 — Pemulihan infra, deploy `GoldToken` IDRT, eliminasi fallback `'0x'` Web3 (`K-W3`), hardening firewall UFW/loopback. *(KPI `0.6b` pada domain lama `qrypta.id` selanjutnya diselesaikan melalui arsitektur Cloudflare Tunnel `nenorae.my.id`.)*
 - [REKAP_KERJA_FASE_1_PENGUJIAN_BRUTAL.md](./rekap_pengujian_brutal/REKAP_KERJA_FASE_1_PENGUJIAN_BRUTAL.md): Fase 1 — Suite uji brutal dalam server (`01`–`05`), mengungkap bug `metadata` PII (`F1-01`) dan `GapResolver` (`F1-02`).
 - [REKAP_KERJA_FASE_2_PENGUJIAN_BRUTAL.md](./rekap_pengujian_brutal/REKAP_KERJA_FASE_2_PENGUJIAN_BRUTAL.md): Fase 2 — Uji eksternal black-box via Cloudflare (`56/60`), inventaris menyeluruh masalah lintas komponen, & rencana Fase A–E.
 - [REKAP_KERJA_FASE_A_DAN_B_PENGUJIAN_BRUTAL.md](./rekap_pengujian_brutal/REKAP_KERJA_FASE_A_DAN_B_PENGUJIAN_BRUTAL.md): Fase A & Fase B — Remediasi `server.js` (`HTTP 429` & `cf-connecting-ip`), `shared/piiGuard.js`, `gapResolver.js`, pembersihan string loopback frontend, penambahan unit/contract test (`13/13` & `107/107`), penghapusan 21 skrip legacy, serta re-verifikasi `69/69` eksternal & `1.000/1.000` mixed load.
-- **Fase 3 & 4 (Belum):** Lihat [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](../todo/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md) dan [RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md](../todo/RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md).
+- [RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md](./rekap_pengujian_brutal/RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md) & [REKAP_KERJA_PERSIAPAN_ANDROID_QRYPTA_FASE_3.md](./rekap_pengujian_brutal/REKAP_KERJA_PERSIAPAN_ANDROID_QRYPTA_FASE_3.md): Penyelesaian penuh P0 (`#1`–`#4`), P1 (`#5`–`#6`), P2 (`#7`–`#9`), fix EIP-55 `seed_staging.sh`, oracle live `verify_web3_signature.js`, `305/305` unit/widget test, & APK rilis produksi `env/prod.json` (`check_apk_release.sh` `7/7`).
+- **Fase 3 Hardware & Fase 4 (Belum):** Lihat [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](../todo/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md).
 
 #### Modul 5: Portal Audit Publik QrypScan (`docs/rekap_portal_audit/`) — ✅ Selesai 100% (Tahap 1–8 + Perbaikan Temuan)
 - [RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md](./rekap_portal_audit/RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md): Spesifikasi arsitektur GraphQL & UI Portal Audit EzSign di QrypScan (Tahap 1–8).
