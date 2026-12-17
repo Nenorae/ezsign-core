@@ -40,6 +40,9 @@ backups/
 *.pdf
 data_hasil_uji_csv/
 visualisasi_hasil_uji/
+dist/
+bukti_uji/
+qris_cards/
 SHA256SUM
 vault-ethereum_0.3.0_linux_amd64.zip
 
@@ -68,3 +71,9 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# ==============================================================================
+# Python Cache
+# ==============================================================================
+__pycache__/
+*.pyc

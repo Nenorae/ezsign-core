@@ -3,7 +3,7 @@
 **Cakupan Sistem:** `ezsign-core` (`smartcontract/`, `shared/`, `middleware/`, `tx-worker/`, `scripts/`) × Infrastruktur Runtime (`Besu 6-Node QBFT`, `HashiCorp Vault KMS`, `RabbitMQ`, `Redis`, `TimescaleDB PostgreSQL 16`, `Cloudflare Tunnel`) × Integrasi Hilir (`qrypscan` & `qrypta`) × Integrasi Penulisan LaTeX (`/home/ganen/buku-pa-pens-latex`)  
 **Tanggal Penyusunan:** `2026-12-16` *(diperbarui dengan penyesuaian template LaTeX PENS & batasan Bab 1–3 ACC)*  
 **Status Saat Ini:** ⬜ **Rencana Kerja Disetujui untuk Antrean (`todo/`) — Belum Dieksekusi**  
-**Keterkaitan Dokumen Lain:** Mengembangkan & merinci bagian **Fase 4 / Fase E** pada [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](./RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md#L159-L170) agar tidak hanya mencakup uji eksternal/internal, tetapi memotret **keseluruhan siklus hidup sistem (Dibuat, Dijalankan, & Diuji)** berbasis fakta kuantitatif, bukan sekadar label `PASS/LULUS`, serta langsung siap masuk ke **Sidang Progres 1** dan **Buku Tugas Akhir (Bab 4 & Bab 5)** di [buku-pa-pens-latex](/home/ganen/buku-pa-pens-latex).
+**Keterkaitan Dokumen Lain:** Mengembangkan & merinci bagian **Fase 4 / Fase E (Tahap 5)** pada [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](./RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md#L366-L374) agar tidak hanya mencakup uji eksternal/internal, tetapi memotret **keseluruhan siklus hidup sistem (Dibuat, Dijalankan, & Diuji)** berbasis fakta kuantitatif, bukan sekadar label `PASS/LULUS`, serta langsung siap masuk ke **Sidang Progres 1** dan **Buku Tugas Akhir (Bab 4 & Bab 5)** di [buku-pa-pens-latex](/home/ganen/buku-pa-pens-latex).
 
 ---
 
