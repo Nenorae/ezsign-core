@@ -1,0 +1,90 @@
+<mxfile>
+  <diagram id="2qUe9AhRRvocTZrIJtqH" name="Page-1"><mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="840" pageHeight="462" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="frame" value="Alur Pencatatan Asinkron 7 Tahap (ezSign Gateway hingga Besu &amp; QrypScan)" style="swimlane;startSize=28;fillColor=#F3F4F6;swimlaneFillColor=#FFFFFF;strokeColor=#111827;fontColor=#111827;fontStyle=1;fontSize=12;fontFamily=Helvetica;collapsible=0;rounded=0;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="840" height="462" as="geometry" />
+    </mxCell>
+    <mxCell id="z1" value="Zona 1 — Web2 Ingress, Antrean Asinkron, &amp; Enkode EIP-712" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#374151;fontColor=#111827;verticalAlign=top;align=left;spacingTop=5;spacingLeft=8;fontStyle=1;fontSize=10;fontFamily=Helvetica;" vertex="1" parent="frame">
+      <mxGeometry x="14" y="38" width="812" height="148" as="geometry" />
+    </mxCell>
+    <mxCell id="z2" value="Zona 2 — Penandatanganan KMS, Konsensus Besu, &amp; Finalisasi Indexer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#374151;fontColor=#111827;verticalAlign=top;align=left;spacingTop=5;spacingLeft=8;fontStyle=1;fontSize=10;fontFamily=Helvetica;" vertex="1" parent="frame">
+      <mxGeometry x="14" y="232" width="812" height="140" as="geometry" />
+    </mxCell>
+    <mxCell id="s1" value="&lt;b&gt;1. Fastify Gateway&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;POST /api/v1/audit/log&lt;br&gt;piiGuard (tolak PII mentah)&lt;br&gt;userHash = HMAC(K_salt, UUID)&lt;br&gt;Cek clientSig &amp; Idempotency&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;fontColor=#111827;fontFamily=Helvetica;fontSize=10;" vertex="1" parent="frame">
+      <mxGeometry x="26" y="66" width="158" height="104" as="geometry" />
+    </mxCell>
+    <mxCell id="s2" value="&lt;b&gt;2. RabbitMQ Broker&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;web3_ready_queue&lt;br&gt;(durable, prefetch = 1)&lt;br&gt;Retry TTL → ezsign.dlx&lt;br&gt;Status awal: PENDING&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#111827;fontColor=#111827;fontFamily=Helvetica;fontSize=10;" vertex="1" parent="frame">
+      <mxGeometry x="236" y="66" width="158" height="104" as="geometry" />
+    </mxCell>
+    <mxCell id="s3" value="&lt;b&gt;3. TX-Worker (10-Pool)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;Klaim slot WALLET_POOL&lt;br&gt;Kelola nonce terurut (FIFO)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;fontColor=#111827;fontFamily=Helvetica;fontSize=10;" vertex="1" parent="frame">
+      <mxGeometry x="446" y="66" width="158" height="52" as="geometry" />
+    </mxCell>
+    <mxCell id="s3_redis" value="&lt;b&gt;Redis 7 (Pool)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;HINCRBY pool_idx +1 / -1&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=8;fillColor=#FFFFFF;strokeColor=#111827;fontColor=#111827;fontFamily=Helvetica;fontSize=10;" vertex="1" parent="frame">
+      <mxGeometry x="446" y="130" width="158" height="48" as="geometry" />
+    </mxCell>
+    <mxCell id="s4" value="&lt;b&gt;4. AbiEncoder&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;EIP-712 domain &amp; typedData&lt;br&gt;guarantorSig + clientSig&lt;br&gt;recordVerification (0x3726ace7)&lt;br&gt;Siapkan calldata transaksi&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;fontColor=#111827;fontFamily=Helvetica;fontSize=10;" vertex="1" parent="frame">
+      <mxGeometry x="656" y="66" width="158" height="104" as="geometry" />
+    </mxCell>
+    <mxCell id="gap" value="&lt;b&gt;GapResolver (cron 60s) + HINCRBY -1&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;Verifikasi receipt SUBMITTED &amp; bebaskan slot pool&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#FFFFFF;strokeColor=#374151;fontColor=#111827;fontFamily=Helvetica;fontSize=9.5;" vertex="1" parent="frame">
+      <mxGeometry x="415" y="192" width="220" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="s5" value="&lt;b&gt;5. HashiCorp Vault KMS&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;Tanda tangan EIP-155 (secp256k1)&lt;br&gt;Private key terisolasi di Vault&lt;br&gt;gasPrice = 0, gasLimit = 500.000&lt;br&gt;Update status: SUBMITTED&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontColor=#111827;fontFamily=Helvetica;fontSize=10;" vertex="1" parent="frame">
+      <mxGeometry x="618" y="258" width="196" height="104" as="geometry" />
+    </mxCell>
+    <mxCell id="s6" value="&lt;b&gt;6. Besu QBFT + Proxy EIP-1967&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;EzSignLoggingLogicV1 (delegatecall)&lt;br&gt;Cek ecrecover(d, v, r, s) = clientAddr&lt;br&gt;Validasi NonceRegistry &amp; anti-replay&lt;br&gt;Emit LogSaved(userHash, merkleRoot)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontColor=#111827;fontFamily=Helvetica;fontSize=10;" vertex="1" parent="frame">
+      <mxGeometry x="332" y="258" width="230" height="104" as="geometry" />
+    </mxCell>
+    <mxCell id="s7_idx" value="&lt;b&gt;7. QrypScan&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;WS listener.js&lt;br&gt;indexer.js catch-up&lt;br&gt;Set CONFIRMED&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;fontColor=#111827;fontFamily=Helvetica;fontSize=10;" vertex="1" parent="frame">
+      <mxGeometry x="160" y="258" width="116" height="104" as="geometry" />
+    </mxCell>
+    <mxCell id="s7_db" value="&lt;b&gt;TimescaleDB&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;public.tx_events&lt;br&gt;ezsign.audit_log&lt;br&gt;_cache (final)&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#111827;fontColor=#111827;fontFamily=Helvetica;fontSize=10;" vertex="1" parent="frame">
+      <mxGeometry x="26" y="258" width="110" height="104" as="geometry" />
+    </mxCell>
+    <mxCell id="formula" value="&lt;b&gt;Rumus Kunci Pipeline:&lt;/b&gt;  (1) userHash = HMAC-SHA256(K_salt, passportUUID)  |  (2) clientSig = Sign_EIP712(d = H(0x1901 || domainSep || hashStruct))  |  (3) ecrecover(d, v, r, s) == clientAddr" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#374151;fontColor=#111827;align=left;spacingLeft=10;fontFamily=Helvetica;fontSize=8.8;" vertex="1" parent="frame">
+      <mxGeometry x="14" y="380" width="812" height="36" as="geometry" />
+    </mxCell>
+    <mxCell id="legend" value="Legenda:  [Garis solid] Alur sinkron/kontrak  |  [Garis putus] Pemulihan asinkron (GapResolver)  |  [Bingkai tebal] Batas keamanan kriptografi (Vault KMS / Besu EVM)  |  [Silinder] Antrean / Cache / DB" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#374151;align=left;spacingLeft=10;fontFamily=Helvetica;fontSize=8.8;" vertex="1" parent="frame">
+      <mxGeometry x="14" y="424" width="812" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" value="AMQP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111827;fontColor=#111827;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontSize=8.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="frame" source="s1" target="s2">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" value="consume" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111827;fontColor=#111827;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontSize=8.5;endArrow=block;endFill=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="frame" source="s2" target="s3">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111827;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="frame" source="s3" target="s3_redis">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" value="payload" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111827;fontColor=#111827;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontSize=8.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="frame" source="s3" target="s4">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e4" value="rawTx payload" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111827;fontColor=#111827;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontSize=8.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.597;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="frame" source="s4" target="s5">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e5" value="sendRawTx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111827;fontColor=#111827;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontSize=8.5;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="frame" source="s5" target="s6">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e6" value="WS LogSaved" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111827;fontColor=#111827;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontSize=8.5;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="frame" source="s6" target="s7_idx">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111827;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="frame" source="s7_idx" target="s7_db">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_gap1" value="SUBMITTED" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#374151;fontColor=#374151;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontSize=8;endArrow=block;endFill=1;exitX=0.2;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="frame" source="s5" target="gap">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="657" y="209" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_gap2" value="cek receipt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#374151;fontColor=#374151;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontSize=8;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=0.6;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="frame" source="s6" target="gap">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_gap3" value="HINCRBY -1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#374151;fontColor=#374151;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontSize=8;endArrow=block;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="frame" source="gap" target="s3_redis">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel></diagram>
+</mxfile>
