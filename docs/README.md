@@ -16,9 +16,9 @@ Dokumentasi repositori telah dipisahkan secara tegas berdasarkan **status penger
 ezsign-core/
 ├── todo/                                  # Backlog aktif: belum selesai / belum ada rekap kerja
 │   ├── README.md                          # Urutan prioritas & ringkasan backlog aktif
-│   ├── RENCANA_PERUBAHAN_ANDROID_QRYPTA_FASE_3.md
 │   ├── RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md
 │   ├── RENCANA_KERJA_DATA_DAN_VISUALISASI_SISTEM_LENGKAP.md
+│   ├── RENCANA_KERJA_PEMBUATAN_14_DIAGRAM_TEKNIS_DRAWIO.md
 │   └── TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md
 └── docs/
     ├── README.md                          # Berkas ini: indeks status & tatacara kerja
@@ -28,7 +28,8 @@ ezsign-core/
     ├── laporan_monitoring/                # Hasil kerja Modul 3: Sistem Monitoring (M1–M4)
     ├── rekap_pengujian_brutal/            # Hasil kerja Modul 4: Pengujian Brutal & Konsolidasi
     ├── rekap_portal_audit/                # Hasil kerja Modul 5: Portal Audit QrypScan (Tahap 1–8)
-    ├── rekap_dokumentasi_teknis/          # Hasil kerja Modul 6: Dokumentasi Teknis Lintas Proyek (W-DOC-1..4)
+    ├── rekap_dokumentasi_teknis/          # Hasil kerja Modul 6: Dokumentasi Teknis & Revisi PA 1
+    ├── revisi_pa1_rendra/                 # Paket dokumen teknis, 13 diagram modular (A4 & 16:9), & slide PA 1
     ├── data_pengujian/                    # Bank data CSV/JSON & matriks uji Bab 3
     ├── archive/                           # Arsip hasil Fase 1, test-e2e lama, & panduan legacy
     └── skripsi/                           # Referensi naskah skripsi Bab 3
@@ -45,6 +46,7 @@ ezsign-core/
 | [RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md](../todo/RENCANA_KERJA_PENGUJIAN_BRUTAL_WEB2_WEB3.md) | 🟡 **Parsial (Fase 3B & 4 Belum)** | • **Sudah selesai & ada rekap:** Fase 0, Fase 1, Fase 2, Fase A/B, dan persiapan kode & APK Android Fase 3A (`P0–P2`) (lihat [rekap_pengujian_brutal/](./rekap_pengujian_brutal/)).<br>• **Sisa minor Fase 2 (`A.4.1`):** Aktivasi manual **HSTS** di Dashboard Cloudflare `nenorae.my.id`, serta rerun `run_all_phase2.sh` dari laptop eksternal (`tailscale down` + IPv6 bila tersedia).<br>• **Belum dikerjakan:** **Fase 3B** (uji perangkat fisik HP Android NFC `E1`–`E24` + destruktif `E3b` & `E18e` dengan arsitektur Zero-Load Laptop VM–USB–HP & ≥ 2 e-Paspor RI) dan **Fase 4 / Fase E** (dataset CSV/grafik `v2` & penutupan `REALITY_GATE_STATUS.md`). | [docs/rekap_pengujian_brutal/](./rekap_pengujian_brutal/) |
 | [RENCANA_KERJA_DATA_DAN_VISUALISASI_SISTEM_LENGKAP.md](../todo/RENCANA_KERJA_DATA_DAN_VISUALISASI_SISTEM_LENGKAP.md) | ⬜ **Belum Dikerjakan (Fase 0–6)** | Rencana 7 fase penyusunan **17 CSV faktual**, **6 diagram**, **8 grafik 300 DPI** (`16:9` & cetak A4), tabel `tblr`/`longtblr`, & integrasi khusus ke `bab4.tex`/`bab5.tex` di `buku-pa-pens-latex` (`bab1`–`bab3` *read-only*). | [docs/rekap_pengujian_brutal/](./rekap_pengujian_brutal/) |
 | [TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md](../todo/TODO_MONITORING_MILESTONE_5_PROMETHEUS_GRAFANA.md) | ⬜ **Belum Dikerjakan** | Bagian **Milestone 5** dari [rencana_pembuatan_sistem_monitoring_terpadu.md](./laporan_monitoring/rencana_pembuatan_sistem_monitoring_terpadu.md): deploy Prometheus & Grafana, aktivasi native metrics (Besu, RabbitMQ, Vault, Fastify), pembuatan Custom Exporter Node.js, dan Dashboard-as-Code JSON. *(Milestone 1–4 sudah selesai.)* | [docs/laporan_monitoring/](./laporan_monitoring/) |
+| [RENCANA_KERJA_PEMBUATAN_14_DIAGRAM_TEKNIS_DRAWIO.md](../todo/RENCANA_KERJA_PEMBUATAN_14_DIAGRAM_TEKNIS_DRAWIO.md) | 🟡 **Sedang Berjalan (14/14 `.drawio` Selesai; Masuk Fase 4)** | Pembuatan ulang **14 diagram teknis monokrom `.drawio`** via MCP `@drawio/mcp` mengacu Proposal Bab 3 ACC (`diag_01`–`diag_14` selesai; tersisa export vektor PDF/PNG & integrasi `bab4.tex`). Aturan main lengkap di [05_ATURAN_MAIN_DAN_BLUEPRINT_DIAGRAM_TEKNIS_DRAWIO.md](./revisi_pa1_rendra/05_ATURAN_MAIN_DAN_BLUEPRINT_DIAGRAM_TEKNIS_DRAWIO.md). | [docs/rekap_dokumentasi_teknis/](./rekap_dokumentasi_teknis/) |
 
 ---
 
@@ -95,9 +97,11 @@ ezsign-core/
 - [RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md](./rekap_portal_audit/RENCANA_FRONTEND_PORTAL_AUDIT_EZSIGN.md): Spesifikasi arsitektur GraphQL & UI Portal Audit EzSign di QrypScan (Tahap 1–8).
 - [REKAP_KERJA_PORTAL_AUDIT_EZSIGN.md](./rekap_portal_audit/REKAP_KERJA_PORTAL_AUDIT_EZSIGN.md): Rekap verifikasi nyata (`W-DOC-1`, 16 Des 2026) mencakup `ezsign.{schema,resolver,service}.js`, `/audits`, `/audit/[id]` (cetak & unduh JSON `Blob`), `/audit/user/[userHash]`, `LatestAuditEvents`, `/tx/[txHash]`, `next build` + `../.env`, uji live `HTTP/2 200` publik, serta **Bagian 6** (rekap perbaikan penuh seluruh temuan Bagian 5: eliminasi `100.92.191.4`/`100.73.28.17`/`0xFE3B...`, penghapusan `console.log` SSR, rumus `confirmationRate` dinamis, dan cap waktu konsensus UTC deterministik).
 
-#### Modul 6: Pemutakhiran Dokumentasi Teknis Lintas Proyek (`docs/rekap_dokumentasi_teknis/`) — ✅ Selesai 100% (`W-DOC-1` s.d. `W-DOC-4`)
+#### Modul 6: Pemutakhiran Dokumentasi Teknis & Revisi Progres PA 1 (`docs/rekap_dokumentasi_teknis/` & `docs/revisi_pa1_rendra/`) — ✅ Selesai 100% (`W-DOC-1..4` & Revisi PA 1)
 - [RENCANA_KERJA_DOKUMENTASI_TEKNIS_LINTAS_PROYEK.md](./rekap_dokumentasi_teknis/RENCANA_KERJA_DOKUMENTASI_TEKNIS_LINTAS_PROYEK.md): Peta kesenjangan & cakupan `W-DOC-1` s.d. `W-DOC-4`.
 - [REKAP_KERJA_DOKUMENTASI_TEKNIS_LINTAS_PROYEK.md](./rekap_dokumentasi_teknis/REKAP_KERJA_DOKUMENTASI_TEKNIS_LINTAS_PROYEK.md): Rekap hasil pemutakhiran dokumentasi lintas repositori (`ezsign-core`, `qrypscan`, `besu`, `qrypta`) disertai bukti eksekusi test suite (`13/13` unit, `107/107` contracts, `292/292` Qrypta, `13/13` reality guard) tanpa fake-pass.
+- [RENCANA_REVISI_DOKUMENTASI_DAN_DIAGRAM_PROGRES_PA1.md](./rekap_dokumentasi_teknis/RENCANA_REVISI_DOKUMENTASI_DAN_DIAGRAM_PROGRES_PA1.md) & [REKAP_KERJA_REVISI_PROGRES_PA1.md](./rekap_dokumentasi_teknis/REKAP_KERJA_REVISI_PROGRES_PA1.md): Paket revisi progres PA 1 (Fase 0–6 tuntas `2026-12-18`) — batas lingkup `Qrypta` vs `ezSign`, **13 diagram modular** (`A4` PDF vektor & `16:9` PNG), protokol paspor **ICAO Doc 9303** (non-QR), peta 5 tanda tangan, kamus library terverifikasi, data progres PA 1 + manfaat + *honest gaps*, rencana PA 2 (`PA2-1` s.d. `PA2-6`), panduan slide presentasi (`~16` slide), serta pembaruan `bab4.tex`/`bab5.tex` (`bab1`–`bab3` terverifikasi SHA-256 *read-only* `24/24 OK`, kompilasi bersih `55`/`66`/`93` hlm `0` error/warning).
+- [Paket Dokumentasi & 13 Diagram Modular (`docs/revisi_pa1_rendra/`)](./revisi_pa1_rendra/README.md): Indeks pusat dokumen `01`–`04`, checksum pengunci `bab1`–`bab3`, generator `diagrams_src/generate_diagrams.mjs`, `diagrams_a4/`, dan `diagrams_16x9/`.
 
 ---
 
