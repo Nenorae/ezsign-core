@@ -1,0 +1,343 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+html, body {
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.slide-frame {
+  width: 1280px;
+  height: 720px;
+  padding: 24px 40px 18px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #FFFFFF;
+}
+.slide-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2.5px solid #0F172A;
+  padding-bottom: 9px;
+  gap: 14px;
+}
+.slide-title {
+  font-size: 21px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.2;
+}
+.slide-sub {
+  font-size: 13px;
+  color: #475569;
+  margin-top: 3px;
+}
+.slide-pill {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.slide-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.slide-diagram-zoom {
+  width: 529px;
+  height: 325.0px;
+  zoom: 1.66;
+}
+.slide-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #CBD5E1;
+  padding-top: 7px;
+  font-size: 11.5px;
+  color: #64748B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Liberation Sans', 'DejaVu Sans', 'Noto Sans', Arial, sans-serif;
+  color: #0F172A;
+  background: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; }
+.bold { font-weight: 700; }
+.muted { color: #475569; }
+
+/* Semantic Zone Colors */
+.t-teal   { border: 1.5px solid #0D9488; background: #F0FDFA; }
+.t-teal-h { background: #0D9488; color: #FFFFFF; }
+.t-blue   { border: 1.5px solid #2563EB; background: #EFF6FF; }
+.t-blue-h { background: #2563EB; color: #FFFFFF; }
+.t-purp   { border: 1.5px solid #6D28D9; background: #F5F3FF; }
+.t-purp-h { background: #6D28D9; color: #FFFFFF; }
+.t-amb    { border: 1.5px solid #D97706; background: #FFFBEB; }
+.t-amb-h  { background: #D97706; color: #FFFFFF; }
+.t-em     { border: 1.5px solid #059669; background: #ECFDF5; }
+.t-em-h   { background: #059669; color: #FFFFFF; }
+.t-rose   { border: 1.5px solid #E11D48; background: #FFF1F2; }
+.t-rose-h { background: #E11D48; color: #FFFFFF; }
+.t-slate  { border: 1.5px solid #475569; background: #F8FAFC; }
+.t-slate-h{ background: #334155; color: #FFFFFF; }
+
+.card, .zone, .step-card {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.card {
+  border-radius: 7px;
+  padding: 5.5px 7.5px;
+  background: #FFFFFF;
+  position: relative;
+}
+.zone {
+  border-radius: 9px;
+  padding: 7px 8.5px;
+  position: relative;
+}
+.zone-hdr {
+  display: inline-block;
+  font-size: 8.2px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-bottom: 5px;
+}
+.badge {
+  display: inline-block;
+  font-size: 7.4px;
+  font-weight: 700;
+  padding: 1.5px 5px;
+  border-radius: 4px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.b-ok   { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+.b-warn { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+.b-info { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+.b-teal { background: #CCFBF1; color: #115E59; border: 1px solid #5EEAD4; }
+.b-purp { background: #EDE9FE; color: #5B21B6; border: 1px solid #C4B5FD; }
+.b-rose { background: #FFE4E6; color: #9F1239; border: 1px solid #FDA4AF; }
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  font-size: 8.8px;
+  font-weight: 700;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+.step-card {
+  border-radius: 7px;
+  padding: 6px 7.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.step-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.step-title {
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.step-body {
+  font-size: 8px;
+  line-height: 1.32;
+  color: #1E293B;
+}
+.arrow-r {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #334155;
+  font-weight: 700;
+  font-size: 13px;
+}
+.arrow-d {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #334155;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+}
+.legend-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 7.7px;
+  color: #334155;
+  padding: 3.5px 7px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 5px;
+}
+.leg-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 3px;
+  vertical-align: middle;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.col { display: flex; flex-direction: column; gap: 6px; }
+.row { display: flex; flex-direction: row; gap: 6px; align-items: stretch; }
+.note-box {
+  border-radius: 6px;
+  padding: 4.5px 7.5px;
+  font-size: 7.8px;
+  line-height: 1.3;
+  gap: 12px;
+}
+.s-connector {
+  width: 100%;
+  height: 20px;
+  display: block;
+}
+
+</style>
+</head>
+<body>
+  <div class="slide-frame">
+    <div class="slide-header">
+      <div>
+        <div class="slide-title"><span style="color:#0D9488;">[Diagram 2]</span> Use Case Diagram Fokus Aplikasi Qrypta (Lingkup Rendra)</div>
+        <div class="slide-sub">Pemetaan 4 aktor dan 6 skenario utama antara modul Verifikasi Identitas Digital dan Purwarupa Pembayaran</div>
+      </div>
+      <div class="slide-pill b-teal">Use Case Lingkup Rendra</div>
+    </div>
+    <div class="slide-stage">
+      <div class="slide-diagram-zoom">
+        
+      <div class="col" style="gap:5px; height:100%;">
+        <div style="display:grid; grid-template-columns: 80px 14px 1fr 14px 92px; gap:3px; align-items:center; flex:1;">
+          <!-- Aktor Kiri -->
+          <div class="col" style="gap:8px; align-items:center;">
+            <div class="card t-teal" style="width:100%; text-align:center; padding:7px 5px;">
+              <div style="display:flex; justify-content:center; margin-bottom:2px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
+              <div class="bold" style="font-size:8.4px;">Wisatawan</div>
+              <div class="muted" style="font-size:7px;">Pemegang Paspor &amp; Dompet HP</div>
+            </div>
+            <div class="note-box t-slate" style="font-size:7px; text-align:center; padding:4px;">
+              Pegang kunci <span class="mono">BIP-44</span> &amp; otorisasi Biometrik
+            </div>
+          </div>
+
+          <!-- Arrow Left -> System -->
+          <div class="col" style="justify-content:space-around; height:70%; align-items:center;">
+            <div class="arrow-r" style="color:#0D9488;">&#8594;</div>
+            <div class="arrow-r" style="color:#D97706;">&#8594;</div>
+          </div>
+
+          <!-- Batas Sistem Qrypta -->
+          <div class="zone t-teal col" style="gap:5.5px; height:100%; justify-content:space-between;">
+            <span class="zone-hdr t-teal-h">BATAS SISTEM APLIKASI QRYPTA (FLUTTER ANDROID)</span>
+
+            <div class="card t-em col" style="gap:4px; padding:5.5px 7.5px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="bold" style="font-size:8.2px; color:#065F46;">KELOMPOK A — VERIFIKASI IDENTITAS DIGITAL</span>
+                <span class="badge b-ok">Inti PA 1</span>
+              </div>
+              <div class="grid-2" style="gap:4.5px;">
+                <div class="card t-teal" style="padding:4px 6px;">
+                  <div class="bold" style="font-size:8px;">UC-1: Onboarding &amp; BTID</div>
+                  <div style="font-size:7.1px; color:#334155;">Scan MRZ + NFC ICAO 9303 + Wallet + Terbit BTID</div>
+                </div>
+                <div class="card t-teal" style="padding:4px 6px;">
+                  <div class="bold" style="font-size:8px;">UC-2: Selective Consent</div>
+                  <div style="font-size:7.1px; color:#334155;">Dynamic QR 45s + Policy 5 Kategori + EIP-712</div>
+                </div>
+                <div class="card t-teal" style="padding:4px 6px;">
+                  <div class="bold" style="font-size:8px;">UC-3: Revoke &amp; Outbox</div>
+                  <div style="font-size:7.1px; color:#334155;">Cabut Akses + Antrean Offline EIP-191</div>
+                </div>
+                <div class="card t-teal" style="padding:4px 6px;">
+                  <div class="bold" style="font-size:8px;">UC-4: Cek Audit QrypScan</div>
+                  <div style="font-size:7.1px; color:#334155;">Verifikasi Hash &amp; Sertifikat On-Chain</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card t-amb col" style="gap:4px; padding:5.5px 7.5px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="bold" style="font-size:8.2px; color:#92400E;">KELOMPOK B — PEMBAYARAN KLIEN (PURWARUPA)</span>
+                <span class="badge b-warn">Pending PA 2</span>
+              </div>
+              <div class="grid-2" style="gap:4.5px;">
+                <div class="card t-amb" style="padding:4px 6px;">
+                  <div class="bold" style="font-size:8px;">UC-5: Tourist Levy Rp 150rb</div>
+                  <div style="font-size:7.1px; color:#334155;">Transfer IDRT ke Bapenda + Audit EIP-712</div>
+                </div>
+                <div class="card t-amb" style="padding:4px 6px;">
+                  <div class="bold" style="font-size:8px;">UC-6: EMVCo QRIS IDRT</div>
+                  <div style="font-size:7.1px; color:#334155;">Parser TLV Isolate + Resolve Merchant + TX</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Arrow System -> Right Actors -->
+          <div class="col" style="justify-content:space-around; height:80%; align-items:center;">
+            <div class="arrow-r" style="color:#475569;">&#8596;</div>
+            <div class="arrow-r" style="color:#2563EB;">&#8596;</div>
+            <div class="arrow-r" style="color:#6D28D9;">&#8596;</div>
+          </div>
+
+          <!-- Aktor Kanan -->
+          <div class="col" style="gap:5.5px;">
+            <div class="card t-slate" style="text-align:center; padding:5.5px 5px;">
+              <div style="display:flex; justify-content:center; margin-bottom:2px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg></div>
+              <div class="bold" style="font-size:8px;">Merchant</div>
+              <div style="font-size:6.9px; color:#475569;">Hotel / Rental / Kafe / eSIM / Tur (UC-2, UC-6)</div>
+            </div>
+            <div class="card t-blue" style="text-align:center; padding:5.5px 5px;">
+              <div style="display:flex; justify-content:center; margin-bottom:2px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+              <div class="bold" style="font-size:8px;">Backend ezSign &amp; Besu</div>
+              <div style="font-size:6.9px; color:#475569;">BTID, Challenge, Relayer, Smart Contract</div>
+            </div>
+            <div class="card t-purp" style="text-align:center; padding:5.5px 5px;">
+              <div style="display:flex; justify-content:center; margin-bottom:2px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 9-8 10-4.6-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+              <div class="bold" style="font-size:8px;">Imigrasi &amp; QrypScan</div>
+              <div style="font-size:6.9px; color:#475569;">Lookup e-VOA, CSCA, &amp; Explorer Audit</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Progres PA 1 &mdash; Qrypta &times; ezSign Core (Ganendra Wishnu Wardhana / 2423600032)</span>
+      <span>Prinsip Zero Fake-Pass &bull; Desain Modular</span>
+    </div>
+  </div>
+</body>
+</html>

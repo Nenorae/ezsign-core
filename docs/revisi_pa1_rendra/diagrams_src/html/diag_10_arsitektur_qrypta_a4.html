@@ -1,0 +1,238 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@page { size: 140mm 88mm; margin: 0; }
+html, body {
+  width: 140mm;
+  height: 88mm;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.canvas-a4 {
+  width: 140mm;
+  height: 88mm;
+  padding: 2.5mm;
+  display: flex;
+  flex-direction: column;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Liberation Sans', 'DejaVu Sans', 'Noto Sans', Arial, sans-serif;
+  color: #0F172A;
+  background: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; }
+.bold { font-weight: 700; }
+.muted { color: #475569; }
+
+/* Semantic Zone Colors */
+.t-teal   { border: 1.5px solid #0D9488; background: #F0FDFA; }
+.t-teal-h { background: #0D9488; color: #FFFFFF; }
+.t-blue   { border: 1.5px solid #2563EB; background: #EFF6FF; }
+.t-blue-h { background: #2563EB; color: #FFFFFF; }
+.t-purp   { border: 1.5px solid #6D28D9; background: #F5F3FF; }
+.t-purp-h { background: #6D28D9; color: #FFFFFF; }
+.t-amb    { border: 1.5px solid #D97706; background: #FFFBEB; }
+.t-amb-h  { background: #D97706; color: #FFFFFF; }
+.t-em     { border: 1.5px solid #059669; background: #ECFDF5; }
+.t-em-h   { background: #059669; color: #FFFFFF; }
+.t-rose   { border: 1.5px solid #E11D48; background: #FFF1F2; }
+.t-rose-h { background: #E11D48; color: #FFFFFF; }
+.t-slate  { border: 1.5px solid #475569; background: #F8FAFC; }
+.t-slate-h{ background: #334155; color: #FFFFFF; }
+
+.card, .zone, .step-card {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.card {
+  border-radius: 7px;
+  padding: 5.5px 7.5px;
+  background: #FFFFFF;
+  position: relative;
+}
+.zone {
+  border-radius: 9px;
+  padding: 7px 8.5px;
+  position: relative;
+}
+.zone-hdr {
+  display: inline-block;
+  font-size: 8.2px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-bottom: 5px;
+}
+.badge {
+  display: inline-block;
+  font-size: 7.4px;
+  font-weight: 700;
+  padding: 1.5px 5px;
+  border-radius: 4px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.b-ok   { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+.b-warn { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+.b-info { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+.b-teal { background: #CCFBF1; color: #115E59; border: 1px solid #5EEAD4; }
+.b-purp { background: #EDE9FE; color: #5B21B6; border: 1px solid #C4B5FD; }
+.b-rose { background: #FFE4E6; color: #9F1239; border: 1px solid #FDA4AF; }
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  font-size: 8.8px;
+  font-weight: 700;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+.step-card {
+  border-radius: 7px;
+  padding: 6px 7.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.step-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.step-title {
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.step-body {
+  font-size: 8px;
+  line-height: 1.32;
+  color: #1E293B;
+}
+.arrow-r {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #334155;
+  font-weight: 700;
+  font-size: 13px;
+}
+.arrow-d {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #334155;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+}
+.legend-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 7.7px;
+  color: #334155;
+  padding: 3.5px 7px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 5px;
+}
+.leg-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 3px;
+  vertical-align: middle;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.col { display: flex; flex-direction: column; gap: 6px; }
+.row { display: flex; flex-direction: row; gap: 6px; align-items: stretch; }
+.note-box {
+  border-radius: 6px;
+  padding: 4.5px 7.5px;
+  font-size: 7.8px;
+  line-height: 1.3;
+  gap: 12px;
+}
+.s-connector {
+  width: 100%;
+  height: 20px;
+  display: block;
+}
+
+</style>
+</head>
+<body>
+  <div class="canvas-a4">
+    
+      <div class="col" style="gap:5px; height:100%; justify-content:space-between;">
+        <div class="zone t-teal" style="padding:5px 8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+            <span class="bold" style="font-size:8.4px; color:#115E59;">LAPIS 1 — PRESENTATION LAYER (5 TAB UTAMA &amp; LAYAR KHUSUS)</span>
+            <span class="badge b-teal">Flutter UI</span>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:4px; text-align:center; font-size:7.5px;">
+            <div class="card t-slate" style="padding:3.5px;"><b>TabHome</b><br>Saldo &amp; Status</div>
+            <div class="card t-amb" style="padding:3.5px;"><b>TabPay</b><br>QRIS &amp; Levy</div>
+            <div class="card t-teal" style="padding:3.5px;"><b>TabId</b><br>BTID &amp; DynQR</div>
+            <div class="card t-slate" style="padding:3.5px;"><b>TabExplore</b><br>Konsorsium</div>
+            <div class="card t-slate" style="padding:3.5px;"><b>TabProfile</b><br>Paspor &amp; Audit</div>
+          </div>
+        </div>
+
+        <div class="zone t-blue" style="padding:5px 8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+            <span class="bold" style="font-size:8.4px; color:#1E40AF;">LAPIS 2 — STATE &amp; ORCHESTRATION (RIVERPOD 2.6.1)</span>
+            <span class="badge b-info">AppFailure 11 Tipe</span>
+          </div>
+          <div class="grid-4" style="font-size:7.4px;">
+            <div class="card t-slate" style="padding:3.5px 5px;"><b>Auth &amp; BTID</b><br><span class="mono">btidCredential</span></div>
+            <div class="card t-slate" style="padding:3.5px 5px;"><b>VerificationCtrl</b><br>Consent &amp; Revoke</div>
+            <div class="card t-amb" style="padding:3.5px 5px;"><b>PaymentCtrl</b><br>Guard Double-Tap</div>
+            <div class="card t-slate" style="padding:3.5px 5px;"><b>StartupSync</b><br>Resume &amp; Health</div>
+          </div>
+        </div>
+
+        <div class="zone t-teal" style="padding:5px 8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+            <span class="bold" style="font-size:8.4px; color:#115E59;">LAPIS 3 — CORE ENGINE: PROTOKOL PASPOR, KRIPTOGRAFI, &amp; JARINGAN</span>
+            <span class="badge b-teal">Zero-PII Engine</span>
+          </div>
+          <div class="grid-3" style="font-size:7.4px;">
+            <div class="card t-slate" style="padding:4px 6px;"><b>ICAO 9303 Pipeline</b><br><span class="mono">MrzExtractor</span> (ML Kit), <span class="mono">BacCrypto</span>, <span class="mono">PaceService</span>, <span class="mono">PassiveAuth</span>, <span class="mono">jp2-android</span></div>
+            <div class="card t-slate" style="padding:4px 6px;"><b>Web3 &amp; Blockchain</b><br><span class="mono">Web3Eip712Signer</span>, <span class="mono">DynamicQrCrypto</span>, <span class="mono">WalletNonceManager</span>, <span class="mono">TxStateMachine</span></div>
+            <div class="card t-slate" style="padding:4px 6px;"><b>QRIS &amp; Koneksi</b><br><span class="mono">QrisParser</span> (<span class="mono">Isolate</span>), <span class="mono">MerchantResolver</span>, <span class="mono">RealtimeChannel</span> WS, <span class="mono">OutboxWorker</span></div>
+          </div>
+        </div>
+
+        <div class="zone t-em" style="padding:5px 8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+            <span class="bold" style="font-size:8.4px; color:#065F46;">LAPIS 4 — KEAMANAN PERANGKAT &amp; PERSISTENSI LOKAL</span>
+            <span class="badge b-ok">TLS Strict + No Cleartext</span>
+          </div>
+          <div class="grid-3" style="font-size:7.4px;">
+            <div class="card t-slate" style="padding:3.5px 6px;"><b>Android Keystore</b><br><span class="mono">flutter_secure_storage</span> (Kunci Privat &amp; AES-256)</div>
+            <div class="card t-slate" style="padding:3.5px 6px;"><b>Brankas Foto DG2</b><br><span class="mono">AES-256-GCM</span> (<span class="mono">vault/passport_profile.enc</span>)</div>
+            <div class="card t-slate" style="padding:3.5px 6px;"><b>Hive CE DB Lokal</b><br><span class="mono">OutboxRepository</span>, <span class="mono">TxIntent</span>, &amp; Audit Box</div>
+          </div>
+        </div>
+      </div>
+    
+  </div>
+</body>
+</html>

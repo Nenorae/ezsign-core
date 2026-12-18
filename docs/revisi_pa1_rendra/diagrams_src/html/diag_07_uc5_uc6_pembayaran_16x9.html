@@ -1,0 +1,328 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+html, body {
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.slide-frame {
+  width: 1280px;
+  height: 720px;
+  padding: 24px 40px 18px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #FFFFFF;
+}
+.slide-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2.5px solid #0F172A;
+  padding-bottom: 9px;
+  gap: 14px;
+}
+.slide-title {
+  font-size: 21px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.2;
+}
+.slide-sub {
+  font-size: 13px;
+  color: #475569;
+  margin-top: 3px;
+}
+.slide-pill {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.slide-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.slide-diagram-zoom {
+  width: 529px;
+  height: 309.9px;
+  zoom: 1.74;
+}
+.slide-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #CBD5E1;
+  padding-top: 7px;
+  font-size: 11.5px;
+  color: #64748B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Liberation Sans', 'DejaVu Sans', 'Noto Sans', Arial, sans-serif;
+  color: #0F172A;
+  background: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; }
+.bold { font-weight: 700; }
+.muted { color: #475569; }
+
+/* Semantic Zone Colors */
+.t-teal   { border: 1.5px solid #0D9488; background: #F0FDFA; }
+.t-teal-h { background: #0D9488; color: #FFFFFF; }
+.t-blue   { border: 1.5px solid #2563EB; background: #EFF6FF; }
+.t-blue-h { background: #2563EB; color: #FFFFFF; }
+.t-purp   { border: 1.5px solid #6D28D9; background: #F5F3FF; }
+.t-purp-h { background: #6D28D9; color: #FFFFFF; }
+.t-amb    { border: 1.5px solid #D97706; background: #FFFBEB; }
+.t-amb-h  { background: #D97706; color: #FFFFFF; }
+.t-em     { border: 1.5px solid #059669; background: #ECFDF5; }
+.t-em-h   { background: #059669; color: #FFFFFF; }
+.t-rose   { border: 1.5px solid #E11D48; background: #FFF1F2; }
+.t-rose-h { background: #E11D48; color: #FFFFFF; }
+.t-slate  { border: 1.5px solid #475569; background: #F8FAFC; }
+.t-slate-h{ background: #334155; color: #FFFFFF; }
+
+.card, .zone, .step-card {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.card {
+  border-radius: 7px;
+  padding: 5.5px 7.5px;
+  background: #FFFFFF;
+  position: relative;
+}
+.zone {
+  border-radius: 9px;
+  padding: 7px 8.5px;
+  position: relative;
+}
+.zone-hdr {
+  display: inline-block;
+  font-size: 8.2px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-bottom: 5px;
+}
+.badge {
+  display: inline-block;
+  font-size: 7.4px;
+  font-weight: 700;
+  padding: 1.5px 5px;
+  border-radius: 4px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.b-ok   { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+.b-warn { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+.b-info { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+.b-teal { background: #CCFBF1; color: #115E59; border: 1px solid #5EEAD4; }
+.b-purp { background: #EDE9FE; color: #5B21B6; border: 1px solid #C4B5FD; }
+.b-rose { background: #FFE4E6; color: #9F1239; border: 1px solid #FDA4AF; }
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  font-size: 8.8px;
+  font-weight: 700;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+.step-card {
+  border-radius: 7px;
+  padding: 6px 7.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.step-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.step-title {
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.step-body {
+  font-size: 8px;
+  line-height: 1.32;
+  color: #1E293B;
+}
+.arrow-r {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #334155;
+  font-weight: 700;
+  font-size: 13px;
+}
+.arrow-d {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #334155;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+}
+.legend-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 7.7px;
+  color: #334155;
+  padding: 3.5px 7px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 5px;
+}
+.leg-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 3px;
+  vertical-align: middle;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.col { display: flex; flex-direction: column; gap: 6px; }
+.row { display: flex; flex-direction: row; gap: 6px; align-items: stretch; }
+.note-box {
+  border-radius: 6px;
+  padding: 4.5px 7.5px;
+  font-size: 7.8px;
+  line-height: 1.3;
+  gap: 12px;
+}
+.s-connector {
+  width: 100%;
+  height: 20px;
+  display: block;
+}
+
+</style>
+</head>
+<body>
+  <div class="slide-frame">
+    <div class="slide-header">
+      <div>
+        <div class="slide-title"><span style="color:#0D9488;">[Diagram 7]</span> UC-5 & UC-6: Alur Pembayaran Klien Qrypta (Levy & QRIS — Purwarupa PA 1)</div>
+        <div class="slide-sub">Alur parsing EMVCo QRIS di Isolate, lookup konsorsium, transfer ERC-20 GoldToken (EIP-155), dan pencatatan audit EIP-712</div>
+      </div>
+      <div class="slide-pill b-warn">Purwarupa PA 1 (Pending PA2-1)</div>
+    </div>
+    <div class="slide-stage">
+      <div class="slide-diagram-zoom">
+        
+      <div class="col" style="gap:4px; height:100%; justify-content:space-between;">
+        <div style="display:grid; grid-template-columns: 1fr 14px 1fr 14px 1fr; gap:3px; align-items:center;">
+          <div class="step-card t-amb">
+            <div class="step-top">
+              <span class="step-num t-amb-h">1</span>
+              <span class="step-title">QRIS Isolate / Tagihan Levy</span>
+            </div>
+            <div class="step-body">
+              Pindai QRIS (<span class="mono">QrisParser</span> di <b>Isolate</b> + cek <b>CRC16</b> &amp; IDR 360) atau pilih <b>Tourist Levy Rp 150.000</b>.
+            </div>
+          </div>
+          <div class="arrow-r">&#8594;</div>
+          <div class="step-card t-blue">
+            <div class="step-top">
+              <span class="step-num t-blue-h">2</span>
+              <span class="step-title">Cek Tujuan Konsorsium</span>
+            </div>
+            <div class="step-body">
+              QRIS: <span class="mono">GET /merchants/resolve?nmid=</span> (tolak jika tak terdaftar). Levy: ke <span class="mono">Bapenda Treasury</span> (<span class="mono">0x3565...</span>).
+            </div>
+          </div>
+          <div class="arrow-r">&#8594;</div>
+          <div class="step-card t-teal">
+            <div class="step-top">
+              <span class="step-num t-teal-h">3</span>
+              <span class="step-title">Guard Double-Tap &amp; Saldo</span>
+            </div>
+            <div class="step-body">
+              Tolak klik ganda (<span class="mono">isTransferring</span>), otorisasi <span class="mono">local_auth</span>, lalu cek saldo <span class="mono">GoldToken.balanceOf</span>.
+            </div>
+          </div>
+        </div>
+
+        
+<svg class="s-connector" viewBox="0 0 510 20" preserveAspectRatio="none">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <path d="M 425 1 L 425 10 L 85 10 L 85 18" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+</svg>
+
+        <div style="display:grid; grid-template-columns: 1fr 14px 1fr 14px 1fr; gap:3px; align-items:center;">
+          <div class="step-card t-amb">
+            <div class="step-top">
+              <span class="step-num t-amb-h">4</span>
+              <span class="step-title">Sign EVM EIP-155 (IDRT)</span>
+            </div>
+            <div class="step-body">
+              <span class="mono">WalletNonceManager</span> kunci nonce lokal vs pending &rarr; kirim <span class="mono">GoldToken.transfer</span> ke Besu RPC.
+            </div>
+          </div>
+          <div class="arrow-r">&#8594;</div>
+          <div class="step-card t-purp">
+            <div class="step-top">
+              <span class="step-num t-purp-h">5</span>
+              <span class="step-title">Polling Receipt 0x1</span>
+            </div>
+            <div class="step-body">
+              <span class="mono">TxRecoveryService</span> verifikasi status <span class="mono">0x1</span>. Jika app tertutup, <span class="mono">StartupSyncCoordinator</span> memulihkan otomatis.
+            </div>
+          </div>
+          <div class="arrow-r">&#8594;</div>
+          <div class="step-card t-blue">
+            <div class="step-top">
+              <span class="step-num t-blue-h">6</span>
+              <span class="step-title">Log Audit &amp; Kuitansi Riil</span>
+            </div>
+            <div class="step-body">
+              Kirim audit <b>EIP-712</b> (<span class="mono">BTID_LEVY/QRIS_PAYMENT</span>) atau outbox <span class="mono">EIP-191</span> &rarr; tampilkan kuitansi + <span class="mono">txHash</span> asli.
+            </div>
+          </div>
+        </div>
+
+        <div class="note-box t-amb" style="color:#92400E; font-size:7.5px;">
+          <b>Catatan Kejujuran Status (Zero Fake-Pass):</b> Modul ini adalah <b>purwarupa klien Qrypta di L1</b>. Skema bisnis settlement Rupiah/PJP &amp; penyelarasan kontrak/API pembayaran bersama tim <b>ezSign</b> belum difinalisasi di PA 1 &rarr; <b>Paket Utama PA2-1</b>.
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Progres PA 1 &mdash; Qrypta &times; ezSign Core (Ganendra Wishnu Wardhana / 2423600032)</span>
+      <span>Prinsip Zero Fake-Pass &bull; Desain Modular</span>
+    </div>
+  </div>
+</body>
+</html>
