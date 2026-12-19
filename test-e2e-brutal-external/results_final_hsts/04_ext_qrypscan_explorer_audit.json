@@ -1,0 +1,171 @@
+{
+  "suite": "FASE_2_04_EXT_QRYPSCAN_EXPLORER_AUDIT",
+  "startedAt": "2026-12-17T13:28:32.373Z",
+  "finishedAt": "2026-12-17T13:28:37.775Z",
+  "targets": {
+    "apiUrl": "https://api.nenorae.my.id",
+    "wsUrl": "wss://api.nenorae.my.id/api/v1/ws/handshake",
+    "graphqlUrl": "https://indexer.nenorae.my.id/graphql",
+    "explorerUrl": "https://explorer.nenorae.my.id",
+    "rpcUrl": "https://besu.nenorae.my.id"
+  },
+  "passed": 11,
+  "failed": 0,
+  "total": 11,
+  "overallStatus": "LULUS",
+  "metrics": {
+    "pageResults": [
+      {
+        "route": "/",
+        "status": 200,
+        "durationMs": 306.62,
+        "networkError": null
+      },
+      {
+        "route": "/audits",
+        "status": 200,
+        "durationMs": 105.08,
+        "networkError": null
+      },
+      {
+        "route": "/monitor",
+        "status": 200,
+        "durationMs": 108.41,
+        "networkError": null
+      },
+      {
+        "route": "/blocks",
+        "status": 200,
+        "durationMs": 314.29,
+        "networkError": null
+      },
+      {
+        "route": "/transactions",
+        "status": 200,
+        "durationMs": 210.45,
+        "networkError": null
+      },
+      {
+        "route": "/contracts",
+        "status": 200,
+        "durationMs": 403.01,
+        "networkError": null
+      }
+    ],
+    "chunkScan": {
+      "checkedChunks": 14,
+      "failedChunks": [],
+      "has100732817": [],
+      "hasActiveLocalEndpoints": [],
+      "informationalHelpStrings": [],
+      "embeddedPublicGraphqlUrls": [
+        "https://indexer.nenorae.my.id/graphql"
+      ]
+    },
+    "graphqlHeavyLatencyMs": {
+      "count": 12,
+      "min": 85.42,
+      "avg": 378.13,
+      "p50": 447.5,
+      "p95": 493.76,
+      "p99": 493.76,
+      "max": 496.44,
+      "jitterStdDevMs": 126.91
+    },
+    "systemHealth": {
+      "besu": {
+        "status": "UP",
+        "blockHeight": "3038",
+        "peerCount": 5,
+        "latencyMs": 15,
+        "error": null
+      },
+      "vault": {
+        "status": "UP",
+        "latencyMs": 8,
+        "error": null
+      },
+      "rabbitmq": {
+        "status": "UP",
+        "queueReady": 0,
+        "queueUnacked": 0,
+        "dlqCount": 0,
+        "error": null
+      },
+      "redis": {
+        "status": "UP",
+        "latencyMs": 8,
+        "error": null
+      },
+      "txWorker": {
+        "status": "UP",
+        "lastHeartbeat": "2026-12-17T13:28:36.802Z",
+        "error": null
+      },
+      "middleware": {
+        "status": "UP",
+        "latencyMs": 3,
+        "error": null
+      },
+      "syncLag": 0,
+      "syncStatus": "SYNCED"
+    }
+  },
+  "checks": [
+    {
+      "name": "Target EXTERNAL_EXPLORER_URL memakai HTTPS publik non-loopback",
+      "passed": true,
+      "detail": "https://explorer.nenorae.my.id"
+    },
+    {
+      "name": "Target EXTERNAL_GRAPHQL_URL memakai HTTPS publik non-loopback",
+      "passed": true,
+      "detail": "https://indexer.nenorae.my.id/graphql"
+    },
+    {
+      "name": "Seluruh halaman QrypScan Explorer (/, /audits, /monitor, /blocks, /transactions, /contracts) merespons HTTP 200 OK",
+      "passed": true,
+      "detail": "[{\"route\":\"/\",\"status\":200,\"err\":null},{\"route\":\"/audits\",\"status\":200,\"err\":null},{\"route\":\"/monitor\",\"status\":200,\"err\":null},{\"route\":\"/blocks\",\"status\":200,\"err\":null},{\"route\":\"/transactions\",\"status\":200,\"err\":null},{\"route\":\"/contracts\",\"status\":200,\"err\":null}]"
+    },
+    {
+      "name": "Seluruh bundle asset JS Next.js (_next/static/*.js) dapat diunduh 200 OK",
+      "passed": true,
+      "detail": "checked=14, failed=0"
+    },
+    {
+      "name": "0 kemunculan IP internal 100.73.28.17 pada HTML & seluruh JS bundle",
+      "passed": true,
+      "detail": "chunk100=0, htmlInternal=[]"
+    },
+    {
+      "name": "Bundle JS tidak menanam fallback localhost:4000/3000 aktif & memakai URL GraphQL HTTPS publik",
+      "passed": true,
+      "detail": "activeLocal=[], embeddedHttps=[\"https://indexer.nenorae.my.id/graphql\"], helpStrings=[]"
+    },
+    {
+      "name": "SSR halaman /blocks & /transactions menerima data non-kosong dari GraphQL",
+      "passed": true,
+      "detail": "SSR data valid"
+    },
+    {
+      "name": "Query berat GraphQL (latestAuditEvents(100) + transactionsPaginated(50) + blocksPaginated(20) x10 paralel) sukses 0 error",
+      "passed": true,
+      "detail": "audits=100, txs=3459, stats={\"totalAudits\":6722,\"confirmedAudits\":3361,\"totalUniqueUsers\":3347}"
+    },
+    {
+      "name": "Rute detail dinamis Explorer (/tx/:hash, /block/:num, /audit/:id) semua merespons HTTP 200 OK",
+      "passed": true,
+      "detail": "200,200,200"
+    },
+    {
+      "name": "Akurasi monitoring systemHealth: 6/6 layanan UP, syncStatus=SYNCED, syncLag<=2, & cocok dengan RPC eth_blockNumber",
+      "passed": true,
+      "detail": "besu=3038/rpc=3038, peers=5, syncLag=0, status=SYNCED, dlq=0, down=none"
+    },
+    {
+      "name": "Query pipelineSummary & pipelineMonitor mengembalikan metrik agregat valid",
+      "passed": true,
+      "detail": "{\"queued\":0,\"submitted\":0,\"confirmed\":17,\"failed\":0,\"stuck\":0,\"avgDurationMs\":1878670}"
+    }
+  ]
+}
