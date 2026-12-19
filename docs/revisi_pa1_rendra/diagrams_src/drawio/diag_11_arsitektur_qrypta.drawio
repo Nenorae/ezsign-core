@@ -1,0 +1,97 @@
+<mxfile>
+  <diagram id="CWNspJbVQwDSlp8eehA7" name="Page-1">
+    <mxGraphModel adaptiveColors="auto" dx="920" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="540" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title_11" value="Arsitektur Internal Empat Lapis Aplikasi Qrypta (Identitas Digital dan Pembayaran QR)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="16" y="10" width="848" height="32" as="geometry"/>
+    </mxCell>
+    <mxCell id="ly1" value="Lapis 1: Presentasi (Flutter / GoRouter)" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#FFFFFF;align=left;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="16" y="50" width="848" height="92" as="geometry"/>
+    </mxCell>
+    <mxCell id="l1_id" value="&lt;b&gt;UI Digital Identity &amp;amp; Privasi&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;PassportScan • BTID • DynQR • ConsentSheet • ScrPrivacy • ScrDriving&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="ly1">
+      <mxGeometry x="14" y="30" width="320" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="l1_pay" value="&lt;b&gt;UI Pembayaran QR [Purwarupa L1]&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Tourist Levy Screen • QRIS Scanner • Zero-PII PaymentConfirm&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="ly1">
+      <mxGeometry x="354" y="30" width="276" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="l1_aud" value="&lt;b&gt;UI Explorer &amp;amp; Status&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;AuditHistory • Assisted Verification Info&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="ly1">
+      <mxGeometry x="648" y="30" width="186" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="ly2" value="Lapis 2: State Management (Riverpod v3)" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#FFFFFF;align=left;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="16" y="164" width="848" height="94" as="geometry"/>
+    </mxCell>
+    <mxCell id="l2_id" value="&lt;b&gt;Identity, BTID &amp;amp; Consent Notifiers&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;State BTID, Sesi Consent, &amp;amp; Antrean Revoke&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="ly2">
+      <mxGeometry x="14" y="30" width="268" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="l2_pay" value="&lt;b&gt;PaymentController &amp;amp; Double-Tap Guard&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;[Purwarupa L1] • TxStateMachine&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="ly2">
+      <mxGeometry x="304" y="30" width="268" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="l2_err" value="&lt;b&gt;AppFailure Sealed Hierarchy&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Bedakan Network/5xx vs 4xx ServerRejected&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="ly2">
+      <mxGeometry x="594" y="30" width="240" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="ly3" value="Lapis 3: Domain &amp; Cryptographic Engines" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#FFFFFF;align=left;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="16" y="280" width="848" height="114" as="geometry"/>
+    </mxCell>
+    <mxCell id="l3_icao" value="&lt;b&gt;ICAO 9303 Passport Engine&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;MLKit MRZ (mod-10) • BAC 3DES • PACE-GM&lt;br&gt;LDS DG1/DG2/SOD • PassiveAuth • Liveness [Simulasi]&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.8;fontFamily=Helvetica;fontSize=8.3;fontColor=#111827;" vertex="1" parent="ly3">
+      <mxGeometry x="14" y="30" width="268" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="l3_web3" value="&lt;b&gt;Web3, Wallet &amp;amp; Sync Engine&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;BIP-39/44 • Sign EIP-712 &amp;amp; EIP-191 • WSS Handshake&lt;br&gt;Dio REST + Idempotency • OutboxWorker&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.8;fontFamily=Helvetica;fontSize=8.3;fontColor=#111827;" vertex="1" parent="ly3">
+      <mxGeometry x="304" y="30" width="268" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="l3_qris" value="&lt;b&gt;QRIS Isolate &amp;amp; TxRecovery [L1]&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;QrisParser CRC16-CCITT Eq (4.5)&lt;br&gt;WalletNonceManager • EIP-155 GoldToken&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8.3;fontColor=#111827;" vertex="1" parent="ly3">
+      <mxGeometry x="594" y="30" width="240" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="ly4" value="Lapis 4: Storage Kripto &amp; Hardware OS" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#FFFFFF;align=left;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="16" y="416" width="848" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="l4_hw" value="&lt;b&gt;Hardware &amp;amp; OS Security&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;CameraX • NFC IsoDep (7816-4)&lt;br&gt;local_auth Biometrik&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="ly4">
+      <mxGeometry x="14" y="30" width="234" height="68" as="geometry"/>
+    </mxCell>
+    <mxCell id="l4_ks" value="&lt;b&gt;Android Keystore / SecureStorage&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Simpan PrivKey ECDSA &amp;amp; Master AES Key&lt;br&gt;(Non-Exportable TEE)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="ly4">
+      <mxGeometry x="292" y="30" width="256" height="68" as="geometry"/>
+    </mxCell>
+    <mxCell id="l4_hive" value="&lt;b&gt;Hive CE + AES-256-GCM Vault&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;BTID • Foto LDS Terenkripsi&lt;br&gt;Outbox pending_sync • SIM Cache&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=9;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="ly4">
+      <mxGeometry x="594" y="26" width="240" height="76" as="geometry"/>
+    </mxCell>
+    <mxCell id="q1" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;exitX=0.82;exitY=1;exitDx=0;exitDy=0;entryX=0.92;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="l1_id" target="l2_id">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="292" y="162" /><mxPoint x="277" y="162" /></Array></mxGeometry></mxCell>
+    <mxCell id="q2" style="strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=5 4;endArrow=classic;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="l1_pay" target="l2_pay">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="508" y="162" /><mxPoint x="454" y="162" /></Array></mxGeometry></mxCell>
+    <mxCell id="q3" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="l1_aud" target="l2_err">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="757" y="162" /><mxPoint x="730" y="162" /></Array></mxGeometry></mxCell>
+    <mxCell id="q4" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.9;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="l2_id" target="l3_icao">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="q5" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;exitX=0.95;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="l2_id" target="l3_web3">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="285" y="278" /><mxPoint x="387" y="278" /></Array></mxGeometry></mxCell>
+    <mxCell id="q6" style="strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=5 4;endArrow=classic;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="l2_pay" target="l3_qris">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="521" y="271" /><mxPoint x="670" y="271" /></Array></mxGeometry></mxCell>
+    <mxCell id="q7" style="strokeColor=#111827;strokeWidth=1.1;endArrow=classic;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="l2_err" target="l3_web3">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="658" y="285" /><mxPoint x="521" y="285" /></Array></mxGeometry></mxCell>
+    <mxCell id="q8" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;exitX=0.88;exitY=1;exitDx=0;exitDy=0;entryX=0.92;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="l3_icao" target="l4_hw">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="266" y="414" /><mxPoint x="245" y="414" /></Array></mxGeometry></mxCell>
+    <mxCell id="q9" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;exitX=0.95;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="l3_icao" target="l4_hive">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="285" y="398" /><mxPoint x="658" y="398" /></Array></mxGeometry></mxCell>
+    <mxCell id="q10" style="strokeColor=#111827;strokeWidth=1.5;endArrow=classic;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="l3_web3" target="l4_ks">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="454" y="414" /><mxPoint x="436" y="414" /></Array></mxGeometry></mxCell>
+    <mxCell id="q11" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="l3_web3" target="l4_hive">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="548" y="422" /><mxPoint x="694" y="422" /></Array></mxGeometry></mxCell>
+    <mxCell id="q12" style="strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=5 4;endArrow=classic;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.82;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="l3_qris" target="l4_ks">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="670" y="408" /><mxPoint x="518" y="408" /></Array></mxGeometry></mxCell>
+  </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,88 @@
+<mxfile>
+  <diagram id="KTgVTXFRfhK3_4xMjs1F" name="Page-1">
+    <mxGraphModel adaptiveColors="auto" dx="920" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="540" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title_13" value="Konsensus Hyperledger Besu QBFT 6-Node dan Smart Contract EIP-1967" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="16" y="10" width="848" height="32" as="geometry"/>
+    </mxCell>
+    <mxCell id="z_besu" value="Jaringan Privat Hyperledger Besu v26.8.1 (ChainID 1337, GasPrice 0, Block Period 10 Detik)" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+      <mxGeometry x="16" y="52" width="848" height="222" as="geometry"/>
+    </mxCell>
+    <mxCell id="bn0" value="&lt;b&gt;besu-node0&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Validator • P2P :30303&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_besu">
+      <mxGeometry x="16" y="34" width="150" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="bn1" value="&lt;b&gt;besu-node1&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Validator • P2P :30304&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_besu">
+      <mxGeometry x="200" y="34" width="150" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="bn2" value="&lt;b&gt;besu-node2&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Validator • P2P :30305&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_besu">
+      <mxGeometry x="384" y="34" width="150" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="bn_mesh" value="&lt;b&gt;P2P QBFT Consensus Mesh (6 Validators)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_besu">
+      <mxGeometry x="16" y="102" width="518" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="bn5" value="&lt;b&gt;besu-node5 (RPC Hub)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;P2P :30308 • HTTP :8545 • WS :8546&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_besu">
+      <mxGeometry x="16" y="156" width="176" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="bn3" value="&lt;b&gt;besu-node3&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Validator • P2P :30306&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_besu">
+      <mxGeometry x="212" y="158" width="150" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="bn4" value="&lt;b&gt;besu-node4&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Validator • P2P :30307&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_besu">
+      <mxGeometry x="384" y="158" width="150" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="b_quorum" value="&lt;b&gt;Kuorum QBFT — Persamaan (4.6)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;• Validator Aktif: N = 6&lt;br&gt;• Toleransi Rusak: F = ⌊(N-1)/3⌋ = 1 node&lt;br&gt;• Kuorum Sah: Q_min = ⌈(2N+1)/3⌉ = 4 / 6&lt;br&gt;• Instant Finality (Zero Fork)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;align=left;spacingLeft=8;" vertex="1" parent="z_besu">
+      <mxGeometry x="588" y="34" width="244" height="170" as="geometry"/>
+    </mxCell>
+    <mxCell id="z_sc" value="Smart Contract EIP-1967 &amp; GoldToken L1" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#FFFFFF;align=center;" vertex="1" parent="1">
+      <mxGeometry x="16" y="298" width="848" height="230" as="geometry"/>
+    </mxCell>
+    <mxCell id="sc_proxy" value="&lt;b&gt;EzSignLoggingProxy&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Transparent Proxy (EIP-1967)&lt;br&gt;Upgrade Admin: Timelock 48j&lt;br&gt;Storage Slot Abadi&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_sc">
+      <mxGeometry x="16" y="54" width="180" height="106" as="geometry"/>
+    </mxCell>
+    <mxCell id="sc_logic" value="&lt;b&gt;EzSignLoggingLogicV1 (Logic Impl)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;• recordVerification(...) [onlyWorker]&lt;br&gt;• recordVerificationBatch(...)&lt;br&gt;• revokeAuditRecord(...) &amp;amp; batchRevoke...&lt;br&gt;• Dual EIP-712 Verify (SignatureValidator)&lt;br&gt;• NonceRegistry + AuditRecordLedger.sol&lt;br&gt;• Emit: LogSaved, AuditRecordCreated,&lt;br&gt;&amp;nbsp;&amp;nbsp;AuditRecordRevoked&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=8.3;fontColor=#111827;align=left;spacingLeft=8;" vertex="1" parent="z_sc">
+      <mxGeometry x="252" y="34" width="278" height="182" as="geometry"/>
+    </mxCell>
+    <mxCell id="sc_acl" value="&lt;b&gt;AccessControlManager.sol&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;• ADMIN_ROLE (Timelock 48j)&lt;br&gt;• WORKER_ROLE (10 Vault Relayers)&lt;br&gt;• GUARANTOR_ROLE (AbiEncoder)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.3;fontColor=#111827;align=left;spacingLeft=8;" vertex="1" parent="z_sc">
+      <mxGeometry x="562" y="34" width="270" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="sc_gold" value="&lt;b&gt;GoldToken.sol (ERC-20) [Purwarupa L1]&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Token IDRT Uji Pembayaran QR Qrypta&lt;br&gt;transfer() → Emit Event Transfer (Besu :8545)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8.3;fontColor=#111827;" vertex="1" parent="z_sc">
+      <mxGeometry x="562" y="136" width="270" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="bm0" style="strokeColor=#111827;strokeWidth=1;endArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.14;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z_besu" source="bn0" target="bn_mesh">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="91" y="90" /><mxPoint x="89" y="90" /></Array></mxGeometry></mxCell>
+    <mxCell id="bm1" style="strokeColor=#111827;strokeWidth=1;endArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z_besu" source="bn1" target="bn_mesh">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="bm2" style="strokeColor=#111827;strokeWidth=1;endArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.86;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z_besu" source="bn2" target="bn_mesh">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="459" y="90" /><mxPoint x="461" y="90" /></Array></mxGeometry></mxCell>
+    <mxCell id="bm5" style="strokeColor=#111827;strokeWidth=1.5;endArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.17;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z_besu" source="bn5" target="bn_mesh">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="bm3" style="strokeColor=#111827;strokeWidth=1;endArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.52;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z_besu" source="bn3" target="bn_mesh">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="287" y="145" /><mxPoint x="285" y="145" /></Array></mxGeometry></mxCell>
+    <mxCell id="bm4" style="strokeColor=#111827;strokeWidth=1;endArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.86;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z_besu" source="bn4" target="bn_mesh">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="459" y="145" /><mxPoint x="461" y="145" /></Array></mxGeometry></mxCell>
+    <mxCell id="bmq" value="Validasi" style="strokeColor=#111827;strokeWidth=1.2;dashed=1;dashPattern=4 3;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.48;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z_besu" source="bn_mesh" target="b_quorum">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="561" y="117" /><mxPoint x="561" y="116" /></Array></mxGeometry></mxCell>
+    <mxCell id="bs1" value="EVM Exec :8545" style="strokeColor=#111827;strokeWidth=1.5;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="bn5" target="sc_proxy">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="120" y="305" /><mxPoint x="122" y="305" /></Array></mxGeometry></mxCell>
+    <mxCell id="bs2" value="GoldToken L1 (:8545)" style="strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=5 4;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="bn5" target="sc_gold">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="164" y="301" /><mxPoint x="558" y="301" /><mxPoint x="558" y="474" /></Array></mxGeometry></mxCell>
+    <mxCell id="bs3" value="delegatecall" style="strokeColor=#111827;strokeWidth=1.5;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.45;entryDx=0;entryDy=0;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z_sc" source="sc_proxy" target="sc_logic">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="224" y="107" /><mxPoint x="224" y="116" /></Array></mxGeometry></mxCell>
+    <mxCell id="bs4" value="Cek Role" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z_sc" source="sc_logic" target="sc_acl">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="548" y="80" /><mxPoint x="548" y="76" /></Array></mxGeometry></mxCell>
+  </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>

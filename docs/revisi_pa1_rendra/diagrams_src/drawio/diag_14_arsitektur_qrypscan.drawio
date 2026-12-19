@@ -1,0 +1,70 @@
+<mxfile>
+  <diagram id="ICiMKG9XQzBc-y4NR9YL" name="Page-1">
+    <mxGraphModel adaptiveColors="auto" dx="920" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="520" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title_14" value="Arsitektur Pengindeksan Event dan Portal Audit QrypScan" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="16" y="10" width="848" height="32" as="geometry"/>
+    </mxCell>
+    <mxCell id="q_besu" value="&lt;b&gt;Hyperledger Besu Node 5&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;WebSocket :8546 Event Stream:&lt;br&gt;• LogSaved&lt;br&gt;• AuditRecordCreated&lt;br&gt;• AuditRecordRevoked&lt;br&gt;• BatchLogSaved&lt;br&gt;• Transfer (GoldToken L1)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;align=left;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="16" y="56" width="182" height="162" as="geometry"/>
+    </mxCell>
+    <mxCell id="q_idx" value="&lt;b&gt;QrypScan Indexer Service&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;• listener.js (WS Real-time)&lt;br&gt;• backfill.js (Sync Blok Hilang)&lt;br&gt;• Decode Topic &amp;amp; Args (Ethers)&lt;br&gt;• Reconcile Status On-Chain&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;align=left;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="234" y="56" width="184" height="162" as="geometry"/>
+    </mxCell>
+    <mxCell id="q_db" value="&lt;b&gt;TimescaleDB &amp;amp; PostgreSQL&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;• public.ezsign_audit_events&lt;br&gt;• public.blocks &amp;amp; transactions&lt;br&gt;&amp;nbsp;&amp;nbsp;(Hypertables Waktu Nyata)&lt;br&gt;• ezsign.audit_log_cache&lt;br&gt;&amp;nbsp;&amp;nbsp;(Status CONFIRMED)&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="454" y="52" width="198" height="170" as="geometry"/>
+    </mxCell>
+    <mxCell id="q_mon" value="&lt;b&gt;Node Monitor &amp;amp; Health API&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Heartbeat 6 Validator, Lag Blok &amp;amp; TPS&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="234" y="266" width="196" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="q_gql" value="&lt;b&gt;Apollo GraphQL API (:4000)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Query auditId, userHash, txHash&lt;br&gt;(indexer.nenorae.my.id)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="454" y="266" width="198" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="q_ui" value="&lt;b&gt;QrypScan Next.js UI (:3001)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;• /audits: Tabel Audit Zero-PII&lt;br&gt;• /audit/[id]: Bukti Kriptografis&lt;br&gt;• /audit/user/[userHash]&lt;br&gt;• /monitor: Panel 6-Node QBFT&lt;br&gt;&lt;br&gt;Domain Publik Cloudflare:&lt;br&gt;&lt;b&gt;explorer.nenorae.my.id&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;align=left;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="682" y="52" width="182" height="298" as="geometry"/>
+    </mxCell>
+    <mxCell id="z_aud" value="Aktor Pengakses Portal Audit Publik" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#F9FAFB;align=left;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="16" y="396" width="848" height="110" as="geometry"/>
+    </mxCell>
+    <mxCell id="ua_t" value="&lt;b&gt;Wisatawan (Qrypta / Web)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Cek Jejak BTID_ISSUED &amp;amp; REVOKE&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_aud">
+      <mxGeometry x="16" y="36" width="248" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="ua_m" value="&lt;b&gt;Merchant &amp;amp; Mitra&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Verifikasi Hash Receipt Consent&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_aud">
+      <mxGeometry x="300" y="36" width="248" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="ua_g" value="&lt;b&gt;Pemerintah, Imigrasi &amp;amp; Penguji&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Audit Kepatuhan, TPS &amp;amp; Kesehatan Node&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_aud">
+      <mxGeometry x="584" y="36" width="248" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="qe1" value="WS" style="strokeColor=#111827;strokeWidth=1.5;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="q_besu" target="q_idx">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="qe2" value="Insert" style="strokeColor=#111827;strokeWidth=1.5;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="q_idx" target="q_db">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="qe3" value="Read" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="q_db" target="q_gql">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="qe4" value="Poll RPC" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="q_besu" target="q_mon">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="107" y="308" /></Array></mxGeometry></mxCell>
+    <mxCell id="qe5" value="GQL" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.86;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="q_gql" target="q_ui">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="667" y="308" /><mxPoint x="667" y="308" /></Array></mxGeometry></mxCell>
+    <mxCell id="qe6" value="Metrics" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=0.35;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.68;entryDx=0;entryDy=0;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="q_mon" target="q_ui">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="303" y="246" /><mxPoint x="662" y="246" /><mxPoint x="662" y="255" /></Array></mxGeometry></mxCell>
+    <mxCell id="qe7" style="strokeColor=#111827;strokeWidth=1.1;endArrow=classic;exitX=0.9;exitY=0;exitDx=0;exitDy=0;entryX=0.35;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="ua_t" target="q_ui">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="255" y="377" /><mxPoint x="746" y="377" /></Array></mxGeometry></mxCell>
+    <mxCell id="qe8" style="strokeColor=#4B5563;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=classic;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.55;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="ua_m" target="q_ui">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="502" y="391" /><mxPoint x="782" y="391" /></Array></mxGeometry></mxCell>
+    <mxCell id="qe9" style="strokeColor=#4B5563;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=classic;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="ua_g" target="q_ui">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="724" y="405" /><mxPoint x="819" y="405" /></Array></mxGeometry></mxCell>
+  </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>

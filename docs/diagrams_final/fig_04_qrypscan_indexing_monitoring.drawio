@@ -1,0 +1,119 @@
+<mxfile>
+  <diagram id="GqWBJfXc5Ei71UFHB_zw" name="Page-1">
+    <mxGraphModel adaptiveColors="auto" dx="1760" dy="1060" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1760" pageHeight="1040" background="#FFFFFF">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <mxCell id="title" value="&lt;b&gt;Pengindeksan Blockchain, Explorer &amp; Monitoring Kesehatan 6 Komponen QrypScan (Level 2)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;font-weight:normal;&quot;&gt;Selaras SSOT Alur D • Domain Publik Seragam: *.nenorae.my.id • 6 Health Probe Paralel (monitor.service.js)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="40" y="18" width="1680" height="46" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="n_besu" value="&lt;b&gt;Hyperledger Besu Node&lt;/b&gt;&lt;br&gt;EVM QBFT • Chain ID 1337&lt;br&gt;besu.nenorae.my.id&lt;br&gt;HTTP :8545 • WS :8546&lt;br&gt;&lt;i&gt;[Probe 1: blockNumber, peerCount]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=10;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=1.6;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="40" y="180" width="250" height="114" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="grp_idx" value="Lapisan Pengindeksan QrypScan" style="swimlane;startSize=26;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fillColor=#ffe6cc;strokeColor=#d79b00;swimlaneFillColor=#fff8f0;rounded=1;arcSize=4;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="375" y="92" width="325" height="292" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_idx" value="&lt;b&gt;QrypScan Indexer&lt;/b&gt;&lt;br&gt;Realtime WS Listener (main.js → listener.js)&lt;br&gt;• Langganan event blok baru (:8546)&lt;br&gt;• Fetch getBlock(n, true) &amp; tx receipt&lt;br&gt;• Decode LogSaved, AuditRecord*, ERC-20/721,&lt;br&gt;&amp;nbsp;&amp;nbsp;proxy upgrade &amp; update status &lt;b&gt;CONFIRMED&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9.5;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1a1a1a;" vertex="1" parent="grp_idx">
+      <mxGeometry x="22" y="42" width="281" height="116" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_hidx" value="&lt;b&gt;QrypScan Historical Indexer&lt;/b&gt;&lt;br&gt;Batch Backfill CLI (&lt;b&gt;src/indexer.js&lt;/b&gt;)&lt;br&gt;• Argumen --from / --to via HTTP RPC (:8545)&lt;br&gt;• Isi ulang historis ke public.*" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9.5;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;align=left;spacingLeft=10;spacingRight=8;fontColor=#1a1a1a;" vertex="1" parent="grp_idx">
+      <mxGeometry x="22" y="182" width="281" height="90" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="n_db" value="&lt;b&gt;TimescaleDB (qrypscan_db)&lt;/b&gt;&lt;br&gt;PostgreSQL (:5432) • &lt;i&gt;[Probe 6: MAX(block_number)]&lt;/i&gt;&lt;br&gt;• &lt;b&gt;public.*&lt;/b&gt;: blocks, transactions, event_logs,&lt;br&gt;&amp;nbsp;&amp;nbsp;contracts, tokens, token_transfers, proxy_upgrades,&lt;br&gt;&amp;nbsp;&amp;nbsp;diamond_facets, beacon_proxies, ezsign_audit_events&lt;br&gt;• &lt;b&gt;ezsign.audit_log_cache&lt;/b&gt; (CONFIRMED, block_number)&lt;br&gt;• &lt;b&gt;verified_contracts&lt;/b&gt; &amp; contract_source_files" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fontFamily=Helvetica;fontSize=9.5;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.6;align=left;spacingLeft=14;spacingRight=8;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="355" y="454" width="365" height="156" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="n_qapi" value="&lt;b&gt;QrypScan GraphQL &amp; Verification API&lt;/b&gt;&lt;br&gt;HTTP (:4000) • indexer.nenorae.my.id • Entry: src/index.js&lt;br&gt;• &lt;b&gt;POST /graphql&lt;/b&gt; (Apollo): blok, tx, kontrak, token,&lt;br&gt;&amp;nbsp;&amp;nbsp;auditEvent*, auditCache*, auditStats&lt;br&gt;• Verifikasi: /api, /verify, /contract/verify, /images&lt;br&gt;• &lt;b&gt;Health Probe Paralel (monitor.service.js, cache 4s)&lt;/b&gt;:&lt;br&gt;&amp;nbsp;&amp;nbsp;systemHealth • pipelineMonitor • pipelineSummary&lt;br&gt;• Ambang STUCK hardcoded: 30s QUEUED / 60s SUBMITTED&lt;br&gt;• DB pool: DB_API_POOL_MAX = 20" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9.5;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.8;align=left;spacingLeft=12;spacingRight=8;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="815" y="218" width="375" height="178" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="n_explorer" value="&lt;b&gt;QrypScan Explorer Frontend&lt;/b&gt;&lt;br&gt;Next.js (:3001) • explorer.nenorae.my.id&lt;br&gt;• Halaman /, /audits (poll 5s), /audit/[id]&lt;br&gt;• /audit/user/[userHash], /monitor (poll 4s)&lt;br&gt;• Komponen &lt;b&gt;ContractInteractor&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;(baca/tulis ABI langsung via browser RPC)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=10;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.6;align=left;spacingLeft=10;spacingRight=8;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="1310" y="106" width="305" height="132" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="n_caddy" value="&lt;b&gt;Caddy Reverse Proxy&lt;/b&gt;&lt;br&gt;TLS Edge (*.nenorae.my.id)&lt;br&gt;explorer :3001 • indexer :4000 • besu :8545&lt;br&gt;&lt;font style=&quot;font-size:8.5px;&quot;&gt;Catatan: Caddyfile masih *.qrypta.id (§5 #12)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9.5;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="1310" y="302" width="305" height="86" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="n_qrypta" value="&lt;b&gt;Qrypta Mobile App&lt;/b&gt;&lt;br&gt;Query/Mutation tidak sinkron (§5 #1):&lt;br&gt;myAssets, discoverTokens, sendTransaction,&lt;br&gt;getTransactionsByAddress, getTransactionByHash" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9;fillColor=#dae8fc;strokeColor=#b85450;strokeWidth=1.3;dashed=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="1310" y="454" width="305" height="82" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="grp_probes" value="Target Health Probe Paralel Lainnya (Total 6 Komponen: [P1] Besu + [P6] TimescaleDB + [P2–P5] di Bawah)" style="swimlane;startSize=26;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;swimlaneFillColor=#fffdf5;rounded=1;arcSize=4;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="40" y="676" width="1150" height="148" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_vault" value="&lt;b&gt;HashiCorp Vault KMS&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Probe 2]&lt;/i&gt; GET /v1/sys/health&lt;br&gt;Status seal &amp; kesiapan KMS" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9.5;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.4;fontColor=#1a1a1a;" vertex="1" parent="grp_probes">
+      <mxGeometry x="26" y="46" width="248" height="78" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_rmq" value="&lt;b&gt;RabbitMQ Broker&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Probe 3]&lt;/i&gt; GET /api/queues&lt;br&gt;messages_ready, unacked &amp; DLQ" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9.5;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.4;fontColor=#1a1a1a;" vertex="1" parent="grp_probes">
+      <mxGeometry x="308" y="46" width="248" height="78" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_redis" value="&lt;b&gt;Redis State Store&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Probe 4]&lt;/i&gt; PING • GET worker:heartbeat&lt;br&gt;HGETALL ezsign:wallet_nonces" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9.5;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.4;fontColor=#1a1a1a;" vertex="1" parent="grp_probes">
+      <mxGeometry x="590" y="46" width="254" height="78" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_mw" value="&lt;b&gt;EzSign Middleware API&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Probe 5]&lt;/i&gt; GET /health&lt;br&gt;Status HTTP UP &amp; latensi API" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9.5;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.4;fontColor=#1a1a1a;" vertex="1" parent="grp_probes">
+      <mxGeometry x="878" y="46" width="246" height="78" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="n_notes" value="&lt;b&gt;Catatan Arsitektur &amp; Gap Kode (SSOT §5):&lt;/b&gt;&lt;br&gt;• Backfill historis menggunakan CLI aktual &lt;b&gt;src/indexer.js&lt;/b&gt; (--from/--to).&lt;br&gt;• Seluruh 6 health probe terintegrasi di dalam &lt;b&gt;QrypScan GraphQL &amp; Verification API&lt;/b&gt; (monitor.service.js).&lt;br&gt;• Entry point API aktual &lt;b&gt;src/index.js&lt;/b&gt; (package.json menunjuk src/server.js yang tidak ada, §5 #7).&lt;br&gt;• &lt;b&gt;proxyRecheckerJob.js&lt;/b&gt; memiliki import ESM rusak (§5 #8).&lt;br&gt;• Env probe (VAULT_ADDR, REDIS_URL, RABBITMQ_MGMT_URL, MIDDLEWARE_URL) tidak ada di&lt;br&gt;&amp;nbsp;&amp;nbsp;.env.example; memakai fallback hardcoded 127.0.0.1 / guest:guest (§5 #15)." style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9;fillColor=#f8f9fa;strokeColor=#888888;dashed=1;align=left;spacingLeft=10;spacingRight=8;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="1235" y="676" width="485" height="148" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="grp_legend" value="&lt;b&gt;Legenda:&lt;/b&gt;   ─── Aliran Indexing / Query / Proxy    ⇄ Read/Write DB    - - - Garis Putus-Putus: Health Probe Paralel / Mismatch    |    &lt;font color=&quot;#4a6fa5&quot;&gt;■ Clients &amp; Edge&lt;/font&gt;   &lt;font color=&quot;#5a8a43&quot;&gt;■ EzSign Backend&lt;/font&gt;   &lt;font color=&quot;#a68829&quot;&gt;■ Shared Infra&lt;/font&gt;   &lt;font color=&quot;#734c85&quot;&gt;■ Besu&lt;/font&gt;   &lt;font color=&quot;#b57c00&quot;&gt;■ QrypScan&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=10;fillColor=#f8f9fa;strokeColor=#cccccc;fontColor=#1a1a1a;align=center;" vertex="1" parent="1">
+      <mxGeometry x="40" y="866" width="1680" height="42" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e_besu_idx" value="WS :8546 block events" style="fontFamily=Helvetica;fontSize=9;labelBackgroundColor=#FFFFFF;strokeColor=#b57c00;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_besu" target="n_idx" parent="1">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="344" y="237" /><mxPoint x="344" y="192" /></Array></mxGeometry></mxCell>
+    <mxCell id="e_besu_hidx" value="HTTP :8545 backfill" style="fontFamily=Helvetica;fontSize=9;labelBackgroundColor=#FFFFFF;strokeColor=#b57c00;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_besu" target="n_hidx" parent="1">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="165" y="319" /></Array></mxGeometry></mxCell>
+    <mxCell id="e_idx_db" value="BEGIN/COMMIT + CONFIRMED" style="fontFamily=Helvetica;fontSize=9;labelBackgroundColor=#FFFFFF;strokeColor=#b57c00;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_idx" target="n_db" parent="1">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="694" y="192" /><mxPoint x="694" y="409" /><mxPoint x="538" y="409" /></Array></mxGeometry></mxCell>
+    <mxCell id="e_hidx_db" value="Write public.*" style="fontFamily=Helvetica;fontSize=9;labelBackgroundColor=#FFFFFF;strokeColor=#b57c00;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_hidx" target="n_db" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_qapi_db" value="[P6] Query &amp; verify write" style="fontFamily=Helvetica;fontSize=9;labelBackgroundColor=#FFFFFF;strokeColor=#b57c00;startArrow=classic;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_db" parent="1">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1003" y="532" /></Array></mxGeometry></mxCell>
+    <mxCell id="e_exp_qapi" value="POST /graphql (4s / 5s)" style="fontFamily=Helvetica;fontSize=9;labelBackgroundColor=#FFFFFF;strokeColor=#b57c00;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_explorer" target="n_qapi" parent="1">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1003" y="172" /></Array></mxGeometry></mxCell>
+    <mxCell id="e_exp_besu" value="ContractInteractor RPC" style="fontFamily=Helvetica;fontSize=9;labelBackgroundColor=#FFFFFF;strokeColor=#734c85;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_explorer" target="n_besu" parent="1">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="994" y="172" /><mxPoint x="994" y="118" /><mxPoint x="165" y="118" /></Array></mxGeometry></mxCell>
+    <mxCell id="e_caddy_exp" value="Proxy :3001" style="fontFamily=Helvetica;fontSize=9;labelBackgroundColor=#FFFFFF;strokeColor=#4a6fa5;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_caddy" target="n_explorer" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_caddy_qapi" value="Proxy :4000" style="fontFamily=Helvetica;fontSize=9;labelBackgroundColor=#FFFFFF;strokeColor=#4a6fa5;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_caddy" target="n_qapi" parent="1">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1250" y="345" /><mxPoint x="1250" y="307" /></Array></mxGeometry></mxCell>
+    <mxCell id="e_qrypta_qapi" value="GraphQL mismatch (§5 #1)" style="fontFamily=Helvetica;fontSize=9;labelBackgroundColor=#FFFFFF;strokeColor=#b85450;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qrypta" target="n_qapi" parent="1">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1003" y="495" /></Array></mxGeometry></mxCell>
+
+    <mxCell id="e_p1_besu" value="[P1] eth_blockNumber &amp; peers" style="fontFamily=Helvetica;fontSize=9;labelBackgroundColor=#FFFFFF;strokeColor=#b57c00;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_besu" parent="1">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="743" y="307" /><mxPoint x="743" y="380" /><mxPoint x="165" y="380" /></Array></mxGeometry></mxCell>
+    <mxCell id="e_p2_vault" value="[P2] /v1/sys/health" style="fontFamily=Helvetica;fontSize=9;labelBackgroundColor=#FFFFFF;strokeColor=#a68829;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_vault" parent="1">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1003" y="659" /><mxPoint x="190" y="659" /></Array></mxGeometry></mxCell>
+    <mxCell id="e_p3_rmq" value="[P3] /api/queues" style="fontFamily=Helvetica;fontSize=9;labelBackgroundColor=#FFFFFF;strokeColor=#5a8a43;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_rmq" parent="1">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1003" y="673" /><mxPoint x="472" y="673" /></Array></mxGeometry></mxCell>
+    <mxCell id="e_p4_redis" value="[P4] PING &amp; heartbeat" style="fontFamily=Helvetica;fontSize=9;labelBackgroundColor=#FFFFFF;strokeColor=#a68829;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_redis" parent="1">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="757" y="307" /></Array></mxGeometry></mxCell>
+    <mxCell id="e_p5_mw" value="[P5] GET /health" style="fontFamily=Helvetica;fontSize=9;labelBackgroundColor=#FFFFFF;strokeColor=#5a8a43;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_mw" parent="1">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1003" y="559" /><mxPoint x="1041" y="559" /></Array></mxGeometry></mxCell>
+  </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>

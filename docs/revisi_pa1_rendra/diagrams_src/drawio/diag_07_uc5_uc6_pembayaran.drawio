@@ -1,5 +1,109 @@
 <mxfile>
-  <diagram id="if9BeR9LqqIOZHoxApaa" name="Page-1">
-    <mxGraphModel adaptiveColors="auto"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="frame" value="UC-5 &amp; UC-6: Sequence Purwarupa Pembayaran Klien (Levy &amp; QRIS IDRT)" style="swimlane;startSize=30;rounded=0;fillColor=#F3F4F6;swimlaneFillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontStyle=1;fontColor=#111827;html=1;" vertex="1" parent="1"><mxGeometry x="20" y="20" width="840" height="488" as="geometry"/></mxCell><mxCell id="L1" value="&lt;b&gt;Qrypta UI &amp; Isolate&lt;/b&gt;&lt;br&gt;(PaymentController)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=38;rounded=0;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=9.5;fontColor=#111827;" vertex="1" parent="frame"><mxGeometry x="26" y="44" width="156" height="370" as="geometry"/></mxCell><mxCell id="L2" value="&lt;b&gt;Middleware ezSign&lt;/b&gt;&lt;br&gt;(Merchant &amp; Audit)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=38;rounded=0;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=9.5;fontColor=#111827;" vertex="1" parent="frame"><mxGeometry x="236" y="44" width="156" height="370" as="geometry"/></mxCell><mxCell id="L3" value="&lt;b&gt;Besu RPC&lt;/b&gt;&lt;br&gt;(GoldToken ERC-20)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=38;rounded=0;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.4;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=9.5;fontColor=#111827;" vertex="1" parent="frame"><mxGeometry x="446" y="44" width="164" height="370" as="geometry"/></mxCell><mxCell id="L4" value="&lt;b&gt;TxRecoveryService&lt;/b&gt;&lt;br&gt;(TxStateMachine)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=38;rounded=0;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=9.5;fontColor=#111827;" vertex="1" parent="frame"><mxGeometry x="664" y="44" width="148" height="370" as="geometry"/></mxCell><mxCell id="m1" value="1. Pilih Levy Rp150rb (UC-5) atau&lt;br&gt;Scan QRIS Isolate + CRC16 (UC-6)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;html=1;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.14;exitDx=0;exitDy=0;entryX=0.5;entryY=0.23;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L1" target="L1" parent="frame"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="184" y="96"/><mxPoint x="184" y="129"/></Array></mxGeometry></mxCell><mxCell id="m2" value="2. GET /merchants/resolve?nmid=... (UC-6)" style="endArrow=block;endFill=1;html=1;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.30;exitDx=0;exitDy=0;entryX=0.5;entryY=0.30;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L1" target="L2" parent="frame"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="m3" value="Alamat &amp; status merchant konsorsium" style="endArrow=open;endFill=0;dashed=1;dashPattern=6 4;html=1;strokeColor=#374151;strokeWidth=1.1;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.38;exitDx=0;exitDy=0;entryX=0.5;entryY=0.38;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L2" target="L1" parent="frame"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="m4" value="3. Double-tap guard + local_auth +&lt;br&gt;balanceOf &amp; WalletNonceManager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;html=1;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.43;exitDx=0;exitDy=0;entryX=0.5;entryY=0.52;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L1" target="L1" parent="frame"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="184" y="203"/><mxPoint x="184" y="236"/></Array></mxGeometry></mxCell><mxCell id="m5" value="4. Sign EIP-155 GoldToken.transfer(to, amt) [Purwarupa L1]" style="endArrow=block;endFill=1;dashed=1;dashPattern=6 4;html=1;strokeColor=#374151;strokeWidth=1.3;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.59;exitDx=0;exitDy=0;entryX=0.5;entryY=0.59;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L1" target="L3" parent="frame"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="m6" value="txHash (pending di mempool Besu)" style="endArrow=open;endFill=0;dashed=1;dashPattern=6 4;html=1;strokeColor=#374151;strokeWidth=1.1;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.67;exitDx=0;exitDy=0;entryX=0.5;entryY=0.67;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L3" target="L1" parent="frame"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="m7" value="5. eth_getTransactionReceipt(txHash)" style="endArrow=block;endFill=1;html=1;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.76;exitDx=0;exitDy=0;entryX=0.5;entryY=0.76;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L4" target="L3" parent="frame"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="m8" value="Receipt status 0x1 (CONFIRMED)" style="endArrow=open;endFill=0;dashed=1;dashPattern=6 4;html=1;strokeColor=#374151;strokeWidth=1.1;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.84;exitDx=0;exitDy=0;entryX=0.5;entryY=0.84;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L3" target="L4" parent="frame"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="m9" value="6. Log audit EIP-712 (BTID_LEVY / QRIS_PAYMENT)" style="endArrow=block;endFill=1;html=1;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.93;exitDx=0;exitDy=0;entryX=0.5;entryY=0.93;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L1" target="L2" parent="frame"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="formula" value="&lt;b&gt;Formula QRIS (§4.6):&lt;/b&gt; CRC16(M) = (M(x)·x¹⁶) mod (x¹⁶ + x¹² + x⁵ + 1), poly=0x1021, init=0xFFFF   |   &lt;i&gt;Catatan: Settlement final → PA2-1&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#374151;strokeWidth=1;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;align=center;verticalAlign=middle;" vertex="1" parent="frame"><mxGeometry x="16" y="422" width="808" height="22" as="geometry"/></mxCell><mxCell id="legend" value="Legenda:  ━━ Alur Tervalidasi L1   |   ┅┅ Balasan / Transaksi Purwarupa L1 (Menunggu Penyelerasan Settlement dengan Tim ezSign)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#D1D5DB;strokeWidth=1;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;align=center;verticalAlign=middle;" vertex="1" parent="frame"><mxGeometry x="16" y="450" width="808" height="22" as="geometry"/></mxCell></root></mxGraphModel>
+  <diagram id="lzwXljrLPwuTa1tCXlsS" name="Page-1">
+    <mxGraphModel adaptiveColors="auto" dx="920" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="540" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title_07" value="UC-PAY: Alur Pembayaran QR Klien Qrypta (Levy dan QRIS IDRT — Purwarupa L1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="16" y="10" width="848" height="32" as="geometry"/>
+    </mxCell>
+    <mxCell id="note_l1" value="&lt;b&gt;Batas Jujur PA 1 [Purwarupa L1]:&lt;/b&gt; Parsing QRIS, lookup merchant, &amp;amp; transfer token GoldToken berjalan di klien. Settlement rupiah nyata RKUD Bapenda/PJP dikerjakan pada PA2-1." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.1;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="16" y="48" width="848" height="26" as="geometry"/>
+    </mxCell>
+    <mxCell id="p1_top" value="&lt;b&gt;Qrypta UI, Isolate &amp;amp; Wallet&lt;/b&gt;&lt;br&gt;(QrisParser + NonceMgr)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=9;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="22" y="84" width="168" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="p2_top" value="&lt;b&gt;ezSign Gateway&lt;/b&gt;&lt;br&gt;(Resolve &amp;amp; Log EIP-712)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=9;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="242" y="84" width="160" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="p3_top" value="&lt;b&gt;Besu RPC (GoldToken)&lt;/b&gt;&lt;br&gt;&amp;amp; PJP Eksternal [PA2-1]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=9;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="454" y="84" width="176" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="p4_top" value="&lt;b&gt;Merchant POS / RKUD&lt;/b&gt;&lt;br&gt;[Sistem Eksternal]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=9;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="684" y="84" width="174" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="p1_bot" value="Qrypta App" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="56" y="498" width="100" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="p2_bot" value="ezSign Gateway" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="272" y="498" width="100" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="p3_bot" value="Besu / PJP [PA2]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8.5;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="488" y="498" width="108" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="p4_bot" value="Merchant / RKUD" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8.5;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="716" y="498" width="110" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="ll1" value="" style="edgeStyle=none;html=1;strokeColor=#9CA3AF;strokeWidth=1;dashed=1;dashPattern=4 4;endArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1" source="p1_top" target="p1_bot">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ll2" value="" style="edgeStyle=none;html=1;strokeColor=#9CA3AF;strokeWidth=1;dashed=1;dashPattern=4 4;endArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1" source="p2_top" target="p2_bot">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ll3" value="" style="edgeStyle=none;html=1;strokeColor=#9CA3AF;strokeWidth=1;dashed=1;dashPattern=4 4;endArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1" source="p3_top" target="p3_bot">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ll4" value="" style="edgeStyle=none;html=1;strokeColor=#9CA3AF;strokeWidth=1;dashed=1;dashPattern=4 4;endArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1" source="p4_top" target="p4_bot">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="b_crc" value="&lt;b&gt;1. Pilih Levy (Rp150rb) / Scan QRIS&lt;/b&gt;&lt;br&gt;Isolate Parse TLV &amp;amp; Eq (4.5): CRC16-CCITT (0x1021, 0xFFFF)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="22" y="138" width="214" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="a1_res" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="101" y="186" width="10" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="a2" value="" style="rounded=0;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;" vertex="1" parent="1">
+      <mxGeometry x="317" y="186" width="10" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="b_guard" value="&lt;b&gt;3. Proteksi Klien:&lt;/b&gt; Double-tap Guard +&lt;br&gt;local_auth Biometrik + WalletNonceManager" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="22" y="242" width="214" height="36" as="geometry"/>
+    </mxCell>
+    <mxCell id="alt_pjp" value="alt [Jalur Eksternal PA2-1 — Settlement Nyata Belum Aktif]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=8;spacingTop=3;fontFamily=Helvetica;fontSize=8;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="260" y="330" width="568" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="a1_pay" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="101" y="288" width="10" height="196" as="geometry"/>
+    </mxCell>
+    <mxCell id="a3" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;" vertex="1" parent="1">
+      <mxGeometry x="537" y="290" width="10" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="a3_pjp" value="" style="rounded=0;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1;" vertex="1" parent="1">
+      <mxGeometry x="537" y="350" width="10" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="a4_pjp" value="" style="rounded=0;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1;" vertex="1" parent="1">
+      <mxGeometry x="766" y="350" width="10" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="a3_rcpt" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;" vertex="1" parent="1">
+      <mxGeometry x="537" y="388" width="10" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="a2_log" value="" style="rounded=0;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;" vertex="1" parent="1">
+      <mxGeometry x="317" y="428" width="10" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="a4_conf" value="" style="rounded=0;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.2;" vertex="1" parent="1">
+      <mxGeometry x="766" y="458" width="10" height="26" as="geometry"/>
+    </mxCell>
+    <mxCell id="pm2" value="2. GET /api/v1/merchants/resolve?nmid=..." style="edgeStyle=none;html=1;strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.22;exitDx=0;exitDy=0;entryX=0;entryY=0.22;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="1" source="a1_res" target="a2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="pm2r" value="Wallet tujuan &amp;amp; label merchant" style="edgeStyle=none;html=1;strokeColor=#4B5563;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.78;exitDx=0;exitDy=0;entryX=1;entryY=0.78;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="1" source="a2" target="a1_res">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="pm4" value="4a. Sign EIP-155 GoldToken.transfer → eth_sendRawTx [L1]" style="edgeStyle=none;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.08;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="1" source="a1_pay" target="a3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="pm4b" value="4b. Settlement IDR &amp;amp; Treasury PJP" style="edgeStyle=none;html=1;strokeColor=#4B5563;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="1" source="a3_pjp" target="a4_pjp">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="pm5" value="5. TxRecoveryService poll eth_getTransactionReceipt (0x1)" style="edgeStyle=none;html=1;strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.58;exitDx=0;exitDy=0;entryX=0;entryY=0.45;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="1" source="a1_pay" target="a3_rcpt">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="pm6" value="6. Log Payment Audit (EIP-712, 0 PII)" style="edgeStyle=none;html=1;strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.77;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="1" source="a1_pay" target="a2_log">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="pm7" value="7. Tampilkan Payment Confirmation (Zero PII Paspor ke POS Merchant)" style="edgeStyle=none;html=1;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=5 4;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.93;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="1" source="a1_pay" target="a4_conf">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>
   </diagram>
 </mxfile>

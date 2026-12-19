@@ -1,0 +1,49 @@
+<mxfile>
+  <diagram id="6L3FPKrrJq7d8Z6C05vP" name="Page-1">
+    <mxGraphModel adaptiveColors="auto" dx="920" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="540" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title_15" value="Topologi Pengujian Berlapis Sistem (Unit, Integrasi, Chaos, dan Black-Box Eksternal)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="16" y="10" width="848" height="32" as="geometry"/>
+    </mxCell>
+    <mxCell id="t1_r" value="&lt;b&gt;Lapis 1: Runner Unit, Static &amp;amp; Kontrak&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;flutter test • dart analyze • reality_guard.sh&lt;br&gt;check_apk_release.sh • npx hardhat test&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="16" y="56" width="310" height="94" as="geometry"/>
+    </mxCell>
+    <mxCell id="t1_t" value="&lt;b&gt;Target L1: Kode Qrypta &amp;amp; Smart Contract&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;309/309 Unit/Widget (0 Error) • 13/13 Guard&lt;br&gt;7/7 APK Safety • 107/107 Solidity Contract Pass&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="494" y="56" width="370" height="94" as="geometry"/>
+    </mxCell>
+    <mxCell id="t2_r" value="&lt;b&gt;Lapis 2: Runner Integrasi, Chaos &amp;amp; DB&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Skrip Uji 01–05 • Load 1.000 Tx Campuran&lt;br&gt;Chaos Suite (Kill Node/RMQ) • DB Isolation&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="16" y="172" width="310" height="98" as="geometry"/>
+    </mxCell>
+    <mxCell id="t2_t" value="&lt;b&gt;Target L2: ezSign Core Stack (127.0.0.1)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;1.000/1.000 Mix Load (0 Nonce Drift) • GapResolver OK&lt;br&gt;13/13 Chaos Recovery • 6/6 Isolasi Skema Database&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="494" y="172" width="370" height="98" as="geometry"/>
+    </mxCell>
+    <mxCell id="t3_r" value="&lt;b&gt;Lapis 3: Runner Eksternal &amp;amp; Oracle Kripto&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Black-Box Security Suite (Internet Publik)&lt;br&gt;verify_web3_signature.js (Live Chain)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="16" y="292" width="310" height="98" as="geometry"/>
+    </mxCell>
+    <mxCell id="t3_t" value="&lt;b&gt;Target L3: Edge Cloudflare &amp;amp; Live Besu RPC&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;69/69 Black-Box Pass (*.nenorae.my.id)&lt;br&gt;9/9 Verifikasi Oracle Tx Live (#2294 &amp;amp; #2295)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="494" y="292" width="370" height="98" as="geometry"/>
+    </mxCell>
+    <mxCell id="t4_r" value="&lt;b&gt;Lapis 4 [Pending PA2-2]: Perangkat Fisik&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;HP Android NFC + e-Paspor RI Fisik (29 Skenario)&lt;br&gt;Uji Live Liveness Nyata &amp;amp; Settlement PJP&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="16" y="414" width="310" height="102" as="geometry"/>
+    </mxCell>
+    <mxCell id="t4_t" value="&lt;b&gt;Target PA 2: Qrypta Production + CSCA RI &amp;amp; PJP&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Drop-in Sertifikat CSCA RI Resmi (PA2-2)&lt;br&gt;Integrasi PJP Settlement, RKUD, &amp;amp; HSTS/IPv6 (PA2-1/4)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="494" y="414" width="370" height="102" as="geometry"/>
+    </mxCell>
+    <mxCell id="te1" value="Verifikasi L0 / L1" style="strokeColor=#111827;strokeWidth=1.5;endArrow=classic;fontFamily=Helvetica;fontSize=8;fontColor=#111827;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="t1_r" target="t1_t">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="te2" value="Traffic &amp;amp; Fault Injection" style="strokeColor=#111827;strokeWidth=1.5;endArrow=classic;fontFamily=Helvetica;fontSize=8;fontColor=#111827;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="t2_r" target="t2_t">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="te3" value="HTTPS Publik + Oracle" style="strokeColor=#111827;strokeWidth=1.5;endArrow=classic;fontFamily=Helvetica;fontSize=8;fontColor=#111827;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="t3_r" target="t3_t">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="te4" value="Target Uji Fisik PA 2" style="strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;endArrow=classic;fontFamily=Helvetica;fontSize=8;fontColor=#111827;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="t4_r" target="t4_t">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>

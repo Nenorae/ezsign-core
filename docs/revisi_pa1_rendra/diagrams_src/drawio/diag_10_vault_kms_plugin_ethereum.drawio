@@ -1,0 +1,85 @@
+<mxfile>
+  <diagram id="VrdW7gBw1oGJic4Ur_ZT" name="Page-1">
+    <mxGraphModel adaptiveColors="auto" dx="920" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="540" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title_10" value="Mekanisme Kerja HashiCorp Vault KMS dan Plugin vault-ethereum (signMode: local vs plugin)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="16" y="10" width="848" height="32" as="geometry"/>
+    </mxCell>
+    <mxCell id="z1_vault" value="Zona 1 — Siklus Hidup &amp; Penyimpanan Vault" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+      <mxGeometry x="16" y="52" width="256" height="476" as="geometry"/>
+    </mxCell>
+    <mxCell id="v_hcl" value="&lt;b&gt;vault-config.hcl (127.0.0.1:8200)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;storage &quot;file&quot; (vault-data/)&lt;br&gt;raw_storage_endpoint = true&lt;br&gt;plugin_directory = &quot;.../vault-plugins&quot;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z1_vault">
+      <mxGeometry x="12" y="34" width="232" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="v_ctl" value="&lt;b&gt;ezsign-ctl.sh &amp;amp; Shamir Unseal&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;vault operator init (threshold 1/1)&lt;br&gt;.vault-credentials.json → Auto Unseal&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z1_vault">
+      <mxGeometry x="12" y="130" width="232" height="68" as="geometry"/>
+    </mxCell>
+    <mxCell id="v_plug" value="&lt;b&gt;Plugin vault-ethereum v0.3.0&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;setup-vault.sh register SHA-256 &amp;amp; mount&lt;br&gt;ethereum/ → Generate eth-wallet-1..10&lt;br&gt;(BIP-39 Mnemonic + Index Derivasi)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z1_vault">
+      <mxGeometry x="12" y="224" width="232" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="v_disk" value="&lt;b&gt;vault-data/logical/{mountUuid}/&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;accounts/eth-wallet-{1..10}&lt;br&gt;Terenkripsi Master Key Vault&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z1_vault">
+      <mxGeometry x="12" y="346" width="232" height="110" as="geometry"/>
+    </mxCell>
+    <mxCell id="z2a_why" value="Zona 2A — Mengapa Bypass Endpoint /sign-tx Milik Plugin?" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+      <mxGeometry x="298" y="52" width="566" height="136" as="geometry"/>
+    </mxCell>
+    <mxCell id="why_bug" value="&lt;b&gt;signMode = &quot;plugin&quot; [Hanya Fallback]&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;POST /v1/ethereum/accounts/{n}/sign-tx&lt;br&gt;&lt;b&gt;Limitasi v0.3.0:&lt;/b&gt; Memaksa gas_limit = 21000&lt;br&gt;(gagal Intrinsic gas untuk recordVerification),&lt;br&gt;gas_price = 10, &amp;amp; tanpa chainId (EIP-155).&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z2a_why">
+      <mxGeometry x="12" y="32" width="252" height="92" as="geometry"/>
+    </mxCell>
+    <mxCell id="why_fix" value="&lt;b&gt;signMode = &quot;local&quot; [Aktif Default]&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Vault berperan sebagai Seed/Key Custodian.&lt;br&gt;TX-Worker menarik kunci via HTTPS lokal,&lt;br&gt;lalu menandatangani tx EIP-155 penuh di memori&lt;br&gt;dengan gasLimit=500000 &amp;amp; gasPrice=0.&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z2a_why">
+      <mxGeometry x="304" y="32" width="250" height="92" as="geometry"/>
+    </mxCell>
+    <mxCell id="z2b_res" value="Zona 2B — Resolusi Kunci 5-Lapis &amp; Signing EIP-155 (vault.js)" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+      <mxGeometry x="298" y="206" width="566" height="202" as="geometry"/>
+    </mxCell>
+    <mxCell id="res_layers" value="&lt;b&gt;1. _getPrivateKey(walletName) — 5 Lapis Resolusi:&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;(1) keyCache in-memory (cepat tanpa network call)&lt;br&gt;(2) Env WALLET_KEY_* (opsional; kosong di prod)&lt;br&gt;(3) GET /v1/ethereum/accounts/{n}/export (jika ada)&lt;br&gt;(4) GET /v1/ethereum/accounts/{n} (atribut plugin)&lt;br&gt;(5) GET /v1/sys/mounts (UUID) → GET /v1/sys/raw/&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;logical/{uuid}/accounts/{n} → mnemonic/idx →&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;HDNodeWallet.fromPhrase(&quot;m/44&apos;/60&apos;/0&apos;/0/idx&quot;)&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;align=left;spacingLeft=8;" vertex="1" parent="z2b_res">
+      <mxGeometry x="12" y="34" width="276" height="154" as="geometry"/>
+    </mxCell>
+    <mxCell id="res_sign" value="&lt;b&gt;2. signTransactionLocal() &amp;amp; RLP EIP-155:&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;ethers.Wallet(privKey).signTransaction({&lt;br&gt;&amp;nbsp;&amp;nbsp;type: 0, chainId: 1337 (EIP-155),&lt;br&gt;&amp;nbsp;&amp;nbsp;nonce: redisNonce, to: ProxyAddr,&lt;br&gt;&amp;nbsp;&amp;nbsp;gasLimit: 500000, gasPrice: 0,&lt;br&gt;&amp;nbsp;&amp;nbsp;data: calldata_recordVerification&lt;br&gt;})&lt;br&gt;→ Keluaran: &lt;b&gt;SIGNED_RAW_TX&lt;/b&gt; ke TX-Worker&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;align=left;spacingLeft=8;" vertex="1" parent="z2b_res">
+      <mxGeometry x="324" y="34" width="230" height="154" as="geometry"/>
+    </mxCell>
+    <mxCell id="z3_sep" value="Zona 3 — Pemisahan Tegas Kunci Kriptografis" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+      <mxGeometry x="298" y="426" width="566" height="102" as="geometry"/>
+    </mxCell>
+    <mxCell id="sep_guar" value="&lt;b&gt;GUARANTOR_PRIVATE_KEY (AbiEncoder)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Berada di Node.js AbiEncoder (bukan Vault plugin).&lt;br&gt;Sign EIP-712 guarantorSignature (Sponsor Policy).&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.3;fontColor=#111827;" vertex="1" parent="z3_sep">
+      <mxGeometry x="12" y="34" width="252" height="54" as="geometry"/>
+    </mxCell>
+    <mxCell id="sep_work" value="&lt;b&gt;10 Relayer Keys (eth-wallet-1..10 Vault)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Sign amplop EIP-155 TX Besu (msg.sender).&lt;br&gt;Harus memiliki WORKER_ROLE di AccessControl.&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.3;fontColor=#111827;" vertex="1" parent="z3_sep">
+      <mxGeometry x="304" y="34" width="250" height="54" as="geometry"/>
+    </mxCell>
+    <mxCell id="ve1" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z1_vault" source="v_hcl" target="v_ctl">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ve2" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z1_vault" source="v_ctl" target="v_plug">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ve3" value="Simpan" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z1_vault" source="v_plug" target="v_disk">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ve4" value="Bypass" style="strokeColor=#4B5563;strokeWidth=1.1;dashed=1;dashPattern=4 3;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z2a_why" source="why_bug" target="why_fix">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ve6" value="Seed" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.32;entryDx=0;entryDy=0;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="v_plug" target="res_layers">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="285" y="318" /><mxPoint x="285" y="289" /></Array></mxGeometry></mxCell>
+    <mxCell id="ve5" value="Raw Read" style="strokeColor=#111827;strokeWidth=1.5;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.45;exitDx=0;exitDy=0;entryX=0;entryY=0.72;entryDx=0;entryDy=0;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="v_disk" target="res_layers">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="285" y="448" /><mxPoint x="285" y="351" /></Array></mxGeometry></mxCell>
+    <mxCell id="ve7" value="privKey" style="strokeColor=#111827;strokeWidth=1.5;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z2b_res" source="res_layers" target="res_sign">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ve8" value="Aktifkan" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=0.72;exitY=1;exitDx=0;exitDy=0;entryX=0.72;entryY=0;entryDx=0;entryDy=0;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="why_fix" target="res_sign">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="782" y="208" /><mxPoint x="788" y="208" /></Array></mxGeometry></mxCell>
+    <mxCell id="ve9" value="WORKER_ROLE" style="strokeColor=#111827;strokeWidth=1.2;dashed=1;dashPattern=4 3;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=0.72;exitY=1;exitDx=0;exitDy=0;entryX=0.72;entryY=0;entryDx=0;entryDy=0;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="res_sign" target="sep_work">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="788" y="427" /><mxPoint x="782" y="427" /></Array></mxGeometry></mxCell>
+    <mxCell id="ve10" value="Dual Sig Input" style="strokeColor=#4B5563;strokeWidth=1.1;dashed=1;dashPattern=4 3;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=0.85;exitY=0;exitDx=0;exitDy=0;entryX=0.22;entryY=1;entryDx=0;entryDy=0;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="sep_guar" target="res_sign">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="524" y="427" /><mxPoint x="673" y="427" /></Array></mxGeometry></mxCell>
+  </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>

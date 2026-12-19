@@ -1,5 +1,115 @@
 <mxfile>
-  <diagram id="UBb0LHLBAX3ilo5A3n9u" name="Page-1">
-    <mxGraphModel adaptiveColors="auto"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="frame" value="UC-2: Sequence Selective Disclosure Consent ke Merchant" style="swimlane;startSize=30;rounded=0;fillColor=#F3F4F6;swimlaneFillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontStyle=1;fontColor=#111827;html=1;" vertex="1" parent="1"><mxGeometry x="20" y="20" width="840" height="476" as="geometry"/></mxCell><mxCell id="L1" value="&lt;b&gt;Qrypta&lt;/b&gt;&lt;br&gt;(Wisatawan)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=38;rounded=0;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=9.5;fontColor=#111827;" vertex="1" parent="frame"><mxGeometry x="26" y="44" width="150" height="378" as="geometry"/></mxCell><mxCell id="L2" value="&lt;b&gt;Terminal Merchant&lt;/b&gt;&lt;br&gt;(Hotel/Rental/eSIM)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=38;rounded=0;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=9.5;fontColor=#111827;" vertex="1" parent="frame"><mxGeometry x="232" y="44" width="156" height="378" as="geometry"/></mxCell><mxCell id="L3" value="&lt;b&gt;Middleware + Redis&lt;/b&gt;&lt;br&gt;(Fastify + WS Hub)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=38;rounded=0;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=9.5;fontColor=#111827;" vertex="1" parent="frame"><mxGeometry x="444" y="44" width="170" height="378" as="geometry"/></mxCell><mxCell id="L4" value="&lt;b&gt;Besu QBFT&lt;/b&gt;&lt;br&gt;(Audit Ledger)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=38;rounded=0;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.6;fontFamily=Helvetica;fontSize=9.5;fontColor=#111827;" vertex="1" parent="frame"><mxGeometry x="668" y="44" width="144" height="378" as="geometry"/></mxCell><mxCell id="m1" value="1. Dynamic QR 45s (EIP-191)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;html=1;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.14;exitDx=0;exitDy=0;entryX=0.5;entryY=0.22;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L1" target="L1" parent="frame"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="170" y="97"/><mxPoint x="170" y="127"/></Array></mxGeometry></mxCell><mxCell id="m2" value="2. Scan QR (sessionId, nonce, exp, sig)" style="endArrow=open;endFill=0;dashed=1;dashPattern=6 4;html=1;strokeColor=#374151;strokeWidth=1.1;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.29;exitDx=0;exitDy=0;entryX=0.5;entryY=0.29;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L1" target="L2" parent="frame"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="m3" value="3. POST /verification/requests" style="endArrow=block;endFill=1;html=1;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.37;exitDx=0;exitDy=0;entryX=0.5;entryY=0.37;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L2" target="L3" parent="frame"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="m4" value="4. Cek EIP-191 +&lt;br&gt;Redis SET NX" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;html=1;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.42;exitDx=0;exitDy=0;entryX=0.5;entryY=0.50;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L3" target="L3" parent="frame"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="600" y="203"/><mxPoint x="600" y="233"/></Array></mxGeometry></mxCell><mxCell id="m5" value="5. Push WS /ws/handshake (consent_request)" style="endArrow=open;endFill=0;dashed=1;dashPattern=6 4;html=1;strokeColor=#374151;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.57;exitDx=0;exitDy=0;entryX=0.5;entryY=0.57;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L3" target="L1" parent="frame"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="m6" value="6. Filter defaultPolicy (5 kat,&lt;br&gt;0 biometrik) + local_auth" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;html=1;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.63;exitDx=0;exitDy=0;entryX=0.5;entryY=0.72;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L1" target="L1" parent="frame"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="176" y="282"/><mxPoint x="176" y="316"/></Array></mxGeometry></mxCell><mxCell id="m7" value="7. Sign EIP-712 (BTID_CONSENT) &amp; POST /approve" style="endArrow=block;endFill=1;html=1;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.79;exitDx=0;exitDy=0;entryX=0.5;entryY=0.79;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L1" target="L3" parent="frame"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="m8" value="8a. Status APPROVED (atribut tersaring)" style="endArrow=open;endFill=0;dashed=1;dashPattern=6 4;html=1;strokeColor=#374151;strokeWidth=1.1;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.87;exitDx=0;exitDy=0;entryX=0.5;entryY=0.87;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L3" target="L2" parent="frame"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="m9" value="8b. Relayer → recordVerification()" style="endArrow=block;endFill=1;dashed=1;dashPattern=6 4;html=1;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;exitX=0.5;exitY=0.94;exitDx=0;exitDy=0;entryX=0.5;entryY=0.94;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="L3" target="L4" parent="frame"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="legend" value="Legenda:  ━━ Panggilan HTTP/Signing Sinkron   |   ┅┅ Scan Optik / Push WebSocket / Antrean Asinkron" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#D1D5DB;strokeWidth=1;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;align=center;verticalAlign=middle;" vertex="1" parent="frame"><mxGeometry x="16" y="438" width="808" height="24" as="geometry"/></mxCell></root></mxGraphModel>
+  <diagram id="pkZAxWqhRWilLIf5wjkj" name="Page-1">
+    <mxGraphModel adaptiveColors="auto" dx="920" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="560" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title_05" value="UC-2: Alur Selective Disclosure (Hotel Check-in PMS dan Sewa Kendaraan)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="16" y="10" width="848" height="32" as="geometry"/>
+    </mxCell>
+    <mxCell id="p1_t" value="&lt;b&gt;Qrypta (Wisatawan)&lt;/b&gt;&lt;br&gt;(Dynamic QR &amp;amp; Consent)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=9.2;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="24" y="52" width="156" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="p2_t" value="&lt;b&gt;Merchant App [Eksternal]&lt;/b&gt;&lt;br&gt;(Hotel PMS / Rental Desk)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=9.2;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="236" y="52" width="164" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="p3_t" value="&lt;b&gt;ezSign Gateway&lt;/b&gt;&lt;br&gt;(Policy Filter + WS)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=9.2;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="462" y="52" width="164" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="p4_t" value="&lt;b&gt;TX-Worker, Vault &amp;amp; Besu&lt;/b&gt;&lt;br&gt;(Audit Ledger)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=9.2;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="688" y="52" width="168" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="p1_b" value="Qrypta (Wisatawan)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="44" y="520" width="116" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="p2_b" value="Merchant App" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8.5;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="260" y="520" width="116" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="p3_b" value="ezSign Gateway" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="486" y="520" width="116" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="p4_b" value="TX-Worker &amp;amp; Besu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="714" y="520" width="116" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="l1" value="" style="edgeStyle=none;html=1;strokeColor=#9CA3AF;strokeWidth=1;dashed=1;dashPattern=4 4;endArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1" source="p1_t" target="p1_b">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="l2" value="" style="edgeStyle=none;html=1;strokeColor=#9CA3AF;strokeWidth=1;dashed=1;dashPattern=4 4;endArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1" source="p2_t" target="p2_b">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="l3" value="" style="edgeStyle=none;html=1;strokeColor=#9CA3AF;strokeWidth=1;dashed=1;dashPattern=4 4;endArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1" source="p3_t" target="p3_b">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="l4" value="" style="edgeStyle=none;html=1;strokeColor=#9CA3AF;strokeWidth=1;dashed=1;dashPattern=4 4;endArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1" source="p4_t" target="p4_b">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="b_qr" value="&lt;b&gt;1. Dynamic QR 45s&lt;/b&gt;&lt;br&gt;BTID + Sig EIP-191 + Salt" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.2;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="30" y="104" width="144" height="34" as="geometry"/>
+    </mxCell>
+    <mxCell id="b_pol" value="&lt;b&gt;4. Policy Engine &amp;amp; Anti-Replay&lt;/b&gt;&lt;br&gt;Cek EIP-191, Redis NX, &amp;amp; DEFAULT_POLICY" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.2;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="444" y="158" width="200" height="34" as="geometry"/>
+    </mxCell>
+    <mxCell id="alt_hotel" value="alt [Skenario Hotel Check-in: hotel_checkin]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.1;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontFamily=Helvetica;fontSize=8.3;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="260" y="346" width="326" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="alt_rental" value="alt [Skenario Sewa Kendaraan: vehicle_rental + Driving Credential]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.1;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontFamily=Helvetica;fontSize=8.3;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="44" y="422" width="334" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="s_m2" value="" style="rounded=0;fillColor=#F3F4F6;strokeColor=#4B5563;strokeWidth=1.2;" vertex="1" parent="1">
+      <mxGeometry x="313" y="112" width="10" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="s_e3" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;" vertex="1" parent="1">
+      <mxGeometry x="539" y="132" width="10" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="s_e5" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;" vertex="1" parent="1">
+      <mxGeometry x="539" y="200" width="10" height="126" as="geometry"/>
+    </mxCell>
+    <mxCell id="s_q5" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="97" y="202" width="10" height="122" as="geometry"/>
+    </mxCell>
+    <mxCell id="s_b8" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="767" y="294" width="10" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="sm1" value="2. Scan QR &amp;amp; Pilih Template" style="edgeStyle=none;html=1;strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.22;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="1" source="b_qr" target="s_m2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="sm2" value="3. POST /api/v1/verification/requests" style="edgeStyle=none;html=1;strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="1" source="s_m2" target="s_e3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="sm3" value="5. Push WS /ws/handshake&lt;br&gt;(consent_request: fields, ttl)" style="edgeStyle=none;html=1;strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.14;exitDx=0;exitDy=0;entryX=1;entryY=0.13;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="1" source="s_e5" target="s_q5">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="sm4" value="6. Approve (local_auth + EIP-712) →&lt;br&gt;POST /verification/requests/:id/respond" style="edgeStyle=none;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="1" source="s_q5" target="s_e5">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="sm5" value="7. POST /api/v1/verify-identity&lt;br&gt;(BTID_CONSENT + Dual Sig Eq 4.4)" style="edgeStyle=none;html=1;strokeColor=#111827;strokeWidth=1.5;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.84;exitDx=0;exitDy=0;entryX=0;entryY=0.84;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="1" source="s_q5" target="s_e5">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="sm6" value="8. Relayer Vault →&lt;br&gt;recordVerification()" style="edgeStyle=none;html=1;strokeColor=#111827;strokeWidth=1.5;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="1" source="s_e5" target="s_b8">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ah_q" value="" style="rounded=0;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1;" vertex="1" parent="1">
+      <mxGeometry x="313" y="370" width="10" height="32" as="geometry"/>
+    </mxCell>
+    <mxCell id="ah_e" value="" style="rounded=0;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1;" vertex="1" parent="1">
+      <mxGeometry x="539" y="370" width="10" height="32" as="geometry"/>
+    </mxCell>
+    <mxCell id="sm7a" value="9a. Atribut Terverifikasi → Room 508 →&lt;br&gt;Ekspor JSON PMS (&quot;biometrics&quot;: null)" style="edgeStyle=none;html=1;strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="1" source="ah_e" target="ah_q">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ar_q" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;" vertex="1" parent="1">
+      <mxGeometry x="97" y="446" width="10" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="ar_m" value="" style="rounded=0;fillColor=#F9FAFB;strokeColor=#4B5563;strokeWidth=1.2;" vertex="1" parent="1">
+      <mxGeometry x="313" y="446" width="10" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="sm7b1" value="9b. SIM belum verified? Ask Driving Credential" style="edgeStyle=none;html=1;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=5 4;endArrow=classic;fontFamily=Helvetica;fontSize=7.6;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.2;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;labelPlacement=auto;" edge="1" parent="1" source="ar_m" target="ar_q">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="sm7b2" value="10b. ScrDriving (SIM/IDP) → Approve (RNT-...)" style="edgeStyle=none;html=1;strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.6;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;labelPlacement=auto;" edge="1" parent="1" source="ar_q" target="ar_m">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>
   </diagram>
 </mxfile>
