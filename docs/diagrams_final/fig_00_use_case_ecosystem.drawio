@@ -1,0 +1,189 @@
+<mxfile>
+  <diagram id="qBHltTVgc5pWTXyEXjKC" name="Page-1">
+    <mxGraphModel dx="1520" dy="1072" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="1072" background="#FFFFFF">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <mxCell id="title" value="Use Case Diagram Ekosistem Bali Tourist ID (Whole System)" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=16;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="40" y="14" width="1440" height="34" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="sys_boundary" value="Ekosistem Bali Tourist ID (Qrypta × EzSign × QrypScan)" style="swimlane;startSize=36;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;fontStyle=1;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=2;fontColor=#1a1a1a;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="240" y="64" width="1010" height="930" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="uc_epassport" value="Pembacaan e-Paspor&lt;br&gt;OCR &amp;amp; NFC" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;dashed=0;strokeWidth=1.5;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#1a1a1a;" vertex="1" parent="sys_boundary">
+      <mxGeometry x="40" y="60" width="260" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc_btid" value="Penerbitan Bali&lt;br&gt;Tourist ID" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;dashed=0;strokeWidth=1.5;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#1a1a1a;" vertex="1" parent="sys_boundary">
+      <mxGeometry x="40" y="144" width="260" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc_levy" value="Pembayaran Levy&lt;br&gt;dan QRIS IDRT" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;dashed=0;strokeWidth=1.5;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#1a1a1a;" vertex="1" parent="sys_boundary">
+      <mxGeometry x="40" y="228" width="260" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc_consent" value="Persetujuan Consent&lt;br&gt;QR Dinamis" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;dashed=0;strokeWidth=1.5;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#1a1a1a;" vertex="1" parent="sys_boundary">
+      <mxGeometry x="40" y="312" width="260" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc_tourist_ext" value="Layanan Wisata,&lt;br&gt;SIM, Darurat" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=0;dashed=1;strokeWidth=1.5;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#666666;" vertex="1" parent="sys_boundary">
+      <mxGeometry x="40" y="396" width="260" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc_m_verify" value="Verifikasi QR Wisatawan&lt;br&gt;oleh Merchant" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;dashed=0;strokeWidth=1.5;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#1a1a1a;" vertex="1" parent="sys_boundary">
+      <mxGeometry x="40" y="490" width="260" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc_m_policy" value="Kebijakan Akses&lt;br&gt;Selektif Merchant" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=0;dashed=1;strokeWidth=1.5;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#666666;" vertex="1" parent="sys_boundary">
+      <mxGeometry x="40" y="574" width="260" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc_explorer" value="Pemantauan Audit dan&lt;br&gt;Pipeline Explorer" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;dashed=0;strokeWidth=1.5;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#1a1a1a;" vertex="1" parent="sys_boundary">
+      <mxGeometry x="40" y="668" width="260" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc_gov_dash" value="Dasbor Rekonsiliasi&lt;br&gt;dan Portal Pemda" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=0;dashed=1;strokeWidth=1.5;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#666666;" vertex="1" parent="sys_boundary">
+      <mxGeometry x="40" y="760" width="260" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc_gov_exc" value="Penanganan Exception&lt;br&gt;dan Sengketa Levy" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=0;dashed=1;strokeWidth=1.5;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#666666;" vertex="1" parent="sys_boundary">
+      <mxGeometry x="40" y="844" width="260" height="58" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="uc_audit_onchain" value="Pencatatan Audit&lt;br&gt;On-Chain Asinkron" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;dashed=0;strokeWidth=1.5;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#1a1a1a;" vertex="1" parent="sys_boundary">
+      <mxGeometry x="400" y="223" width="245" height="68" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="uc_uuid" value="Verifikasi Identitas&lt;br&gt;UUID Web2" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=0;dashed=1;strokeWidth=1.5;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#1a1a1a;" vertex="1" parent="sys_boundary">
+      <mxGeometry x="720" y="100" width="250" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc_evoa" value="Lookup Data&lt;br&gt;Imigrasi e-VOA" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=0;dashed=1;strokeWidth=1.5;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#1a1a1a;" vertex="1" parent="sys_boundary">
+      <mxGeometry x="720" y="220" width="250" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc_csca" value="Validasi CSCA/PKD&lt;br&gt;Resmi" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=0;dashed=1;strokeWidth=1.5;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#1a1a1a;" vertex="1" parent="sys_boundary">
+      <mxGeometry x="720" y="306" width="250" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc_qris_fiat" value="Settlement Pembayaran&lt;br&gt;QRIS Fiat" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=0;dashed=1;strokeWidth=1.5;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#1a1a1a;" vertex="1" parent="sys_boundary">
+      <mxGeometry x="720" y="416" width="250" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc_push" value="Pengiriman Push&lt;br&gt;Notification Perangkat" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=0;dashed=1;strokeWidth=1.5;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#1a1a1a;" vertex="1" parent="sys_boundary">
+      <mxGeometry x="720" y="562" width="250" height="58" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="inc_btid" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;endSize=10;dashed=1;dashPattern=6 4;strokeColor=#1a1a1a;strokeWidth=1.3;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;labelPlacement=auto;" edge="1" source="uc_btid" target="uc_audit_onchain" parent="sys_boundary">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="inc_levy" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;endSize=10;dashed=1;dashPattern=6 4;strokeColor=#1a1a1a;strokeWidth=1.3;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;labelPlacement=auto;" edge="1" source="uc_levy" target="uc_audit_onchain" parent="sys_boundary">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="inc_consent" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;endSize=10;dashed=1;dashPattern=6 4;strokeColor=#1a1a1a;strokeWidth=1.3;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;labelPlacement=auto;" edge="1" source="uc_consent" target="uc_audit_onchain" parent="sys_boundary">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="act_wisatawan" value="Wisatawan" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1a1a1a;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#1a1a1a;labelPerimeter=1;" vertex="1" parent="1">
+      <mxGeometry x="80" y="281" width="50" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="act_merchant" value="Mitra Usaha&lt;br&gt;(Merchant)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1a1a1a;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#1a1a1a;labelPerimeter=1;" vertex="1" parent="1">
+      <mxGeometry x="80" y="576" width="50" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="act_auditor" value="Auditor /&lt;br&gt;Operator Sistem" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1a1a1a;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#1a1a1a;labelPerimeter=1;" vertex="1" parent="1">
+      <mxGeometry x="80" y="712" width="50" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="act_pemda" value="Pemerintah&lt;br&gt;(Bapenda/Dispar)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1a1a1a;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#1a1a1a;labelPerimeter=1;" vertex="1" parent="1">
+      <mxGeometry x="80" y="855" width="50" height="80" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="act_ezsign" value="Pihak Eksternal /&lt;br&gt;eZsign" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1a1a1a;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#1a1a1a;labelPerimeter=1;" vertex="1" parent="1">
+      <mxGeometry x="1370" y="153" width="50" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="act_imigrasi" value="Imigrasi&lt;br&gt;(e-VOA &amp;amp; PKD)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1a1a1a;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#1a1a1a;labelPerimeter=1;" vertex="1" parent="1">
+      <mxGeometry x="1370" y="316" width="50" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="act_bank" value="Perbankan /&lt;br&gt;Switching QRIS" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1a1a1a;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#1a1a1a;labelPerimeter=1;" vertex="1" parent="1">
+      <mxGeometry x="1370" y="469" width="50" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="act_push" value="Layanan Push&lt;br&gt;Notification" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1a1a1a;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#1a1a1a;labelPerimeter=1;" vertex="1" parent="1">
+      <mxGeometry x="1370" y="615" width="50" height="80" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e_w_1" style="endArrow=none;html=1;strokeColor=#1a1a1a;strokeWidth=1.2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="act_wisatawan" target="uc_epassport" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_w_2" style="endArrow=none;html=1;strokeColor=#1a1a1a;strokeWidth=1.2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="act_wisatawan" target="uc_btid" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_w_3" style="endArrow=none;html=1;strokeColor=#1a1a1a;strokeWidth=1.2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="act_wisatawan" target="uc_levy" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_w_4" style="endArrow=none;html=1;strokeColor=#1a1a1a;strokeWidth=1.2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="act_wisatawan" target="uc_consent" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_w_5" style="endArrow=none;html=1;strokeColor=#999999;strokeWidth=1.2;dashed=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="act_wisatawan" target="uc_tourist_ext" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e_m_1" style="endArrow=none;html=1;strokeColor=#1a1a1a;strokeWidth=1.2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="act_merchant" target="uc_m_verify" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_m_2" style="endArrow=none;html=1;strokeColor=#999999;strokeWidth=1.2;dashed=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="act_merchant" target="uc_m_policy" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e_a_1" style="endArrow=none;html=1;strokeColor=#1a1a1a;strokeWidth=1.2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="act_auditor" target="uc_explorer" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e_p_1" style="endArrow=none;html=1;strokeColor=#999999;strokeWidth=1.2;dashed=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="act_pemda" target="uc_gov_dash" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_p_2" style="endArrow=none;html=1;strokeColor=#999999;strokeWidth=1.2;dashed=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="act_pemda" target="uc_gov_exc" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e_r_1" style="endArrow=none;html=1;strokeColor=#b59835;strokeWidth=1.2;dashed=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_uuid" target="act_ezsign" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_r_2" style="endArrow=none;html=1;strokeColor=#b59835;strokeWidth=1.2;dashed=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_evoa" target="act_imigrasi" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_r_3" style="endArrow=none;html=1;strokeColor=#b59835;strokeWidth=1.2;dashed=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_csca" target="act_imigrasi" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_r_4" style="endArrow=none;html=1;strokeColor=#b59835;strokeWidth=1.2;dashed=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_qris_fiat" target="act_bank" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_r_5" style="endArrow=none;html=1;strokeColor=#b59835;strokeWidth=1.2;dashed=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_push" target="act_push" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="leg_sw_impl" value="" style="ellipse;whiteSpace=wrap;html=1;dashed=0;strokeWidth=1.5;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+      <mxGeometry x="200" y="1020" width="32" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="leg_tx_impl" value="&lt;b&gt;IMPLEMENTED&lt;/b&gt; (Ruang Lingkup TA)" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="238" y="1015" width="225" height="30" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="leg_sw_mitra" value="" style="ellipse;whiteSpace=wrap;html=1;dashed=1;strokeWidth=1.5;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="485" y="1020" width="32" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="leg_tx_mitra" value="&lt;b&gt;MITRA&lt;/b&gt; (Domain Eksternal)" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="523" y="1015" width="185" height="30" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="leg_sw_road" value="" style="ellipse;whiteSpace=wrap;html=1;dashed=1;strokeWidth=1.5;fillColor=#f5f5f5;strokeColor=#999999;" vertex="1" parent="1">
+      <mxGeometry x="730" y="1020" width="32" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="leg_tx_road" value="&lt;b&gt;ROADMAP&lt;/b&gt; (Pengembangan Lanjutan)" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11;fontColor=#666666;" vertex="1" parent="1">
+      <mxGeometry x="768" y="1015" width="235" height="30" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="leg_ln_start" value="" style="text;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="1025" y="1030" width="1" height="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="leg_ln_end" value="" style="text;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="1095" y="1030" width="1" height="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="leg_ln_inc" value="" style="endArrow=open;endSize=8;dashed=1;dashPattern=6 4;strokeColor=#1a1a1a;strokeWidth=1.3;html=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="leg_ln_start" target="leg_ln_end" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="leg_tx_inc" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt; Relasi Audit On-Chain" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="1105" y="1015" width="220" height="30" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>
