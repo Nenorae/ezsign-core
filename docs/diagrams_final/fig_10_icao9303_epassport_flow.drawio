@@ -1,0 +1,70 @@
+<mxfile>
+  <diagram id="JmUIPQrAohiENMtybrUr" name="Page-1">
+    <mxGraphModel adaptiveColors="auto" dx="1180" dy="556" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="556" background="#FFFFFF">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title" value="Alur Pembacaan e-Paspor ICAO 9303 — Qrypta Mobile App (Non-QR)" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="40" y="16" width="1100" height="34" as="geometry"/>
+    </mxCell>
+    <mxCell id="grp_app" value="Qrypta Mobile App" style="swimlane;startSize=28;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;swimlaneFillColor=#f7faff;rounded=1;arcSize=4;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="40" y="64" width="1100" height="462" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_mrz" value="&lt;b&gt;1. OCR MRZ TD3&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Modul OCR MRZ&lt;br&gt;Check digit (7, 3, 1)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="grp_app">
+      <mxGeometry x="34" y="72" width="190" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_nfc" value="&lt;b&gt;2. Tap NFC IsoDep&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;APDU ISO 7816-4&lt;br&gt;Protokol Non-QR&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="grp_app">
+      <mxGeometry x="290" y="72" width="190" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_bac" value="&lt;b&gt;3A. BAC (3DES)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;K_seed = SHA-1(MRZ)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="grp_app">
+      <mxGeometry x="560" y="44" width="200" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_pace" value="&lt;b&gt;3B. PACE-GM&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;ECDH P-256 (CAN/MRZ)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="grp_app">
+      <mxGeometry x="560" y="130" width="200" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_lds" value="&lt;b&gt;4. Baca LDS Chip&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;DG1, DG2, SOD&lt;br&gt;AES-256-GCM lokal&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="grp_app">
+      <mxGeometry x="840" y="72" width="210" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_pa" value="&lt;b&gt;5. Passive Auth&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;CSCA &amp;rarr; DSC &amp;rarr; LDS&lt;br&gt;Digest DG vs SOD&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="grp_app">
+      <mxGeometry x="840" y="250" width="210" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="d_valid" value="&lt;b&gt;Valid &amp;amp;&lt;br&gt;Aktif?&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fillColor=#ffffff;strokeColor=#6c8ebf;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="grp_app">
+      <mxGeometry x="600" y="242" width="120" height="88" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_live" value="&lt;b&gt;6. Liveness Wajah&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;LIVENESS_MODE=&quot;simulated&quot;&lt;br&gt;Lanjut fig_06a (BTID)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1;dashed=1;fontColor=#1a1a1a;" vertex="1" parent="grp_app">
+      <mxGeometry x="290" y="250" width="230" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_err" value="&lt;b&gt;Stop: Error Lokal&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Validasi chip gagal&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1;dashed=1;fontColor=#1a1a1a;" vertex="1" parent="grp_app">
+      <mxGeometry x="560" y="380" width="200" height="56" as="geometry"/>
+    </mxCell>
+    <mxCell id="e1" value="MRZ Key" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6c8ebf;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="grp_app" source="n_mrz" target="n_nfc">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e2" value="BAC OK" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6c8ebf;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelPlacement=auto;" edge="1" parent="grp_app" source="n_nfc" target="n_bac">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="520" y="97.2" /><mxPoint x="520" y="73" /></Array></mxGeometry></mxCell>
+    <mxCell id="e3" value="SW=6982" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6c8ebf;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelPlacement=auto;" edge="1" parent="grp_app" source="n_nfc" target="n_pace">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="520" y="118.8" /><mxPoint x="520" y="159" /></Array></mxGeometry></mxCell>
+    <mxCell id="e4" value="K_enc/mac" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6c8ebf;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;labelPlacement=auto;" edge="1" parent="grp_app" source="n_bac" target="n_lds">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="800" y="73" /><mxPoint x="800" y="97.2" /></Array></mxGeometry></mxCell>
+    <mxCell id="e5" value="K_enc/mac" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6c8ebf;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.65;entryDx=0;entryDy=0;labelPlacement=auto;" edge="1" parent="grp_app" source="n_pace" target="n_lds">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="800" y="159" /><mxPoint x="800" y="118.8" /></Array></mxGeometry></mxCell>
+    <mxCell id="e6" value="DG + SOD" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6c8ebf;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelPlacement=auto;" edge="1" parent="grp_app" source="n_lds" target="n_pa">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e7" value="Hasil Cek" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6c8ebf;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="grp_app" source="n_pa" target="d_valid">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e8" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="grp_app" source="d_valid" target="n_live">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e9" value="Gagal" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d79b00;strokeWidth=1.2;dashed=1;endArrow=classic;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelPlacement=auto;" edge="1" parent="grp_app" source="d_valid" target="n_err">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>
