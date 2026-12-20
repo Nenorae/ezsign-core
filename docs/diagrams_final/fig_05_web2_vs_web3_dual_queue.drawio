@@ -1,0 +1,77 @@
+<mxfile>
+  <diagram id="z0k6lBrT8-qYvK5-51Vj" name="Page-1"><mxGraphModel adaptiveColors="auto" dx="1440" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="620" background="#FFFFFF">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title" value="Alur Dual-Queue Klien Web2 vs Web3 (*.nenorae.my.id)" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="40" y="18" width="1360" height="34" as="geometry"/>
+    </mxCell>
+    <mxCell id="lbl_web2" value="JALUR WEB2 (client_type: &quot;web2&quot;)" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#4f7942;" vertex="1" parent="1">
+      <mxGeometry x="40" y="64" width="240" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="lbl_web3" value="JALUR WEB3 (client_type: &quot;web3&quot;)" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#3d6098;" vertex="1" parent="1">
+      <mxGeometry x="40" y="426" width="240" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_web2_client" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;Klien Web2&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;client_type: &quot;web2&quot;&lt;br&gt;Tanpa signature ECDSA&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="40" y="96" width="210" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_ext_web2" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;External Web2 Identity API&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;GET /users/:uuid/verify&lt;br&gt;MOCK_EZSIGN_API=true&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="340" y="96" width="240" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_mw" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;EzSign Middleware API&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;api.nenorae.my.id (:3000)&lt;br&gt;HMAC userHash • QUEUED&lt;br&gt;Idempotency-Key lock&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="340" y="256" width="240" height="96" as="geometry"/>
+    </mxCell>
+    <mxCell id="c_rmq" value="&lt;b&gt;RabbitMQ Broker&lt;/b&gt;" style="swimlane;startSize=28;rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f4faf3;strokeColor=#82b366;strokeWidth=1;fontColor=#1a1a1a;swimlaneFillColor=#f4faf3;" vertex="1" parent="1">
+      <mxGeometry x="710" y="96" width="330" height="292" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_q_web2" value="&lt;b&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;web2_pending_signature_queue&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Durable FIFO Queue&lt;br&gt;Payload: simulatedSignature&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="c_rmq">
+      <mxGeometry x="25" y="54" width="280" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_q_web3" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;web3_ready_queue&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Durable FIFO Queue&lt;br&gt;Payload: EIP-712 signature&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#6c8ebf;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="c_rmq">
+      <mxGeometry x="25" y="178" width="280" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_txw" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;EzSign TX-Worker&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;prefetch = 1 • abiEncoder.js&lt;br&gt;Web2: deterministik ECDSA&lt;br&gt;Web3: clientSignature asli&lt;br&gt;Call: recordVerification()&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="1150" y="190" width="250" height="114" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_qrypta" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;Qrypta Mobile App&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;client_type: &quot;web3&quot;&lt;br&gt;EIP-712 &quot;EzSignLogging&quot; v1.0.0&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="40" y="458" width="210" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_redis" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;Redis State Store&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;challenge:* (TTL 300s)&lt;br&gt;SET NX used_nonce&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="340" y="458" width="240" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_db" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;TimescaleDB (qrypscan_db)&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;ezsign.identity_mappings&lt;br&gt;ezsign.idempotency_keys&lt;br&gt;audit_log_cache: QUEUED&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="735" y="458" width="280" height="114" as="geometry"/>
+    </mxCell>
+    <mxCell id="e1" value="POST /verify-identity" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#82b366;endArrow=classic;fontColor=#1a1a1a;exitX=0.5;exitY=1;entryX=0;entryY=0.3;" edge="1" source="n_web2_client" target="n_mw" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="145" y="285"/></Array></mxGeometry>
+    </mxCell>
+    <mxCell id="e2" value="verifyUUID()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#82b366;endArrow=classic;fontColor=#1a1a1a;" edge="1" source="n_mw" target="n_ext_web2" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e3" value="POST + EIP-712" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#6c8ebf;endArrow=classic;fontColor=#1a1a1a;exitX=0.5;exitY=0;entryX=0;entryY=0.72;" edge="1" source="n_qrypta" target="n_mw" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="145" y="325"/></Array></mxGeometry>
+    </mxCell>
+    <mxCell id="e4" value="Challenge &amp; SET NX" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#d6b656;startArrow=classic;endArrow=classic;fontColor=#1a1a1a;" edge="1" source="n_mw" target="n_redis" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e5" value="Mapping &amp; QUEUED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#d6b656;endArrow=classic;fontColor=#1a1a1a;exitX=1;exitY=0.82;entryX=0.5;entryY=0;" edge="1" source="n_mw" target="n_db" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="620" y="335"/><mxPoint x="620" y="424"/><mxPoint x="875" y="424"/></Array></mxGeometry>
+    </mxCell>
+    <mxCell id="e6" value="Publish Web2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#82b366;endArrow=classic;fontColor=#1a1a1a;exitX=1;exitY=0.25;entryX=0;entryY=0.5;" edge="1" source="n_mw" target="n_q_web2" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="650" y="280"/><mxPoint x="650" y="192"/></Array></mxGeometry>
+    </mxCell>
+    <mxCell id="e7" value="Publish Web3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#6c8ebf;endArrow=classic;fontColor=#1a1a1a;exitX=1;exitY=0.6;entryX=0;entryY=0.5;" edge="1" source="n_mw" target="n_q_web3" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="650" y="314"/><mxPoint x="650" y="316"/></Array></mxGeometry>
+    </mxCell>
+    <mxCell id="e8" value="Consume FIFO" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#82b366;endArrow=classic;fontColor=#1a1a1a;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" edge="1" source="n_q_web2" target="n_txw" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1088" y="192"/><mxPoint x="1088" y="224"/></Array></mxGeometry>
+    </mxCell>
+    <mxCell id="e9" value="Consume FIFO" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#6c8ebf;endArrow=classic;fontColor=#1a1a1a;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" edge="1" source="n_q_web3" target="n_txw" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1088" y="316"/><mxPoint x="1088" y="270"/></Array></mxGeometry>
+    </mxCell>
+    <mxCell id="e10" value="UPDATE SUBMITTED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#d6b656;endArrow=classic;fontColor=#1a1a1a;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" source="n_txw" target="n_db" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1275" y="515"/></Array></mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel></diagram>
+</mxfile>

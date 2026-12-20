@@ -1,0 +1,100 @@
+<mxfile>
+  <diagram id="ZMVAWZR0S3N-oyzqqca7" name="Page-1">
+    <mxGraphModel adaptiveColors="auto" dx="1220" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1220" pageHeight="760" background="#FFFFFF">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title" value="Penerbitan BTID &amp; Audit EIP-712 — Bagian A: Ingestion (*.nenorae.my.id)" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="40" y="16" width="1140" height="34" as="geometry"/>
+    </mxCell>
+    <mxCell id="b1" value="" style="rounded=1;fillColor=#f7f9fc;strokeColor=#d9e2ec;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="30" y="136" width="1160" height="162" as="geometry"/>
+    </mxCell>
+    <mxCell id="b1_lbl" value="FASE 1: BTID" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#52606d;" vertex="1" parent="1">
+      <mxGeometry x="40" y="138" width="120" height="18" as="geometry"/>
+    </mxCell>
+    <mxCell id="b2" value="" style="rounded=1;fillColor=#f7f9fc;strokeColor=#d9e2ec;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="30" y="308" width="1160" height="122" as="geometry"/>
+    </mxCell>
+    <mxCell id="b2_lbl" value="FASE 2: CHALLENGE" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#52606d;" vertex="1" parent="1">
+      <mxGeometry x="40" y="310" width="150" height="18" as="geometry"/>
+    </mxCell>
+    <mxCell id="b3" value="" style="rounded=1;fillColor=#f7f9fc;strokeColor=#d9e2ec;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="30" y="440" width="1160" height="216" as="geometry"/>
+    </mxCell>
+    <mxCell id="b3_lbl" value="FASE 3: AUDIT &amp; QUEUE" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#52606d;" vertex="1" parent="1">
+      <mxGeometry x="40" y="442" width="180" height="18" as="geometry"/>
+    </mxCell>
+    <mxCell id="h1" value="&lt;b&gt;Qrypta Mobile App&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="40" y="64" width="200" height="54" as="geometry"/>
+    </mxCell>
+    <mxCell id="h2" value="&lt;b&gt;EzSign Middleware API&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="275" y="64" width="200" height="54" as="geometry"/>
+    </mxCell>
+    <mxCell id="h3" value="&lt;b&gt;Redis State Store&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="510" y="64" width="200" height="54" as="geometry"/>
+    </mxCell>
+    <mxCell id="h4" value="&lt;b&gt;TimescaleDB&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;(qrypscan_db)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="745" y="64" width="200" height="54" as="geometry"/>
+    </mxCell>
+    <mxCell id="h5" value="&lt;b&gt;RabbitMQ Broker&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="980" y="64" width="200" height="54" as="geometry"/>
+    </mxCell>
+    <mxCell id="ll1" value="" style="endArrow=none;dashed=1;strokeColor=#9aa5b1;strokeWidth=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="140" y="118" as="sourcePoint"/><mxPoint x="140" y="670" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="ll2" value="" style="endArrow=none;dashed=1;strokeColor=#9aa5b1;strokeWidth=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="118" as="sourcePoint"/><mxPoint x="375" y="670" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="ll3" value="" style="endArrow=none;dashed=1;strokeColor=#9aa5b1;strokeWidth=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="610" y="118" as="sourcePoint"/><mxPoint x="610" y="670" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="ll4" value="" style="endArrow=none;dashed=1;strokeColor=#9aa5b1;strokeWidth=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="845" y="118" as="sourcePoint"/><mxPoint x="845" y="670" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="ll5" value="" style="endArrow=none;dashed=1;strokeColor=#9aa5b1;strokeWidth=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="1080" y="118" as="sourcePoint"/><mxPoint x="1080" y="670" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m1" value="1. GET /immigration/evoa" style="html=1;verticalAlign=bottom;endArrow=classic;strokeColor=#6c8ebf;strokeWidth=1.2;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;spacingBottom=3;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="140" y="170" as="sourcePoint"/><mxPoint x="375" y="170" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m2" value="2. POST /credentials/btid" style="html=1;verticalAlign=bottom;endArrow=classic;strokeColor=#6c8ebf;strokeWidth=1.2;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;spacingBottom=3;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="140" y="208" as="sourcePoint"/><mxPoint x="375" y="208" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m3" value="3. Upsert btid &amp; idempotency" style="html=1;verticalAlign=bottom;endArrow=classic;strokeColor=#d6b656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;spacingBottom=3;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="246" as="sourcePoint"/><mxPoint x="845" y="246" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m4" value="4. 201 btidNumber, credentialId" style="html=1;verticalAlign=bottom;dashed=1;endArrow=open;strokeColor=#82b366;strokeWidth=1.2;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;spacingBottom=3;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="284" as="sourcePoint"/><mxPoint x="140" y="284" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m5" value="5. POST /web3/challenge" style="html=1;verticalAlign=bottom;endArrow=classic;strokeColor=#6c8ebf;strokeWidth=1.2;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;spacingBottom=3;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="140" y="340" as="sourcePoint"/><mxPoint x="375" y="340" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m6" value="6. SET challenge:* (300s)" style="html=1;verticalAlign=bottom;endArrow=classic;strokeColor=#d6b656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;spacingBottom=3;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="378" as="sourcePoint"/><mxPoint x="610" y="378" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m7" value="7. 200 nonce, dataHash, digest" style="html=1;verticalAlign=bottom;dashed=1;endArrow=open;strokeColor=#82b366;strokeWidth=1.2;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;spacingBottom=3;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="416" as="sourcePoint"/><mxPoint x="140" y="416" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m8" value="8. POST /verify-identity (EIP-712)" style="html=1;verticalAlign=bottom;endArrow=classic;strokeColor=#6c8ebf;strokeWidth=1.2;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;spacingBottom=3;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="140" y="480" as="sourcePoint"/><mxPoint x="375" y="480" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m9" value="9. SET NX used_nonce" style="html=1;verticalAlign=bottom;endArrow=classic;strokeColor=#d6b656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;spacingBottom=3;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="518" as="sourcePoint"/><mxPoint x="610" y="518" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m10" value="10. Save mapping &amp; QUEUED" style="html=1;verticalAlign=bottom;endArrow=classic;strokeColor=#d6b656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;spacingBottom=3;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="556" as="sourcePoint"/><mxPoint x="845" y="556" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m11" value="11. Publish web3_ready_queue" style="html=1;verticalAlign=bottom;endArrow=classic;strokeColor=#82b366;strokeWidth=1.2;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;spacingBottom=3;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="594" as="sourcePoint"/><mxPoint x="1080" y="594" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m12" value="12. 202 ACCEPTED (correlation_id)" style="html=1;verticalAlign=bottom;dashed=1;endArrow=open;strokeColor=#82b366;strokeWidth=1.2;fontFamily=Helvetica;fontSize=10;fontColor=#1a1a1a;labelBackgroundColor=#FFFFFF;spacingBottom=3;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="632" as="sourcePoint"/><mxPoint x="140" y="632" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="cont_next" value="&lt;b&gt;[Lanjut ke fig_06b: Queue web3_ready_queue]&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1;dashed=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="850" y="684" width="330" height="40" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>

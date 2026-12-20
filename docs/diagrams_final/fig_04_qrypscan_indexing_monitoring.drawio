@@ -1,112 +1,90 @@
 <mxfile>
-  <diagram id="YFUbxTlrpV9pboHivzTn" name="Page-1">
-    <mxGraphModel adaptiveColors="auto" dx="1220" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1220" pageHeight="620" background="#FFFFFF">
+  <diagram id="zH-0U7hquo_5gtterU2a" name="Page-1">
+    <mxGraphModel adaptiveColors="auto" dx="1340" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1340" pageHeight="620" background="#FFFFFF">
   <root>
     <mxCell id="0"/>
     <mxCell id="1" parent="0"/>
 
-    <mxCell id="title" value="&lt;b&gt;Pengindeksan, Explorer &amp; Monitoring Kesehatan 6 Komponen QrypScan (Level 2)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;font-weight:normal;&quot;&gt;SSOT Alur D • Domain *.nenorae.my.id • 6 Health Probe Paralel (monitor.service.js)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
-      <mxGeometry x="30" y="14" width="1160" height="44" as="geometry"/>
+    <mxCell id="title" value="QrypScan Indexing, Explorer &amp; Monitoring 6 Komponen (*.nenorae.my.id)" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="40" y="18" width="1260" height="36" as="geometry"/>
     </mxCell>
 
-    <mxCell id="n_besu" value="&lt;b&gt;Hyperledger Besu Node&lt;/b&gt;&lt;br&gt;besu.nenorae.my.id (:8545 / :8546)&lt;br&gt;&lt;i&gt;[P1] blockNumber &amp; peerCount&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=10;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=1.5;fontColor=#1a1a1a;" vertex="1" parent="1">
-      <mxGeometry x="34" y="96" width="234" height="78" as="geometry"/>
+    <mxCell id="n_besu" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;Hyperledger Besu Node&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;besu.nenorae.my.id&lt;br&gt;[P1] blockNumber &amp;amp; peerCount&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="40" y="106" width="248" height="86" as="geometry"/>
     </mxCell>
 
-    <mxCell id="n_idx" value="&lt;b&gt;QrypScan Indexer&lt;/b&gt;&lt;br&gt;Realtime WS :8546 (listener.js)&lt;br&gt;public.* &amp; ezsign=CONFIRMED" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=10;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;fontColor=#1a1a1a;" vertex="1" parent="1">
-      <mxGeometry x="342" y="78" width="230" height="66" as="geometry"/>
+    <mxCell id="n_idx" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;QrypScan Indexer&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;WS Block :8546&lt;br&gt;Status: CONFIRMED&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="380" y="78" width="248" height="74" as="geometry"/>
     </mxCell>
 
-    <mxCell id="n_hidx" value="&lt;b&gt;QrypScan Historical Indexer&lt;/b&gt;&lt;br&gt;Batch CLI (src/indexer.js)&lt;br&gt;Backfill --from / --to (HTTP)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=10;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;fontColor=#1a1a1a;" vertex="1" parent="1">
-      <mxGeometry x="342" y="160" width="230" height="66" as="geometry"/>
+    <mxCell id="n_hidx" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;QrypScan Historical Indexer&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;CLI indexer.js&lt;br&gt;HTTP Backfill :8545&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="380" y="202" width="248" height="74" as="geometry"/>
     </mxCell>
 
-    <mxCell id="n_db" value="&lt;b&gt;TimescaleDB (qrypscan_db)&lt;/b&gt;&lt;br&gt;public.* &amp; ezsign.audit_log_cache&lt;br&gt;&lt;i&gt;[P6] MAX(block_number)&lt;/i&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontFamily=Helvetica;fontSize=9.5;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontColor=#1a1a1a;" vertex="1" parent="1">
-      <mxGeometry x="668" y="96" width="248" height="96" as="geometry"/>
+    <mxCell id="n_db" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;TimescaleDB (qrypscan_db)&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;public.* &amp;amp; ezsign.*&lt;br&gt;[P6] MAX(block_number)&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="720" y="106" width="256" height="106" as="geometry"/>
     </mxCell>
 
-    <mxCell id="n_caddy" value="&lt;b&gt;Caddy Reverse Proxy&lt;/b&gt;&lt;br&gt;*.nenorae.my.id&lt;br&gt;:3001 • :4000 • :8545" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=10;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontColor=#1a1a1a;" vertex="1" parent="1">
-      <mxGeometry x="34" y="278" width="206" height="72" as="geometry"/>
+    <mxCell id="n_explorer" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;QrypScan Explorer Frontend&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;explorer.nenorae.my.id&lt;br&gt;/audits (5s) • /monitor (4s)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="40" y="328" width="268" height="84" as="geometry"/>
     </mxCell>
 
-    <mxCell id="n_explorer" value="&lt;b&gt;QrypScan Explorer Frontend&lt;/b&gt;&lt;br&gt;explorer.nenorae.my.id (:3001)&lt;br&gt;/audits (5s) • /monitor (4s) • RPC" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=10;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontColor=#1a1a1a;" vertex="1" parent="1">
-      <mxGeometry x="310" y="276" width="250" height="76" as="geometry"/>
+    <mxCell id="n_qapi" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;QrypScan GraphQL &amp; Verification API&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;indexer.nenorae.my.id (:4000)&lt;br&gt;6 Health Probes (cache 4s)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="500" y="328" width="330" height="84" as="geometry"/>
     </mxCell>
 
-    <mxCell id="n_qapi" value="&lt;b&gt;QrypScan GraphQL &amp; Verification API&lt;/b&gt;&lt;br&gt;indexer.nenorae.my.id (:4000) • src/index.js&lt;br&gt;/graphql • /verify • 6 Probes (cache 4s)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=10;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.8;fontColor=#1a1a1a;" vertex="1" parent="1">
-      <mxGeometry x="646" y="272" width="292" height="84" as="geometry"/>
+    <mxCell id="n_vault" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;HashiCorp Vault KMS&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[P2] GET /v1/sys/health&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="40" y="492" width="260" height="76" as="geometry"/>
     </mxCell>
 
-    <mxCell id="n_qrypta" value="&lt;b&gt;Qrypta Mobile App&lt;/b&gt;&lt;br&gt;GraphQL mismatch (§5 #1)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9.5;fillColor=#dae8fc;strokeColor=#b85450;strokeWidth=1.2;dashed=1;fontColor=#1a1a1a;" vertex="1" parent="1">
-      <mxGeometry x="1008" y="282" width="178" height="64" as="geometry"/>
+    <mxCell id="n_rmq" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;RabbitMQ Broker&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[P3] GET /api/queues&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="366" y="492" width="260" height="76" as="geometry"/>
     </mxCell>
 
-    <mxCell id="grp_probes" value="Target Health Probe Paralel Lainnya ([P1] Besu &amp; [P6] TimescaleDB di Atas)" style="swimlane;startSize=24;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=10.5;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;swimlaneFillColor=#fffdf5;rounded=1;arcSize=4;fontColor=#1a1a1a;" vertex="1" parent="1">
-      <mxGeometry x="34" y="406" width="1152" height="104" as="geometry"/>
-    </mxCell>
-    <mxCell id="n_vault" value="&lt;b&gt;HashiCorp Vault KMS&lt;/b&gt;&lt;br&gt;&lt;i&gt;[P2]&lt;/i&gt; GET /v1/sys/health" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9.5;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.4;fontColor=#1a1a1a;" vertex="1" parent="grp_probes">
-      <mxGeometry x="22" y="34" width="256" height="54" as="geometry"/>
-    </mxCell>
-    <mxCell id="n_rmq" value="&lt;b&gt;RabbitMQ Broker&lt;/b&gt;&lt;br&gt;&lt;i&gt;[P3]&lt;/i&gt; GET /api/queues" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9.5;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.4;fontColor=#1a1a1a;" vertex="1" parent="grp_probes">
-      <mxGeometry x="306" y="34" width="256" height="54" as="geometry"/>
-    </mxCell>
-    <mxCell id="n_redis" value="&lt;b&gt;Redis State Store&lt;/b&gt;&lt;br&gt;&lt;i&gt;[P4]&lt;/i&gt; PING &amp; heartbeat" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9.5;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.4;fontColor=#1a1a1a;" vertex="1" parent="grp_probes">
-      <mxGeometry x="590" y="34" width="256" height="54" as="geometry"/>
-    </mxCell>
-    <mxCell id="n_mw" value="&lt;b&gt;EzSign Middleware API&lt;/b&gt;&lt;br&gt;&lt;i&gt;[P5]&lt;/i&gt; GET /health" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9.5;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.4;fontColor=#1a1a1a;" vertex="1" parent="grp_probes">
-      <mxGeometry x="874" y="34" width="256" height="54" as="geometry"/>
+    <mxCell id="n_redis" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;Redis State Store&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[P4] PING &amp;amp; heartbeat&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="692" y="492" width="260" height="76" as="geometry"/>
     </mxCell>
 
-    <mxCell id="n_note" value="&lt;b&gt;Catatan SSOT:&lt;/b&gt; Caddyfile masih *.qrypta.id (§5 #12)  •  STUCK hardcoded: 30s QUEUED / 60s SUBMITTED (§5 #15)  •  CLI backfill aktual: src/indexer.js." style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9;fillColor=#f8f9fa;strokeColor=#888888;dashed=1;fontColor=#333333;align=center;" vertex="1" parent="1">
-      <mxGeometry x="34" y="524" width="1152" height="32" as="geometry"/>
+    <mxCell id="n_mw" value="&lt;b&gt;&lt;font style=&quot;font-size:12px;&quot;&gt;EzSign Middleware API&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[P5] GET /health&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="1018" y="492" width="260" height="76" as="geometry"/>
     </mxCell>
 
-    <mxCell id="grp_legend" value="&lt;b&gt;Legenda:&lt;/b&gt;   ─── Indexing / Query / Proxy    ⇄ Read/Write DB    - - - Health Probe Paralel / Mismatch    |    &lt;font color=&quot;#4a6fa5&quot;&gt;■ Clients &amp; Edge&lt;/font&gt;   &lt;font color=&quot;#5a8a43&quot;&gt;■ EzSign&lt;/font&gt;   &lt;font color=&quot;#a68829&quot;&gt;■ Infra&lt;/font&gt;   &lt;font color=&quot;#734c85&quot;&gt;■ Besu&lt;/font&gt;   &lt;font color=&quot;#b57c00&quot;&gt;■ QrypScan&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=9.5;fillColor=#f8f9fa;strokeColor=#cccccc;fontColor=#1a1a1a;align=center;" vertex="1" parent="1">
-      <mxGeometry x="34" y="568" width="1152" height="34" as="geometry"/>
-    </mxCell>
-
-    <mxCell id="e1" value="WS :8546" style="fontFamily=Helvetica;fontSize=8.5;labelBackgroundColor=#FFFFFF;strokeColor=#b57c00;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_besu" target="n_idx" parent="1">
+    <mxCell id="e1" value="WS Block" style="fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#d79b00;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_besu" target="n_idx" parent="1">
       
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="305" y="135" /><mxPoint x="305" y="111" /></Array></mxGeometry></mxCell>
-    <mxCell id="e2" value="HTTP :8545" style="fontFamily=Helvetica;fontSize=8.5;labelBackgroundColor=#FFFFFF;strokeColor=#b57c00;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_besu" target="n_hidx" parent="1">
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="334" y="149" /><mxPoint x="334" y="115" /></Array></mxGeometry></mxCell>
+    <mxCell id="e2" value="HTTP Backfill" style="fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#d79b00;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_besu" target="n_hidx" parent="1">
       
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="151" y="193" /></Array></mxGeometry></mxCell>
-    <mxCell id="e3" value="CONFIRMED" style="fontFamily=Helvetica;fontSize=8.5;labelBackgroundColor=#FFFFFF;strokeColor=#b57c00;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_idx" target="n_db" parent="1">
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="164" y="239" /></Array></mxGeometry></mxCell>
+    <mxCell id="e3" value="CONFIRMED" style="fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#d79b00;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_idx" target="n_db" parent="1">
       
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="620" y="111" /><mxPoint x="620" y="144" /></Array></mxGeometry></mxCell>
-    <mxCell id="e4" value="Backfill" style="fontFamily=Helvetica;fontSize=8.5;labelBackgroundColor=#FFFFFF;strokeColor=#b57c00;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_hidx" target="n_db" parent="1">
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="674" y="115" /><mxPoint x="674" y="159" /></Array></mxGeometry></mxCell>
+    <mxCell id="e4" value="public.*" style="fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#d79b00;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_hidx" target="n_db" parent="1">
       
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="620" y="193" /><mxPoint x="620" y="144" /></Array></mxGeometry></mxCell>
-    <mxCell id="e5" value="[P6] Query" style="fontFamily=Helvetica;fontSize=8.5;labelBackgroundColor=#FFFFFF;strokeColor=#b57c00;startArrow=classic;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_db" parent="1">
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="848" y="239" /></Array></mxGeometry></mxCell>
+    <mxCell id="e5" value="POST /graphql" style="fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#d79b00;endArrow=classic;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_explorer" target="n_qapi" parent="1">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
-    <mxCell id="e6" value="Proxy" style="fontFamily=Helvetica;fontSize=8.5;labelBackgroundColor=#FFFFFF;strokeColor=#4a6fa5;endArrow=classic;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_caddy" target="n_explorer" parent="1">
-      <mxGeometry relative="1" as="geometry"/>
-    </mxCell>
-    <mxCell id="e7" value="POST /graphql" style="fontFamily=Helvetica;fontSize=8.5;labelBackgroundColor=#FFFFFF;strokeColor=#b57c00;endArrow=classic;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_explorer" target="n_qapi" parent="1">
-      <mxGeometry relative="1" as="geometry"/>
-    </mxCell>
-    <mxCell id="e8" value="ContractInteractor" style="fontFamily=Helvetica;fontSize=8.5;labelBackgroundColor=#FFFFFF;strokeColor=#734c85;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_explorer" target="n_besu" parent="1">
+    <mxCell id="e6" value="ContractInteractor" style="fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#9673a6;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_explorer" target="n_besu" parent="1">
       
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="289" y="314" /><mxPoint x="289" y="135" /></Array></mxGeometry></mxCell>
-    <mxCell id="e9" value="Mismatch" style="fontFamily=Helvetica;fontSize=8.5;labelBackgroundColor=#FFFFFF;strokeColor=#b85450;dashed=1;endArrow=classic;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qrypta" target="n_qapi" parent="1">
-      <mxGeometry relative="1" as="geometry"/>
-    </mxCell>
-    <mxCell id="e10" value="[P1]" style="fontFamily=Helvetica;fontSize=8.5;labelBackgroundColor=#FFFFFF;strokeColor=#b57c00;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_besu" parent="1">
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="174" y="260" /><mxPoint x="164" y="260" /></Array></mxGeometry></mxCell>
+    <mxCell id="e7" value="[P6] Query" style="fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#d79b00;startArrow=classic;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_db" parent="1">
       
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="792" y="249" /><mxPoint x="151" y="249" /></Array></mxGeometry></mxCell>
-    <mxCell id="e11" value="[P2]" style="fontFamily=Helvetica;fontSize=8.5;labelBackgroundColor=#FFFFFF;strokeColor=#a68829;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_vault" parent="1">
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="848" y="370" /></Array></mxGeometry></mxCell>
+    <mxCell id="e8" value="[P1] RPC Probe" style="fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#9673a6;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_besu" parent="1">
       
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="792" y="384" /><mxPoint x="184" y="384" /></Array></mxGeometry></mxCell>
-    <mxCell id="e12" value="[P3]" style="fontFamily=Helvetica;fontSize=8.5;labelBackgroundColor=#FFFFFF;strokeColor=#5a8a43;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_rmq" parent="1">
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="344" y="370" /><mxPoint x="344" y="149" /></Array></mxGeometry></mxCell>
+    <mxCell id="e9" value="[P2] Probe" style="fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#d6b656;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_vault" parent="1">
       
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="792" y="398" /><mxPoint x="468" y="398" /></Array></mxGeometry></mxCell>
-    <mxCell id="e13" value="[P4]" style="fontFamily=Helvetica;fontSize=8.5;labelBackgroundColor=#FFFFFF;strokeColor=#a68829;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_redis" parent="1">
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="337" y="370" /><mxPoint x="337" y="530" /></Array></mxGeometry></mxCell>
+    <mxCell id="e10" value="[P3] Probe" style="fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#82b366;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_rmq" parent="1">
       
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="792" y="412" /><mxPoint x="752" y="412" /></Array></mxGeometry></mxCell>
-    <mxCell id="e14" value="[P5]" style="fontFamily=Helvetica;fontSize=8.5;labelBackgroundColor=#FFFFFF;strokeColor=#5a8a43;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_mw" parent="1">
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="665" y="530" /></Array></mxGeometry></mxCell>
+    <mxCell id="e11" value="[P4] Probe" style="fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#d6b656;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_redis" parent="1">
       
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="792" y="398" /><mxPoint x="1036" y="398" /></Array></mxGeometry></mxCell>
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="665" y="530" /></Array></mxGeometry></mxCell>
+    <mxCell id="e12" value="[P5] Probe" style="fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#82b366;dashed=1;endArrow=classic;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="n_qapi" target="n_mw" parent="1">
+      
+    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1148" y="370" /></Array></mxGeometry></mxCell>
   </root>
 </mxGraphModel>
   </diagram>
