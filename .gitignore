@@ -38,6 +38,7 @@ backups/
 *.tar.gz
 *.tgz
 *.pdf
+!docs/diagrams_final/pdf/*.pdf
 data_hasil_uji_csv/
 visualisasi_hasil_uji/
 dist/
