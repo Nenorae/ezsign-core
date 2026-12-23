@@ -1,102 +1,154 @@
 <mxfile>
   <diagram id="5oKJmPbXWGyiUUjdIiQN" name="Page-1">
-    <mxGraphModel adaptiveColors="auto" dx="920" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="520" math="0" shadow="0">
+    <mxGraphModel adaptiveColors="auto" dx="960" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="526" math="0" shadow="0">
   <root>
     <mxCell id="0"/>
     <mxCell id="1" parent="0"/>
-    <mxCell id="title_12" value="Topologi Jaringan dan Isolasi Keamanan ezSign Core (Zero-Exposure Origin)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
-      <mxGeometry x="16" y="10" width="848" height="32" as="geometry"/>
+    <mxCell id="title_12" value="Topologi Jaringan dan Isolasi Keamanan ezSign Core (Zero-Exposure Origin)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="16" y="10" width="868" height="32" as="geometry"/>
     </mxCell>
-    <mxCell id="z_pub" value="Zona 1 — Public Internet" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#F9FAFB;" vertex="1" parent="1">
-      <mxGeometry x="16" y="52" width="184" height="456" as="geometry"/>
+
+    <!-- Zona 1: Public Internet -->
+    <mxCell id="z_pub" value="Zona 1 — Public Internet (Non-Tailscale)" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#F9FAFB;" vertex="1" parent="1">
+      <mxGeometry x="16" y="52" width="184" height="458" as="geometry"/>
     </mxCell>
-    <mxCell id="pub_q" value="&lt;b&gt;Klien Qrypta (Android)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;HTTPS / WSS TLS 1.3&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.8;fontColor=#111827;" vertex="1" parent="z_pub">
-      <mxGeometry x="12" y="42" width="160" height="72" as="geometry"/>
+    <mxCell id="pub_q" value="&lt;b&gt;Klien Qrypta (Android)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;HTTPS / WSS TLS 1.3&lt;br&gt;WiFi &amp;amp; Seluler 4G&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.8;fontColor=#111827;" vertex="1" parent="z_pub">
+      <mxGeometry x="12" y="42" width="160" height="70" as="geometry"/>
     </mxCell>
     <mxCell id="pub_m" value="&lt;b&gt;Merchant &amp;amp; Gov Portal&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;API Konsol &amp;amp; POS [Eksternal]&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8.8;fontColor=#111827;" vertex="1" parent="z_pub">
-      <mxGeometry x="12" y="150" width="160" height="66" as="geometry"/>
+      <mxGeometry x="12" y="146" width="160" height="58" as="geometry"/>
     </mxCell>
-    <mxCell id="pub_a" value="&lt;b&gt;Auditor &amp;amp; Browser Web&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Akses QrypScan Publik&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8.8;fontColor=#111827;" vertex="1" parent="z_pub">
-      <mxGeometry x="12" y="302" width="160" height="64" as="geometry"/>
+    <mxCell id="pub_a" value="&lt;b&gt;Auditor &amp;amp; Browser Web&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;QrypScan &amp;amp; CLI Uji&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=8.8;fontColor=#111827;" vertex="1" parent="z_pub">
+      <mxGeometry x="12" y="302" width="160" height="58" as="geometry"/>
     </mxCell>
-    <mxCell id="z_dmz" value="Zona 2 — DMZ Edge (Cloudflare)" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
-      <mxGeometry x="242" y="52" width="204" height="456" as="geometry"/>
+
+    <!-- Zona 2: Cloudflare Edge -->
+    <mxCell id="z_dmz" value="Zona 2 — Cloudflare Edge (Public)" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+      <mxGeometry x="236" y="52" width="210" height="458" as="geometry"/>
     </mxCell>
-    <mxCell id="dmz_waf" value="&lt;b&gt;Cloudflare Zero-Trust Edge&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;TLS 1.3 • WAF • DDoS Mitigation&lt;br&gt;cloudflared Outbound Tunnel&lt;br&gt;(Zero Port 80/443 Inbound)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_dmz">
-      <mxGeometry x="12" y="38" width="180" height="80" as="geometry"/>
+    <mxCell id="dmz_waf" value="&lt;b&gt;Cloudflare Edge (Anycast)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;TLS 1.3 • HSTS • DDoS Proxy&lt;br&gt;HTTP/1.1 Upgrade (WSS)&lt;br&gt;CNAME *.nenorae.my.id&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_dmz">
+      <mxGeometry x="12" y="36" width="186" height="80" as="geometry"/>
     </mxCell>
     <mxCell id="dmz_r1" value="&lt;b&gt;api.nenorae.my.id&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;→ 127.0.0.1:3000 (API + WS)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_dmz">
-      <mxGeometry x="12" y="144" width="180" height="58" as="geometry"/>
+      <mxGeometry x="12" y="146" width="186" height="58" as="geometry"/>
     </mxCell>
     <mxCell id="dmz_r2" value="&lt;b&gt;besu.nenorae.my.id&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;→ 127.0.0.1:8545 (Besu RPC)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_dmz">
-      <mxGeometry x="12" y="222" width="180" height="58" as="geometry"/>
+      <mxGeometry x="12" y="224" width="186" height="58" as="geometry"/>
     </mxCell>
-    <mxCell id="dmz_r3" value="&lt;b&gt;explorer &amp;amp; indexer.nenorae.my.id&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;→ 127.0.0.1:3001 / :4000&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.2;fontColor=#111827;" vertex="1" parent="z_dmz">
-      <mxGeometry x="12" y="302" width="180" height="58" as="geometry"/>
+    <mxCell id="dmz_r3" value="&lt;b&gt;explorer.nenorae.my.id&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;→ 127.0.0.1:3001 (Web SSR)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_dmz">
+      <mxGeometry x="12" y="302" width="186" height="58" as="geometry"/>
     </mxCell>
-    <mxCell id="dmz_ufw" value="&lt;b&gt;Firewall Origin (UFW)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Default Deny Incoming • IP Asli&lt;br&gt;Tersembunyi (Zero-Exposure)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.2;fontColor=#111827;" vertex="1" parent="z_dmz">
-      <mxGeometry x="12" y="382" width="180" height="58" as="geometry"/>
+    <mxCell id="dmz_r4" value="&lt;b&gt;indexer.nenorae.my.id&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;→ 127.0.0.1:4000 (GraphQL)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_dmz">
+      <mxGeometry x="12" y="380" width="186" height="58" as="geometry"/>
     </mxCell>
-    <mxCell id="z_int" value="Zona 3 — Host Internal: Isolasi Loopback 127.0.0.1 Only" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
-      <mxGeometry x="492" y="52" width="372" height="456" as="geometry"/>
+
+    <!-- Zona 3: Host Internal (ganen-vm) -->
+    <mxCell id="z_int" value="Zona 3 — Host ganen-vm: Loopback 127.0.0.1 + Perimeter Firewall" style="swimlane;startSize=22;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#111827;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+      <mxGeometry x="502" y="52" width="382" height="458" as="geometry"/>
+    </mxCell>
+    <mxCell id="in_cfd" value="&lt;b&gt;cloudflared (systemd)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:7.6pt&quot;&gt;Outbound QUIC Tunnel&lt;br&gt;Fallback HTTP 404&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.2;fontColor=#111827;" vertex="1" parent="z_int">
+      <mxGeometry x="14" y="36" width="168" height="48" as="geometry"/>
+    </mxCell>
+    <mxCell id="in_fw" value="&lt;b&gt;Firewall Host (Direct Ingress)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:7.5pt&quot;&gt;UFW: Deny (:6443 tailscale0)&lt;br&gt;DOCKER-USER: DROP internal&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8;fontColor=#111827;" vertex="1" parent="z_int">
+      <mxGeometry x="196" y="36" width="172" height="48" as="geometry"/>
     </mxCell>
     <mxCell id="in_gw" value="&lt;b&gt;API Ingress (:3000)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Fastify + CORS + RateLimit + piiGuard&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_int">
-      <mxGeometry x="14" y="42" width="344" height="54" as="geometry"/>
+      <mxGeometry x="14" y="102" width="354" height="48" as="geometry"/>
     </mxCell>
-    <mxCell id="in_rmq" value="&lt;b&gt;RabbitMQ (:5672)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Loopback + SASL&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=8;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.2;fontColor=#111827;" vertex="1" parent="z_int">
-      <mxGeometry x="14" y="122" width="160" height="68" as="geometry"/>
+    <mxCell id="in_rmq" value="&lt;b&gt;RabbitMQ (:5672 / :15672)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:7.8pt&quot;&gt;Loopback + SASL&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=8;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8;fontColor=#111827;" vertex="1" parent="z_int">
+      <mxGeometry x="14" y="168" width="168" height="58" as="geometry"/>
     </mxCell>
-    <mxCell id="in_db" value="&lt;b&gt;Redis (:6379) &amp;amp; PG (:5432)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Isolasi Loopback Only&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=8;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.2;fontColor=#111827;" vertex="1" parent="z_int">
-      <mxGeometry x="198" y="122" width="160" height="68" as="geometry"/>
+    <mxCell id="in_db" value="&lt;b&gt;Redis (:6379) &amp;amp; PG (:5432)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:7.8pt&quot;&gt;Isolasi Loopback Only&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=8;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8;fontColor=#111827;" vertex="1" parent="z_int">
+      <mxGeometry x="200" y="168" width="168" height="58" as="geometry"/>
     </mxCell>
-    <mxCell id="in_besu" value="&lt;b&gt;Besu Node 5 (:8545 / :8546)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;HTTP RPC &amp;amp; WSS Stream&lt;br&gt;Peers :30303–:30308&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_int">
-      <mxGeometry x="14" y="216" width="160" height="66" as="geometry"/>
+    <mxCell id="in_besu" value="&lt;b&gt;Besu Node 5 (:8545 / :8546)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:7.8pt&quot;&gt;HTTP RPC &amp;amp; WSS Stream&lt;br&gt;Peers :30303–:30308&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=8.2;fontColor=#111827;" vertex="1" parent="z_int">
+      <mxGeometry x="14" y="242" width="168" height="58" as="geometry"/>
     </mxCell>
-    <mxCell id="in_vault" value="&lt;b&gt;Vault KMS (:8200)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;127.0.0.1 Only + Token&lt;br&gt;(vault-ethereum v0.3.0)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_int">
-      <mxGeometry x="198" y="216" width="160" height="66" as="geometry"/>
+    <mxCell id="in_vault" value="&lt;b&gt;Vault KMS (:8200)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:7.8pt&quot;&gt;127.0.0.1 Only + Token&lt;br&gt;(vault-ethereum v0.3.0)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=2;fontFamily=Helvetica;fontSize=8.2;fontColor=#111827;" vertex="1" parent="z_int">
+      <mxGeometry x="200" y="242" width="168" height="58" as="geometry"/>
     </mxCell>
-    <mxCell id="in_qscan" value="&lt;b&gt;QrypScan Portal (:3001) &amp;amp; GraphQL (:4000)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8pt&quot;&gt;Read-only View (TimescaleDB Public Events)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.5;fontColor=#111827;" vertex="1" parent="z_int">
-      <mxGeometry x="14" y="304" width="344" height="56" as="geometry"/>
+    <mxCell id="in_q_ui" value="&lt;b&gt;QrypScan UI (:3001)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:7.8pt&quot;&gt;Next.js • Split-Horizon SSR&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.2;fontColor=#111827;" vertex="1" parent="z_int">
+      <mxGeometry x="14" y="318" width="160" height="48" as="geometry"/>
     </mxCell>
-    <mxCell id="in_sec" value="&lt;b&gt;Defense-in-Depth:&lt;/b&gt; Port sensitif (:5672, :6379, :5432, :8200) tidak pernah terekspos ke Cloudflare. Jika request menembus API :3000, piiGuard &amp;amp; Dual EIP-712 tetap menolak transaksi tak sah." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1;fontFamily=Helvetica;fontSize=8;fontColor=#111827;align=left;spacingLeft=8;spacingRight=8;" vertex="1" parent="z_int">
-      <mxGeometry x="14" y="382" width="344" height="58" as="geometry"/>
+    <mxCell id="in_q_gql" value="&lt;b&gt;GraphQL API (:4000)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:7.8pt&quot;&gt;Read-only TimescaleDB&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.2;fontFamily=Helvetica;fontSize=8.2;fontColor=#111827;" vertex="1" parent="z_int">
+      <mxGeometry x="208" y="318" width="160" height="48" as="geometry"/>
     </mxCell>
-    <mxCell id="ez1" value="TLS 1.3" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pub_q" target="dmz_waf">
+    <mxCell id="in_sec" value="&lt;b&gt;Defense-in-Depth:&lt;/b&gt; Port :5432, :5672, :15672, :6379, :8200, :8546 diblokir DOCKER-USER &amp;amp; tidak diekspos tunnel. Di balik API :3000, piiGuard &amp;amp; Dual EIP-712 menolak transaksi tak sah." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#111827;strokeWidth=1;fontFamily=Helvetica;fontSize=7.8;fontColor=#111827;align=left;spacingLeft=8;spacingRight=8;" vertex="1" parent="z_int">
+      <mxGeometry x="14" y="390" width="354" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- Edges: Public -> Cloudflare -->
+    <mxCell id="ez1" value="TLS 1.3" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="pub_q" target="dmz_waf">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
-    <mxCell id="ez2" value="HTTPS" style="strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=5 4;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pub_m" target="dmz_r1">
-      
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="221" y="235" /><mxPoint x="221" y="225" /></Array></mxGeometry></mxCell>
-    <mxCell id="ez3" value="Web" style="strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=5 4;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pub_a" target="dmz_r3">
-      
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="221" y="386" /><mxPoint x="221" y="383" /></Array></mxGeometry></mxCell>
-    <mxCell id="ez_tun" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z_dmz" source="dmz_waf" target="dmz_r1">
+    <mxCell id="ez2" value="HTTPS" style="strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=5 4;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="pub_m" target="dmz_r1">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
-    <mxCell id="ez4" value=":3000" style="strokeColor=#111827;strokeWidth=1.5;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="dmz_r1" target="in_gw">
-      
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="470" y="225" /><mxPoint x="470" y="121" /></Array></mxGeometry></mxCell>
-    <mxCell id="ez5" value=":8545" style="strokeColor=#111827;strokeWidth=1.5;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="dmz_r2" target="in_besu">
-      
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="470" y="303" /><mxPoint x="470" y="301" /></Array></mxGeometry></mxCell>
-    <mxCell id="ez6" value=":3001" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="dmz_r3" target="in_qscan">
-      
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="470" y="383" /><mxPoint x="470" y="384" /></Array></mxGeometry></mxCell>
-    <mxCell id="ez_i1" style="strokeColor=#111827;strokeWidth=1.1;endArrow=classic;exitX=0.27;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z_int" source="in_gw" target="in_rmq">
-      
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="107" y="109" /><mxPoint x="94" y="109" /></Array></mxGeometry></mxCell>
-    <mxCell id="ez_i2" style="strokeColor=#111827;strokeWidth=1.1;endArrow=classic;exitX=0.81;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z_int" source="in_gw" target="in_db">
-      
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="293" y="109" /><mxPoint x="278" y="109" /></Array></mxGeometry></mxCell>
-    <mxCell id="ez_i3" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z_int" source="in_db" target="in_vault">
+    <mxCell id="ez3" value="HTTPS" style="strokeColor=#4B5563;strokeWidth=1.2;dashed=1;dashPattern=5 4;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="pub_a" target="dmz_r3">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
-    <mxCell id="ez_i4" style="strokeColor=#111827;strokeWidth=1.5;endArrow=classic;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z_int" source="in_vault" target="in_besu">
+
+    <!-- Edge: Outbound QUIC Tunnel -->
+    <mxCell id="ez_quic" value="QUIC out" style="strokeColor=#111827;strokeWidth=2;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontStyle=1;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.32;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="in_cfd" target="dmz_waf">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
-    <mxCell id="ez_i5" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.27;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="z_int" source="in_besu" target="in_qscan">
-      
-    <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="94" y="293" /><mxPoint x="107" y="293" /></Array></mxGeometry></mxCell>
+
+    <!-- Edges: Cloudflare Tunnel -> Loopback Ports -->
+    <mxCell id="ez4" value=":3000" style="strokeColor=#111827;strokeWidth=1.4;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="dmz_r1" target="in_gw">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="466" y="227"/>
+          <mxPoint x="466" y="178"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ez5" value=":8545" style="strokeColor=#111827;strokeWidth=1.4;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="dmz_r2" target="in_besu">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="476" y="305"/>
+          <mxPoint x="476" y="323"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ez6" value=":3001" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="dmz_r3" target="in_q_ui">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="484" y="383"/>
+          <mxPoint x="484" y="394"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ez7" value=":4000" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;fontFamily=Helvetica;fontSize=7.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="dmz_r4" target="in_q_gql">
+      <mxGeometry x="-0.65" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="492" y="461"/>
+          <mxPoint x="492" y="431"/>
+          <mxPoint x="790" y="431"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Internal edges -->
+    <mxCell id="ez_i1" style="strokeColor=#111827;strokeWidth=1.1;endArrow=classic;exitX=0.24;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="z_int" source="in_gw" target="in_rmq">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ez_i2" style="strokeColor=#111827;strokeWidth=1.1;endArrow=classic;exitX=0.76;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="z_int" source="in_gw" target="in_db">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ez_i3" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="z_int" source="in_db" target="in_vault">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ez_i4" style="strokeColor=#111827;strokeWidth=1.5;endArrow=classic;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="z_int" source="in_vault" target="in_besu">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ez_i5" style="strokeColor=#111827;strokeWidth=1.2;endArrow=classic;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="z_int" source="in_besu" target="in_q_ui">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ez_ssr" value="SSR" style="strokeColor=#111827;strokeWidth=1.1;endArrow=classic;fontFamily=Helvetica;fontSize=7.2;fontColor=#111827;labelBackgroundColor=none;verticalLabelPosition=top;verticalAlign=bottom;labelPosition=center;align=center;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="z_int" source="in_q_ui" target="in_q_gql">
+      <mxGeometry y="-2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
   </root>
 </mxGraphModel>
   </diagram>
