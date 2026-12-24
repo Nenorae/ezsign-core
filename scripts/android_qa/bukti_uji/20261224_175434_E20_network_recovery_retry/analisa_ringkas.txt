@@ -1,0 +1,95 @@
+=== LAPORAN ANALISA: 20261224_175434_E20_network_recovery_retry ===
+  scenario      : E20_network_recovery_retry
+  package       : com.example.qrypta
+  adb_serial    : KJIVAA9DJFQG4TMF
+  device        : Redmi 24094RAD4G (Android 16 SDK 36, arm64-v8a)
+  app_version   : 1.0.0 (1)
+  start_utc     : 2026-12-24T10:54:35Z
+  start_local   : 2026-12-24 17:54:35 +0700
+  wallet        : 0x097A162E8d0f0DfC1FCDe8ad4074f4dA5433db4b
+  note          : mid_pending_kill_and_wifi_to_4g_recovery_clean_single_logcat
+  end_utc       : 2026-12-24T11:00:53Z
+  end_local     : 2026-12-24 18:00:53 +0700
+Video Bukti     : tidak ada
+Total QA Events : 40
+Error/Crash/NFC : 0
+Zero-PII (R9)   : PASS (0 kebocoran)
+TX Hashes       : 0x912018377b9113e106a09f2082049326c9d67513ed7764ab3b10ab68d9d87e33
+
+--- KRONOLOGI QA EVENTS ---
+  - ws_sync_missed         | ok                 | 195 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 87 ms     | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 91 ms     | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 180 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 95 ms     | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 140 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 247 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 80 ms     | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 81 ms     | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 106 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 95 ms     | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 253 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 111 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 140 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 88 ms     | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 84 ms     | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 121 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 84 ms     | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 107 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 268 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 100 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 118 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 74 ms     | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 126 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 79 ms     | {'newCount': 0, 'totalItems': 0}
+  - qris_pay               | start              | -         | {'merchantId': 'MCH-3311', 'amountIdr': 25000}
+  - ws_sync_missed         | ok                 | 80 ms     | {'newCount': 0, 'totalItems': 0}
+  - wallet_nonce           | assigned           | -         | {'nonce': 0, 'rpcPending': 0}
+  - qris_pay               | broadcast_ok       | -         | {'txHash': '0x912018377b9113e106a09f2082049326c9d67513ed7764ab3b10ab68d9d87e33', 'merchantId': 'MCH-3311'}
+  - app_boot               | starting           | -         | 
+  - config_validate        | ok                 | -         | 
+  - hive_init              | ok                 | -         | 
+  - tx_recovery            | done               | -         | {'unresolvedCount': 1, 'recoveredCount': 1, 'confirmedCount': 1}
+  - startup_sync           | ok                 | 594 ms    | {'recoveredCount': 1}
+  - health_rpc             | healthy            | 256 ms    | {'chainId': 1337, 'blockNumber': '3669'}
+  - health_ezsign          | healthy            | 327 ms    | 
+  - network_recovered      | triggered          | -         | {'rpcHealthy': True, 'ezsignHealthy': True}
+  - ws_connect             | ok                 | 306 ms    | 
+  - ws_consent_received    | ok                 | -         | {'requestId': 'TX-448102', 'merchantId': 'MCH-1042'}
+  - ws_sync_missed         | ok                 | 527 ms    | {'newCount': 0, 'totalItems': 0}
+
+--- MEMORI SEBELUM ---
+Native Heap    78893    78880        0       76    80844   106100    85599    15769
+  Dalvik Heap    10148     6304     3700       16    13076    31081     7771    23310
+   EGL mtrack    42340    42340        0        0    42340                           
+    GL mtrack   174460   174460        0        0   174460                           
+        TOTAL   406265   341268    49772      141   568296   137181    93370    39079
+         Native Heap:    78880                          80844
+            Graphics:   216800                         216800
+           TOTAL PSS:   406265            TOTAL RSS:   568296       TOTAL SWAP PSS:      141
+
+--- MEMORI SESUDAH ---
+Native Heap    62097    62088        0       57    64040    83296    47248    32144
+  Dalvik Heap     3682     3648        4       53     6428    15584     3896    11688
+   EGL mtrack    58791    58791        0        0    58791                           
+    GL mtrack   173656   173656        0        0   173656                           
+        TOTAL   379704   335011    31124      173   540687    98880    51144    43832
+         Native Heap:    62088                          64040
+            Graphics:   232447                         232447
+           TOTAL PSS:   379704            TOTAL RSS:   540687       TOTAL SWAP PSS:      173
+Delta TOTAL PSS : -26561 KB
+Delta NativeHeap: -16796 KB
+Delta DalvikHeap: -6466 KB
+
+--- FRAME / JANK ---
+Total frames rendered: 127
+Janky frames: 2 (1.57%)
+Janky frames (legacy): 8 (6.30%)
+50th percentile: 7ms
+90th percentile: 13ms
+95th percentile: 24ms
+99th percentile: 40ms
+50th gpu percentile: 4ms
+90th gpu percentile: 5ms
+95th gpu percentile: 6ms
+99th gpu percentile: 11ms

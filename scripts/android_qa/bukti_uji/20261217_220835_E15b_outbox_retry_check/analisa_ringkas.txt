@@ -1,0 +1,91 @@
+=== LAPORAN ANALISA: 20261217_220835_E15b_outbox_retry_check ===
+  scenario      : E15b_outbox_retry_check
+  package       : com.example.qrypta
+  adb_serial    : KJIVAA9DJFQG4TMF
+  device        : Redmi 24094RAD4G (Android 16 SDK 36, arm64-v8a)
+  app_version   : 1.0.0 (1)
+  start_utc     : 2026-12-17T15:08:35Z
+  start_local   : 2026-12-17 22:08:35 +0700
+  end_utc       : 2026-12-17T15:13:23Z
+  end_local     : 2026-12-17 22:13:23 +0700
+Video Bukti     : uji_20261217_220835_p01.mp4 (61.8 MB), uji_20261217_220835_p02.mp4 (3.1 MB)
+Total QA Events : 39
+Error/Crash/NFC : 0
+Zero-PII (R9)   : PASS (0 kebocoran)
+
+--- KRONOLOGI QA EVENTS ---
+  - ws_sync_missed         | ok                 | 218 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 214 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 212 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 222 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 214 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 365 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 240 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 295 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 217 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 221 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 209 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 296 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 211 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 239 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 205 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 204 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 216 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 216 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 211 ms    | {'newCount': 0, 'totalItems': 0}
+  - app_lifecycle          | resumed            | -         | 
+  - ws_sync_missed         | ok                 | 248 ms    | {'newCount': 0, 'totalItems': 0}
+  - health_rpc             | healthy            | 754 ms    | {'chainId': 1337, 'blockNumber': '3147'}
+  - health_ezsign          | healthy            | 764 ms    | 
+  - ws_sync_missed         | ok                 | 304 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 292 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 211 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 1, 'delaySec': 1}
+  - ws_connect             | error              | -         | {'errorType': 'SocketException', 'message': "SocketException: Failed host lookup: 'api.nenorae.my.id' (OS Error: No address associated with hostname, errno = 7)", 'ms': 48}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 2, 'delaySec': 2}
+  - app_boot               | starting           | -         | 
+  - config_validate        | ok                 | -         | 
+  - hive_init              | ok                 | -         | 
+  - startup_sync           | ok                 | 1 ms      | {'recoveredCount': 0}
+  - health_rpc             | healthy            | 847 ms    | {'chainId': 1337, 'blockNumber': '3147'}
+  - health_ezsign          | healthy            | 601 ms    | 
+  - network_recovered      | triggered          | -         | {'rpcHealthy': True, 'ezsignHealthy': True}
+  - ws_connect             | ok                 | 1043 ms   | 
+  - ws_consent_received    | ok                 | -         | {'requestId': 'TX-448102', 'merchantId': 'MCH-1042'}
+  - ws_sync_missed         | ok                 | 940 ms    | {'newCount': 0, 'totalItems': 0}
+
+--- MEMORI SEBELUM ---
+Native Heap    64901    64888        0     6283    67340    97332    45795    47129
+  Dalvik Heap     6601     3908     2556       25    10812    17265     4316    12949
+   EGL mtrack    34146    34146        0        0    34146                           
+    GL mtrack    43403    43403        0        0    43403                           
+        TOTAL   222694   179925    23920    13878   366281   114597    50111    60078
+         Native Heap:    64888                          67340
+            Graphics:    77549                          77549
+           TOTAL PSS:   222694            TOTAL RSS:   366281       TOTAL SWAP PSS:    13878
+
+--- MEMORI SESUDAH ---
+Native Heap    61160    61148        0       55    63592    80224    60904    15500
+  Dalvik Heap     4908     4860        4       40     8964    18488     4622    13866
+   EGL mtrack    56621    56621        0        0    56621                           
+    GL mtrack    26178    26178        0        0    26178                           
+        TOTAL   234432   185319    36244      146   396783    98712    65526    29366
+         Native Heap:    61148                          63592
+            Graphics:    82799                          82799
+           TOTAL PSS:   234432            TOTAL RSS:   396783       TOTAL SWAP PSS:      146
+Delta TOTAL PSS : +11738 KB
+Delta NativeHeap: -3741 KB
+Delta DalvikHeap: -1693 KB
+
+--- FRAME / JANK ---
+Total frames rendered: 123
+Janky frames: 4 (3.25%)
+Janky frames (legacy): 64 (52.03%)
+50th percentile: 21ms
+90th percentile: 36ms
+95th percentile: 65ms
+99th percentile: 150ms
+50th gpu percentile: 4ms
+90th gpu percentile: 9ms
+95th gpu percentile: 9ms
+99th gpu percentile: 13ms

@@ -42,7 +42,18 @@ backups/
 data_hasil_uji_csv/
 visualisasi_hasil_uji/
 dist/
-bukti_uji/
+# Bukti uji Android: abaikan video .mp4, full_logcat.txt, & dump besar (~5.5 GB),
+# tetap izinkan screenshot HP & artefak ringkas untuk dokumentasi skripsi.
+scripts/android_qa/bukti_uji/**
+!scripts/android_qa/bukti_uji/*/
+!scripts/android_qa/bukti_uji/**/*.png
+!scripts/android_qa/bukti_uji/**/*.jpg
+!scripts/android_qa/bukti_uji/**/*.jpeg
+!scripts/android_qa/bukti_uji/*/analisa_ringkas.txt
+!scripts/android_qa/bukti_uji/*/meminfo_timeseries.csv
+!scripts/android_qa/bukti_uji/E22_onchain_calldata_audit.txt
+# Bukan layar error E1 (isinya screenshot home screen/launcher pribadi)
+scripts/android_qa/bukti_uji/20261217_202313_E1_cold_start_offline/screen_error.png
 qris_cards/
 SHA256SUM
 vault-ethereum_0.3.0_linux_amd64.zip

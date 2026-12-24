@@ -1,0 +1,221 @@
+=== LAPORAN ANALISA: 20261217_214809_E7_rpc_down ===
+  scenario      : E7_rpc_down
+  package       : com.example.qrypta
+  adb_serial    : KJIVAA9DJFQG4TMF
+  device        : Redmi 24094RAD4G (Android 16 SDK 36, arm64-v8a)
+  app_version   : 1.0.0 (1)
+  start_utc     : 2026-12-17T14:48:09Z
+  start_local   : 2026-12-17 21:48:09 +0700
+  end_utc       : 2026-12-17T14:59:23Z
+  end_local     : 2026-12-17 21:59:23 +0700
+Video Bukti     : uji_20261217_214809_p01.mp4 (13.9 MB), uji_20261217_214809_p02.mp4 (11.6 MB), uji_20261217_214809_p03.mp4 (27.4 MB), uji_20261217_214809_p04.mp4 (7.1 MB)
+Total QA Events : 169
+Error/Crash/NFC : 0
+Zero-PII (R9)   : PASS (0 kebocoran)
+
+--- KRONOLOGI QA EVENTS ---
+  - ws_sync_missed         | ok                 | 117 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 104 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 100 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 116 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 112 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 113 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 109 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 105 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 114 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 133 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 125 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 114 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 156 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 132 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 131 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 123 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 110 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 125 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 138 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 141 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 104 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 124 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 138 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 124 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 104 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 137 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 104 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 122 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 120 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 118 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 136 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 128 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 119 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 121 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 129 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 132 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 115 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 118 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 125 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 112 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 129 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 145 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 126 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 125 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 122 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 114 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 114 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 142 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 114 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 134 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 105 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 115 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 107 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 123 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 126 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 133 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 107 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 130 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 111 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 138 ms    | {'newCount': 0, 'totalItems': 0}
+  - app_lifecycle          | resumed            | -         | 
+  - ws_sync_missed         | ok                 | 114 ms    | {'newCount': 0, 'totalItems': 0}
+  - health_rpc             | unreachable        | 346 ms    | {'error': 'RPC HTTP Error: status 502'}
+  - health_ezsign          | healthy            | 385 ms    | 
+  - ws_sync_missed         | ok                 | 109 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 137 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 127 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 117 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 99 ms     | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 96 ms     | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 144 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 115 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 105 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 167 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 109 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 126 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 126 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 119 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 119 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 112 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 114 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 112 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 105 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 107 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 112 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 114 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 129 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 114 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 115 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 129 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 144 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 126 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 110 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 112 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 109 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 130 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 107 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 105 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 188 ms    | {'newCount': 0, 'totalItems': 0}
+  - app_lifecycle          | resumed            | -         | 
+  - ws_sync_missed         | ok                 | 113 ms    | {'newCount': 0, 'totalItems': 0}
+  - health_rpc             | unreachable        | 804 ms    | {'error': 'RPC HTTP Error: status 502'}
+  - health_ezsign          | healthy            | 1272 ms   | 
+  - ws_sync_missed         | ok                 | 214 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 113 ms    | {'newCount': 0, 'totalItems': 0}
+  - app_lifecycle          | resumed            | -         | 
+  - ws_sync_missed         | ok                 | 143 ms    | {'newCount': 0, 'totalItems': 0}
+  - health_rpc             | unreachable        | 284 ms    | {'error': 'RPC HTTP Error: status 502'}
+  - health_ezsign          | healthy            | 308 ms    | 
+  - ws_sync_missed         | ok                 | 189 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 103 ms    | {'newCount': 0, 'totalItems': 0}
+  - qris_pay               | start              | -         | {'merchantId': 'MCH-3311', 'amountIdr': 25000}
+  - ws_sync_missed         | ok                 | 139 ms    | {'newCount': 0, 'totalItems': 0}
+  - qris_pay               | error              | -         | {'errorType': 'ValidationFailure', 'message': 'ValidationFailure: Format data atau JSON tidak valid: Unexpected character.', 'merchantId': 'MCH-3311', 'ms': 8369}
+  - app_lifecycle          | resumed            | -         | 
+  - ws_sync_missed         | ok                 | 116 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 109 ms    | {'newCount': 0, 'totalItems': 0}
+  - health_rpc             | unreachable        | 1041 ms   | {'error': 'RPC HTTP Error: status 502'}
+  - health_ezsign          | healthy            | 1009 ms   | 
+  - qris_pay               | start              | -         | {'merchantId': 'MCH-3311', 'amountIdr': 25000}
+  - ws_sync_missed         | ok                 | 148 ms    | {'newCount': 0, 'totalItems': 0}
+  - app_lifecycle          | resumed            | -         | 
+  - tx_recovery            | done               | -         | {'unresolvedCount': 1, 'recoveredCount': 1, 'confirmedCount': 0}
+  - qris_pay               | error              | -         | {'errorType': 'ValidationFailure', 'message': 'ValidationFailure: Format data atau JSON tidak valid: Unexpected character.', 'merchantId': 'MCH-3311', 'ms': 4147}
+  - ws_sync_missed         | ok                 | 124 ms    | {'newCount': 0, 'totalItems': 0}
+  - health_rpc             | unreachable        | 352 ms    | {'error': 'RPC HTTP Error: status 502'}
+  - health_ezsign          | healthy            | 271 ms    | 
+  - ws_sync_missed         | ok                 | 108 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 129 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 121 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 123 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 108 ms    | {'newCount': 0, 'totalItems': 0}
+  - qris_pay               | start              | -         | {'merchantId': 'MCH-3311', 'amountIdr': 25000}
+  - ws_sync_missed         | ok                 | 110 ms    | {'newCount': 0, 'totalItems': 0}
+  - app_lifecycle          | resumed            | -         | 
+  - ws_sync_missed         | ok                 | 144 ms    | {'newCount': 0, 'totalItems': 0}
+  - qris_pay               | error              | -         | {'errorType': 'ValidationFailure', 'message': 'ValidationFailure: Format data atau JSON tidak valid: Unexpected character.', 'merchantId': 'MCH-3311', 'ms': 4310}
+  - health_rpc             | unreachable        | 1389 ms   | {'error': 'RPC HTTP Error: status 502'}
+  - health_ezsign          | healthy            | 1359 ms   | 
+  - ws_sync_missed         | ok                 | 112 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 124 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 107 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 114 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 107 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 113 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 120 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 131 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 121 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 128 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 105 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 94 ms     | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 110 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 121 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 123 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 110 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 139 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 114 ms    | {'newCount': 0, 'totalItems': 0}
+  - health_rpc             | healthy            | 997 ms    | {'chainId': 1337, 'blockNumber': '3136'}
+  - health_ezsign          | healthy            | 1045 ms   | 
+  - network_recovered      | triggered          | -         | {'rpcHealthy': True, 'ezsignHealthy': False}
+  - ws_sync_missed         | ok                 | 111 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 103 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 120 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 126 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 123 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 105 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 119 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 119 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 121 ms    | {'newCount': 0, 'totalItems': 0}
+
+--- MEMORI SEBELUM ---
+Native Heap    41393    41380        0     7642    43832    84572    57664    22810
+  Dalvik Heap     7387     4692     2556       13    11600    19152     4788    14364
+   EGL mtrack    60962    60962        0        0    60962                           
+    GL mtrack    44247    44247        0        0    44247                           
+        TOTAL   238951   181205    28376    15398   390157   103724    62452    37174
+         Native Heap:    41380                          43832
+            Graphics:   105209                         105209
+           TOTAL PSS:   238951            TOTAL RSS:   390157       TOTAL SWAP PSS:    15398
+
+--- MEMORI SESUDAH ---
+Native Heap    65057    65044        0     6426    67496    94768    59773    30966
+  Dalvik Heap     7339     4644     2556       25    11552    18609     4652    13957
+   EGL mtrack    53181    53181        0        0    53181                           
+    GL mtrack   174562   174562        0        0   174562                           
+        TOTAL   386889   331387    27888    14018   539095   113377    64425    44923
+         Native Heap:    65044                          67496
+            Graphics:   227743                         227743
+           TOTAL PSS:   386889            TOTAL RSS:   539095       TOTAL SWAP PSS:    14018
+Delta TOTAL PSS : +147938 KB [PERINGATAN LEAK >50MB]
+Delta NativeHeap: +23664 KB
+Delta DalvikHeap: -48 KB
+
+--- FRAME / JANK ---
+Total frames rendered: 479
+Janky frames: 14 (2.92%)
+Janky frames (legacy): 239 (49.90%)
+50th percentile: 18ms
+90th percentile: 61ms
+95th percentile: 85ms
+99th percentile: 150ms
+50th gpu percentile: 4ms
+90th gpu percentile: 8ms
+95th gpu percentile: 10ms
+99th gpu percentile: 18ms

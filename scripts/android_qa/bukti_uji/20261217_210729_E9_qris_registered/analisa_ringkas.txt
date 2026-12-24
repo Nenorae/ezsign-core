@@ -1,0 +1,62 @@
+=== LAPORAN ANALISA: 20261217_210729_E9_qris_registered ===
+  scenario      : E9_qris_registered
+  package       : com.example.qrypta
+  adb_serial    : KJIVAA9DJFQG4TMF
+  device        : Redmi 24094RAD4G (Android 16 SDK 36, arm64-v8a)
+  app_version   : 1.0.0 (1)
+  start_utc     : 2026-12-17T14:07:29Z
+  start_local   : 2026-12-17 21:07:29 +0700
+  end_utc       : 2026-12-17T14:11:43Z
+  end_local     : 2026-12-17 21:11:43 +0700
+Video Bukti     : uji_20261217_210729_p01.mp4 (17.7 MB), uji_20261217_210729_p02.mp4 (7.7 MB)
+Total QA Events : 9
+Error/Crash/NFC : 0
+Zero-PII (R9)   : PASS (0 kebocoran)
+TX Hashes       : 0x1443158af4e2a09b136eee9d5a0b717ded5174a0079eb7eb3edd06dc2c0530e3
+
+--- KRONOLOGI QA EVENTS ---
+  - qris_pay               | start              | -         | {'merchantId': 'MCH-3311', 'amountIdr': 50000}
+  - app_lifecycle          | resumed            | -         | 
+  - health_rpc             | healthy            | 390 ms    | {'chainId': 1337, 'blockNumber': '3080'}
+  - health_ezsign          | healthy            | 400 ms    | 
+  - ws_sync_missed         | ok                 | 496 ms    | {'newCount': 0, 'totalItems': 0}
+  - wallet_nonce           | assigned           | -         | {'nonce': 0, 'rpcPending': 0}
+  - qris_pay               | broadcast_ok       | -         | {'txHash': '0x1443158af4e2a09b136eee9d5a0b717ded5174a0079eb7eb3edd06dc2c0530e3', 'merchantId': 'MCH-3311'}
+  - tx_poll_receipt        | ok                 | 2122 ms   | {'txHash': '0x1443158af4e2a09b136eee9d5a0b717ded5174a0079eb7eb3edd06dc2c0530e3', 'blockNumber': 3081}
+  - qris_pay               | ok                 | 6842 ms   | {'txHash': '0x1443158af4e2a09b136eee9d5a0b717ded5174a0079eb7eb3edd06dc2c0530e3', 'payRef': 'PAY-146825', 'merchantId': 'MCH-3311', 'amountIdr': 50000}
+
+--- MEMORI SEBELUM ---
+Native Heap    41410    41396        0       67    43848    79132    37147    37680
+  Dalvik Heap     6417     3708     2580       14    10616    17533     4383    13150
+   EGL mtrack    34146    34146        0        0    34146                           
+    GL mtrack    24200    24200        0        0    24200                           
+        TOTAL   181294   142858    29664      118   342610    96665    41530    50830
+         Native Heap:    41396                          43848
+            Graphics:    58346                          58346
+           TOTAL PSS:   181294            TOTAL RSS:   342610       TOTAL SWAP PSS:      118
+
+--- MEMORI SESUDAH ---
+Native Heap    67550    67536        0       66    69988    86128    71860    11326
+  Dalvik Heap     8515     5804     2580       14    12712    18861     4716    14145
+   EGL mtrack    57522    57522        0        0    57522                           
+    GL mtrack   173230   173230        0        0   173230                           
+        TOTAL   392169   344972    30468      116   561452   104989    76576    25471
+         Native Heap:    67536                          69988
+            Graphics:   230752                         230752
+           TOTAL PSS:   392169            TOTAL RSS:   561452       TOTAL SWAP PSS:      116
+Delta TOTAL PSS : +210875 KB [PERINGATAN LEAK >50MB]
+Delta NativeHeap: +26140 KB
+Delta DalvikHeap: +2098 KB
+
+--- FRAME / JANK ---
+Total frames rendered: 116
+Janky frames: 2 (1.72%)
+Janky frames (legacy): 32 (27.59%)
+50th percentile: 11ms
+90th percentile: 36ms
+95th percentile: 46ms
+99th percentile: 93ms
+50th gpu percentile: 3ms
+90th gpu percentile: 9ms
+95th gpu percentile: 10ms
+99th gpu percentile: 11ms

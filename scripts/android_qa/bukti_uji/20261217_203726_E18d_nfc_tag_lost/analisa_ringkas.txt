@@ -1,0 +1,64 @@
+=== LAPORAN ANALISA: 20261217_203726_E18d_nfc_tag_lost ===
+  scenario      : E18d_nfc_tag_lost
+  package       : com.example.qrypta
+  adb_serial    : KJIVAA9DJFQG4TMF
+  device        : Redmi 24094RAD4G (Android 16 SDK 36, arm64-v8a)
+  app_version   : 1.0.0 (1)
+  start_utc     : 2026-12-17T13:37:26Z
+  start_local   : 2026-12-17 20:37:26 +0700
+  end_utc       : 2026-12-17T13:39:52Z
+  end_local     : 2026-12-17 20:39:52 +0700
+Video Bukti     : uji_20261217_203726_p01.mp4 (51.4 MB)
+Total QA Events : 8
+Error/Crash/NFC : 2
+Zero-PII (R9)   : PASS (0 kebocoran)
+
+--- TEMUAN ERROR / CRASH / NFC ---
+  [!] NfcTagLost"}}
+  [!] NfcTagLost"}}
+
+--- KRONOLOGI QA EVENTS ---
+  - nfc_session            | waiting_tag        | -         | 
+  - nfc_card_access        | pace_supported     | -         | {'protocol': 'PACE-ECDH-GM-AES-CBC-CMAC-128'}
+  - nfc_secure_channel     | ok                 | 89 ms     | {'protocol': 'BAC'}
+  - nfc_ef_com             | ok                 | 102 ms    | 
+  - nfc_dg1                | ok                 | 121 ms    | {'bytes': 93}
+  - nfc_mrz_consistency    | ok                 | -         | 
+  - nfc_session            | error              | -         | {'failureType': 'NfcTagLost'}
+  - nfc_flow               | error              | -         | {'failureType': 'NfcTagLost'}
+
+--- MEMORI SEBELUM ---
+Native Heap   104522   104508        0       65   106976   135588   120718    10847
+  Dalvik Heap     7846     5132     2576       14    12020    30526     7632    22894
+   EGL mtrack    29438    29438        0        0    29438                           
+    GL mtrack    23825    23825        0        0    23825                           
+        TOTAL   265489   198275    51264      115   432631   166114   128350    33741
+         Native Heap:   104508                         106976
+            Graphics:    53263                          53263
+           TOTAL PSS:   265489            TOTAL RSS:   432631       TOTAL SWAP PSS:      115
+
+--- MEMORI SESUDAH ---
+Native Heap    66346    66332        0       65    68800    95816    70008    22499
+  Dalvik Heap     8078     5364     2576       14    12252    29359     7340    22019
+   EGL mtrack    20487    20487        0        0    20487                           
+    GL mtrack    24613    24613        0        0    24613                           
+        TOTAL   212526   152488    52068      115   372448   125175    77348    44518
+         Native Heap:    66332                          68800
+            Graphics:    45100                          45100
+           TOTAL PSS:   212526            TOTAL RSS:   372448       TOTAL SWAP PSS:      115
+Delta TOTAL PSS : -52963 KB
+Delta NativeHeap: -38176 KB
+Delta DalvikHeap: +232 KB
+
+--- FRAME / JANK ---
+Total frames rendered: 0
+Janky frames: 0 (0.00%)
+Janky frames (legacy): 0 (0.00%)
+50th percentile: 4950ms
+90th percentile: 4950ms
+95th percentile: 4950ms
+99th percentile: 4950ms
+50th gpu percentile: 4950ms
+90th gpu percentile: 4950ms
+95th gpu percentile: 4950ms
+99th gpu percentile: 4950ms

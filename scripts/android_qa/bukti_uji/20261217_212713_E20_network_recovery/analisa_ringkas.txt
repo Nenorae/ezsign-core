@@ -1,0 +1,87 @@
+=== LAPORAN ANALISA: 20261217_212713_E20_network_recovery ===
+  scenario      : E20_network_recovery
+  package       : com.example.qrypta
+  adb_serial    : KJIVAA9DJFQG4TMF
+  device        : Redmi 24094RAD4G (Android 16 SDK 36, arm64-v8a)
+  app_version   : 1.0.0 (1)
+  start_utc     : 2026-12-17T14:27:13Z
+  start_local   : 2026-12-17 21:27:13 +0700
+  end_utc       : 2026-12-17T14:32:05Z
+  end_local     : 2026-12-17 21:32:05 +0700
+Video Bukti     : uji_20261217_212713_p01.mp4 (68.4 MB), uji_20261217_212713_p02.mp4 (3.0 MB)
+Total QA Events : 34
+Error/Crash/NFC : 0
+Zero-PII (R9)   : PASS (0 kebocoran)
+TX Hashes       : 0xde063f2951763884cda74cdb3645f669812923410d1fb190fcd342c9fc10a976
+
+--- KRONOLOGI QA EVENTS ---
+  - ws_reconnect           | scheduled          | -         | {'attempt': 1, 'delaySec': 1}
+  - ws_connect             | error              | -         | {'errorType': 'SocketException', 'message': "SocketException: Failed host lookup: 'api.nenorae.my.id' (OS Error: No address associated with hostname, errno = 7)", 'ms': 39}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 2, 'delaySec': 2}
+  - ws_connect             | error              | -         | {'errorType': 'SocketException', 'message': "SocketException: Failed host lookup: 'api.nenorae.my.id' (OS Error: No address associated with hostname, errno = 7)", 'ms': 48}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 3, 'delaySec': 4}
+  - ws_connect             | ok                 | 325 ms    | 
+  - ws_consent_received    | duplicate          | -         | {'requestId': 'TX-448102'}
+  - ws_sync_missed         | ok                 | 260 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 95 ms     | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 98 ms     | {'newCount': 0, 'totalItems': 0}
+  - qris_pay               | start              | -         | {'merchantId': 'MCH-3311', 'amountIdr': 25000}
+  - qris_pay               | error              | -         | {'errorType': 'ValidationFailure', 'message': 'ValidationFailure: Otorisasi biometrik/PIN dibatalkan atau gagal.', 'merchantId': 'MCH-3311', 'ms': 2089}
+  - qris_pay               | start              | -         | {'merchantId': 'MCH-3311', 'amountIdr': 25000}
+  - ws_sync_missed         | ok                 | 130 ms    | {'newCount': 0, 'totalItems': 0}
+  - wallet_nonce           | assigned           | -         | {'nonce': 4, 'rpcPending': 4}
+  - qris_pay               | broadcast_ok       | -         | {'txHash': '0xde063f2951763884cda74cdb3645f669812923410d1fb190fcd342c9fc10a976', 'merchantId': 'MCH-3311'}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 1, 'delaySec': 1}
+  - ws_connect             | error              | -         | {'errorType': 'SocketException', 'message': 'SocketException: Connection failed (OS Error: Network is unreachable, errno = 101), address = api.nenorae.my.id, port = 443', 'ms': 22}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 2, 'delaySec': 2}
+  - tx_poll_receipt        | ok                 | 4339 ms   | {'txHash': '0xde063f2951763884cda74cdb3645f669812923410d1fb190fcd342c9fc10a976', 'blockNumber': 3106}
+  - ws_connect             | ok                 | 364 ms    | 
+  - ws_consent_received    | duplicate          | -         | {'requestId': 'TX-448102'}
+  - ws_sync_missed         | ok                 | 339 ms    | {'newCount': 0, 'totalItems': 0}
+  - qris_pay               | ok                 | 8911 ms   | {'txHash': '0xde063f2951763884cda74cdb3645f669812923410d1fb190fcd342c9fc10a976', 'payRef': 'PAY-767939', 'merchantId': 'MCH-3311', 'amountIdr': 25000}
+  - app_boot               | starting           | -         | 
+  - config_validate        | ok                 | -         | 
+  - hive_init              | ok                 | -         | 
+  - startup_sync           | ok                 | 1 ms      | {'recoveredCount': 0}
+  - health_rpc             | healthy            | 390 ms    | {'chainId': 1337, 'blockNumber': '3107'}
+  - health_ezsign          | healthy            | 338 ms    | 
+  - network_recovered      | triggered          | -         | {'rpcHealthy': True, 'ezsignHealthy': True}
+  - ws_connect             | ok                 | 540 ms    | 
+  - ws_consent_received    | ok                 | -         | {'requestId': 'TX-448102', 'merchantId': 'MCH-1042'}
+  - ws_sync_missed         | ok                 | 588 ms    | {'newCount': 0, 'totalItems': 0}
+
+--- MEMORI SEBELUM ---
+Native Heap    70444    70432        0       61    72872    91068    65522    21374
+  Dalvik Heap     7854     5148     2576       13    12056    18093     4524    13569
+   EGL mtrack    66839    66839        0        0    66839                           
+    GL mtrack    25789    25789        0        0    25789                           
+        TOTAL   258001   209852    32108      109   425944   109161    70046    34943
+         Native Heap:    70432                          72872
+            Graphics:    92628                          92628
+           TOTAL PSS:   258001            TOTAL RSS:   425944       TOTAL SWAP PSS:      109
+
+--- MEMORI SESUDAH ---
+Native Heap    60640    60628        0       61    63076    80052    56837    18411
+  Dalvik Heap     4771     4720        8       42     8828    18376     4594    13782
+   EGL mtrack    60194    60194        0        0    60194                           
+    GL mtrack    25303    25303        0        0    25303                           
+        TOTAL   229335   185785    29236      155   394005    98428    61431    32193
+         Native Heap:    60628                          63076
+            Graphics:    85497                          85497
+           TOTAL PSS:   229335            TOTAL RSS:   394005       TOTAL SWAP PSS:      155
+Delta TOTAL PSS : -28666 KB
+Delta NativeHeap: -9804 KB
+Delta DalvikHeap: -3083 KB
+
+--- FRAME / JANK ---
+Total frames rendered: 123
+Janky frames: 5 (4.07%)
+Janky frames (legacy): 75 (60.98%)
+50th percentile: 24ms
+90th percentile: 57ms
+95th percentile: 93ms
+99th percentile: 150ms
+50th gpu percentile: 3ms
+90th gpu percentile: 9ms
+95th gpu percentile: 10ms
+99th gpu percentile: 13ms

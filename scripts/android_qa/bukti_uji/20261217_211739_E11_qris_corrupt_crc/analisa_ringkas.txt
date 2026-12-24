@@ -1,0 +1,52 @@
+=== LAPORAN ANALISA: 20261217_211739_E11_qris_corrupt_crc ===
+  scenario      : E11_qris_corrupt_crc
+  package       : com.example.qrypta
+  adb_serial    : KJIVAA9DJFQG4TMF
+  device        : Redmi 24094RAD4G (Android 16 SDK 36, arm64-v8a)
+  app_version   : 1.0.0 (1)
+  start_utc     : 2026-12-17T14:17:39Z
+  start_local   : 2026-12-17 21:17:39 +0700
+  end_utc       : 2026-12-17T14:20:36Z
+  end_local     : 2026-12-17 21:20:36 +0700
+Video Bukti     : uji_20261217_211739_p01.mp4 (39.3 MB)
+Total QA Events : 10
+Error/Crash/NFC : 0
+Zero-PII (R9)   : PASS (0 kebocoran)
+
+--- KRONOLOGI QA EVENTS ---
+  - app_boot               | starting           | -         | 
+  - config_validate        | ok                 | -         | 
+  - hive_init              | ok                 | -         | 
+  - startup_sync           | ok                 | 4 ms      | {'recoveredCount': 0}
+  - health_rpc             | healthy            | 403 ms    | {'chainId': 1337, 'blockNumber': '3091'}
+  - health_ezsign          | healthy            | 546 ms    | 
+  - network_recovered      | triggered          | -         | {'rpcHealthy': True, 'ezsignHealthy': True}
+  - ws_connect             | ok                 | 521 ms    | 
+  - ws_consent_received    | ok                 | -         | {'requestId': 'TX-448102', 'merchantId': 'MCH-1042'}
+  - ws_sync_missed         | ok                 | 444 ms    | {'newCount': 0, 'totalItems': 0}
+
+--- MEMORI SEBELUM ---
+(app belum berjalan - cold start)
+
+--- MEMORI SESUDAH ---
+Native Heap    57173    57160        0       66    59608    76784    40901    31550
+  Dalvik Heap     4041     3988        8       43     8092    16344     4086    12258
+   EGL mtrack    34146    34146        0        0    34146                           
+    GL mtrack    23515    23515        0        0    23515                           
+        TOTAL   191940   154605    29472      163   349965    93128    44987    43808
+         Native Heap:    57160                          59608
+            Graphics:    57661                          57661
+           TOTAL PSS:   191940            TOTAL RSS:   349965       TOTAL SWAP PSS:      163
+
+--- FRAME / JANK ---
+Total frames rendered: 123
+Janky frames: 3 (2.44%)
+Janky frames (legacy): 43 (34.96%)
+50th percentile: 12ms
+90th percentile: 36ms
+95th percentile: 44ms
+99th percentile: 150ms
+50th gpu percentile: 4ms
+90th gpu percentile: 7ms
+95th gpu percentile: 9ms
+99th gpu percentile: 16ms

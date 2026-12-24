@@ -1,0 +1,144 @@
+=== LAPORAN ANALISA: 20261224_173249_E18e_nfc_dg2_leak_retry ===
+  scenario      : E18e_nfc_dg2_leak_retry
+  package       : com.example.qrypta
+  adb_serial    : KJIVAA9DJFQG4TMF
+  device        : Redmi 24094RAD4G (Android 16 SDK 36, arm64-v8a)
+  app_version   : 1.0.0 (1)
+  start_utc     : 2026-12-24T10:32:50Z
+  start_local   : 2026-12-24 17:32:50 +0700
+  note          : lightweight_no_screenrecord_thermal_safe_timeseries_10s
+  end_utc       : 2026-12-24T10:42:02Z
+  end_local     : 2026-12-24 17:42:02 +0700
+Video Bukti     : tidak ada
+Total QA Events : 100
+Error/Crash/NFC : 0
+Zero-PII (R9)   : PASS (0 kebocoran)
+BTIDs           : BTID-2026-7084-4622
+
+--- KRONOLOGI QA EVENTS ---
+  - app_boot               | starting           | -         | 
+  - config_validate        | ok                 | -         | 
+  - hive_init              | ok                 | -         | 
+  - startup_sync           | ok                 | 0 ms      | {'recoveredCount': 0}
+  - health_rpc             | unreachable        | 321 ms    | {'error': 'RPC HTTP Error: status 502'}
+  - health_ezsign          | healthy            | 270 ms    | 
+  - network_recovered      | triggered          | -         | {'rpcHealthy': False, 'ezsignHealthy': True}
+  - app_lifecycle          | resumed            | -         | 
+  - mrz_camera_init        | ok                 | -         | 
+  - health_rpc             | unreachable        | 211 ms    | {'error': 'RPC HTTP Error: status 502'}
+  - health_ezsign          | healthy            | 403 ms    | 
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 19}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 18}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 26}
+  - mrz_consensus          | ok                 | 18026 ms  | {'valid': True}
+  - nfc_session            | waiting_tag        | -         | 
+  - nfc_card_access        | pace_supported     | -         | {'protocol': 'PACE-ECDH-GM-AES-CBC-CMAC-128'}
+  - nfc_secure_channel     | ok                 | 72 ms     | {'protocol': 'BAC'}
+  - nfc_ef_com             | ok                 | 94 ms     | 
+  - nfc_dg1                | ok                 | 101 ms    | {'bytes': 93}
+  - nfc_mrz_consistency    | ok                 | -         | 
+  - nfc_dg2_read           | ok                 | 4337 ms   | {'bytes': 12811}
+  - nfc_dg2_decode         | ok                 | 22 ms     | {'format': 'PassportFaceImageFormat.jpeg', 'width': 300, 'height': 400, 'bytes': 12733}
+  - nfc_ef_sod             | ok                 | 901 ms    | {'bytes': 2247}
+  - nfc_passive_auth       | unverifiedNoTrustAnchor | 13 ms     | {'dg1Match': True, 'dg2Match': True}
+  - nfc_read_passport      | ok                 | 5627 ms   | 
+  - nfc_flow               | ok                 | 5627 ms   | {'dg2Bytes': 12811, 'paStatus': 'unverifiedNoTrustAnchor', 'faceFormat': 'PassportFaceImageFormat.jpeg'}
+  - app_lifecycle          | resumed            | -         | 
+  - health_rpc             | unreachable        | 2271 ms   | {'error': 'RPC HTTP Error: status 502'}
+  - health_ezsign          | healthy            | 2389 ms   | 
+  - liveness_sim           | done               | -         | {'mode': 'SIMULATED'}
+  - btid_immigration_lookup | ok                 | 227 ms    | {'source': 'immigration_authority'}
+  - btid_issue             | ok                 | 146 ms    | {'btid': 'BTID-2026-7084-4622', 'wallet': '357275c9B8471dB015691D74ef5C159bCe84b237', 'livenessMode': 'SIMULATED'}
+  - photo_vault_save       | ok                 | -         | {'bytes': 12733}
+  - mrz_camera_init        | ok                 | -         | 
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 15}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 15}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 27}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 31}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 29}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 28}
+  - mrz_consensus          | ok                 | 27510 ms  | {'valid': True}
+  - nfc_session            | waiting_tag        | -         | 
+  - nfc_card_access        | pace_supported     | -         | {'protocol': 'PACE-ECDH-GM-AES-CBC-CMAC-128'}
+  - nfc_secure_channel     | ok                 | 63 ms     | {'protocol': 'BAC'}
+  - nfc_ef_com             | ok                 | 89 ms     | 
+  - nfc_dg1                | ok                 | 96 ms     | {'bytes': 93}
+  - nfc_mrz_consistency    | ok                 | -         | 
+  - nfc_dg2_read           | ok                 | 4031 ms   | {'bytes': 12811}
+  - nfc_dg2_decode         | ok                 | 19 ms     | {'format': 'PassportFaceImageFormat.jpeg', 'width': 300, 'height': 400, 'bytes': 12733}
+  - nfc_ef_sod             | ok                 | 922 ms    | {'bytes': 2247}
+  - nfc_passive_auth       | unverifiedNoTrustAnchor | 7 ms      | {'dg1Match': True, 'dg2Match': True}
+  - nfc_read_passport      | ok                 | 5302 ms   | 
+  - nfc_flow               | ok                 | 5302 ms   | {'dg2Bytes': 12811, 'paStatus': 'unverifiedNoTrustAnchor', 'faceFormat': 'PassportFaceImageFormat.jpeg'}
+  - mrz_camera_init        | ok                 | -         | 
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 13}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 26}
+  - mrz_consensus          | ok                 | 9554 ms   | {'valid': True}
+  - nfc_session            | waiting_tag        | -         | 
+  - nfc_card_access        | pace_supported     | -         | {'protocol': 'PACE-ECDH-GM-AES-CBC-CMAC-128'}
+  - nfc_secure_channel     | ok                 | 65 ms     | {'protocol': 'BAC'}
+  - nfc_ef_com             | ok                 | 79 ms     | 
+  - nfc_dg1                | ok                 | 92 ms     | {'bytes': 93}
+  - nfc_mrz_consistency    | ok                 | -         | 
+  - nfc_dg2_read           | ok                 | 3904 ms   | {'bytes': 12811}
+  - nfc_dg2_decode         | ok                 | 16 ms     | {'format': 'PassportFaceImageFormat.jpeg', 'width': 300, 'height': 400, 'bytes': 12733}
+  - nfc_ef_sod             | ok                 | 837 ms    | {'bytes': 2247}
+  - nfc_passive_auth       | unverifiedNoTrustAnchor | 9 ms      | {'dg1Match': True, 'dg2Match': True}
+  - nfc_read_passport      | ok                 | 5089 ms   | 
+  - nfc_flow               | ok                 | 5089 ms   | {'dg2Bytes': 12811, 'paStatus': 'unverifiedNoTrustAnchor', 'faceFormat': 'PassportFaceImageFormat.jpeg'}
+  - mrz_camera_init        | ok                 | -         | 
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 18}
+  - mrz_consensus          | ok                 | 12115 ms  | {'valid': True}
+  - nfc_session            | waiting_tag        | -         | 
+  - nfc_card_access        | pace_supported     | -         | {'protocol': 'PACE-ECDH-GM-AES-CBC-CMAC-128'}
+  - nfc_secure_channel     | ok                 | 74 ms     | {'protocol': 'BAC'}
+  - nfc_ef_com             | ok                 | 94 ms     | 
+  - nfc_dg1                | ok                 | 104 ms    | {'bytes': 93}
+  - nfc_mrz_consistency    | ok                 | -         | 
+  - nfc_dg2_read           | ok                 | 3813 ms   | {'bytes': 12811}
+  - nfc_dg2_decode         | ok                 | 19 ms     | {'format': 'PassportFaceImageFormat.jpeg', 'width': 300, 'height': 400, 'bytes': 12733}
+  - nfc_ef_sod             | ok                 | 957 ms    | {'bytes': 2247}
+  - nfc_passive_auth       | unverifiedNoTrustAnchor | 8 ms      | {'dg1Match': True, 'dg2Match': True}
+  - nfc_read_passport      | ok                 | 5169 ms   | 
+  - nfc_flow               | ok                 | 5169 ms   | {'dg2Bytes': 12811, 'paStatus': 'unverifiedNoTrustAnchor', 'faceFormat': 'PassportFaceImageFormat.jpeg'}
+  - mrz_camera_init        | ok                 | -         | 
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 6}
+  - mrz_consensus          | ok                 | 6399 ms   | {'valid': True}
+  - nfc_session            | waiting_tag        | -         | 
+  - nfc_card_access        | pace_supported     | -         | {'protocol': 'PACE-ECDH-GM-AES-CBC-CMAC-128'}
+  - nfc_secure_channel     | ok                 | 88 ms     | {'protocol': 'BAC'}
+  - nfc_ef_com             | ok                 | 81 ms     | 
+  - nfc_dg1                | ok                 | 90 ms     | {'bytes': 93}
+  - nfc_mrz_consistency    | ok                 | -         | 
+  - nfc_dg2_read           | ok                 | 3824 ms   | {'bytes': 12811}
+  - nfc_dg2_decode         | ok                 | 22 ms     | {'format': 'PassportFaceImageFormat.jpeg', 'width': 300, 'height': 400, 'bytes': 12733}
+  - nfc_ef_sod             | ok                 | 932 ms    | {'bytes': 2247}
+  - nfc_passive_auth       | unverifiedNoTrustAnchor | 7 ms      | {'dg1Match': True, 'dg2Match': True}
+  - nfc_read_passport      | ok                 | 5191 ms   | 
+  - nfc_flow               | ok                 | 5191 ms   | {'dg2Bytes': 12811, 'paStatus': 'unverifiedNoTrustAnchor', 'faceFormat': 'PassportFaceImageFormat.jpeg'}
+
+--- MEMORI SEBELUM ---
+(app belum berjalan - cold start)
+
+--- MEMORI SESUDAH ---
+Native Heap    35141    35128        0       77    37096    65456    38790    22509
+  Dalvik Heap     6955     3096     3736       16     9868    27006     6752    20254
+   EGL mtrack    20487    20487        0        0    20487                           
+    GL mtrack    43607    43607        0        0    43607                           
+        TOTAL   195447   138618    49828      144   348342    92462    45542    42763
+         Native Heap:    35128                          37096
+            Graphics:    64094                          64094
+           TOTAL PSS:   195447            TOTAL RSS:   348342       TOTAL SWAP PSS:      144
+
+--- FRAME / JANK ---
+Total frames rendered: 3
+Janky frames: 0 (0.00%)
+Janky frames (legacy): 0 (0.00%)
+50th percentile: 12ms
+90th percentile: 12ms
+95th percentile: 12ms
+99th percentile: 12ms
+50th gpu percentile: 5ms
+90th gpu percentile: 5ms
+95th gpu percentile: 5ms
+99th gpu percentile: 5ms

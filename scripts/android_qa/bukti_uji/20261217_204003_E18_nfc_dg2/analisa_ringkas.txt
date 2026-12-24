@@ -1,0 +1,68 @@
+=== LAPORAN ANALISA: 20261217_204003_E18_nfc_dg2 ===
+  scenario      : E18_nfc_dg2
+  package       : com.example.qrypta
+  adb_serial    : KJIVAA9DJFQG4TMF
+  device        : Redmi 24094RAD4G (Android 16 SDK 36, arm64-v8a)
+  app_version   : 1.0.0 (1)
+  start_utc     : 2026-12-17T13:40:03Z
+  start_local   : 2026-12-17 20:40:03 +0700
+  end_utc       : 2026-12-17T13:43:18Z
+  end_local     : 2026-12-17 20:43:18 +0700
+Video Bukti     : uji_20261217_204003_p01.mp4 (92.7 MB), uji_20261217_204003_p02.mp4 (11.2 MB)
+Total QA Events : 16
+Error/Crash/NFC : 0
+Zero-PII (R9)   : PASS (0 kebocoran)
+
+--- KRONOLOGI QA EVENTS ---
+  - nfc_session            | waiting_tag        | -         | 
+  - nfc_card_access        | pace_supported     | -         | {'protocol': 'PACE-ECDH-GM-AES-CBC-CMAC-128'}
+  - nfc_secure_channel     | ok                 | 78 ms     | {'protocol': 'BAC'}
+  - nfc_ef_com             | ok                 | 96 ms     | 
+  - nfc_dg1                | ok                 | 117 ms    | {'bytes': 93}
+  - nfc_mrz_consistency    | ok                 | -         | 
+  - nfc_dg2_read           | ok                 | 3715 ms   | {'bytes': 12811}
+  - nfc_dg2_decode         | ok                 | 12 ms     | {'format': 'PassportFaceImageFormat.jpeg', 'width': 300, 'height': 400, 'bytes': 12733}
+  - nfc_ef_sod             | ok                 | 719 ms    | {'bytes': 2247}
+  - nfc_passive_auth       | unverifiedNoTrustAnchor | 5 ms      | {'dg1Match': True, 'dg2Match': True}
+  - nfc_read_passport      | ok                 | 4837 ms   | 
+  - nfc_flow               | ok                 | 4837 ms   | {'dg2Bytes': 12811, 'paStatus': 'unverifiedNoTrustAnchor', 'faceFormat': 'PassportFaceImageFormat.jpeg'}
+  - app_lifecycle          | resumed            | -         | 
+  - health_rpc             | healthy            | 451 ms    | {'chainId': 1337, 'blockNumber': '3050'}
+  - health_ezsign          | healthy            | 433 ms    | 
+  - liveness_sim           | done               | -         | {'mode': 'SIMULATED'}
+
+--- MEMORI SEBELUM ---
+Native Heap    65574    65560        0       65    68028    96072    38509    54023
+  Dalvik Heap     6422     3708     2576       14    10596    28143     7036    21107
+   EGL mtrack    20487    20487        0        0    20487                           
+    GL mtrack    24613    24613        0        0    24613                           
+        TOTAL   209969   150020    51912      115   369980   124215    45545    75130
+         Native Heap:    65560                          68028
+            Graphics:    45100                          45100
+           TOTAL PSS:   209969            TOTAL RSS:   369980       TOTAL SWAP PSS:      115
+
+--- MEMORI SESUDAH ---
+Native Heap    32614    32600        0       65    35064    92664    36658    52592
+  Dalvik Heap     6341     3628     2576       14    10516    28159     7040    21119
+   EGL mtrack    20487    20487        0        0    20487                           
+    GL mtrack    41883    41883        0        0    41883                           
+        TOTAL   193619   134230    51352      115   353978   120823    43698    73711
+         Native Heap:    32600                          35064
+            Graphics:    62370                          62370
+           TOTAL PSS:   193619            TOTAL RSS:   353978       TOTAL SWAP PSS:      115
+Delta TOTAL PSS : -16350 KB
+Delta NativeHeap: -32960 KB
+Delta DalvikHeap: -81 KB
+
+--- FRAME / JANK ---
+Total frames rendered: 0
+Janky frames: 0 (0.00%)
+Janky frames (legacy): 0 (0.00%)
+50th percentile: 4950ms
+90th percentile: 4950ms
+95th percentile: 4950ms
+99th percentile: 4950ms
+50th gpu percentile: 4950ms
+90th gpu percentile: 4950ms
+95th gpu percentile: 4950ms
+99th gpu percentile: 4950ms

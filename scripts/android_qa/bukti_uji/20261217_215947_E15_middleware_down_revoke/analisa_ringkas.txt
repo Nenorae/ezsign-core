@@ -1,0 +1,164 @@
+=== LAPORAN ANALISA: 20261217_215947_E15_middleware_down_revoke ===
+  scenario      : E15_middleware_down_revoke
+  package       : com.example.qrypta
+  adb_serial    : KJIVAA9DJFQG4TMF
+  device        : Redmi 24094RAD4G (Android 16 SDK 36, arm64-v8a)
+  app_version   : 1.0.0 (1)
+  start_utc     : 2026-12-17T14:59:47Z
+  start_local   : 2026-12-17 21:59:47 +0700
+  end_utc       : 2026-12-17T15:07:39Z
+  end_local     : 2026-12-17 22:07:39 +0700
+Video Bukti     : uji_20261217_215947_p01.mp4 (23.7 MB), uji_20261217_215947_p02.mp4 (38.7 MB), uji_20261217_215947_p03.mp4 (21.6 MB)
+Total QA Events : 112
+Error/Crash/NFC : 0
+Zero-PII (R9)   : PASS (0 kebocoran)
+
+--- KRONOLOGI QA EVENTS ---
+  - ws_sync_missed         | ok                 | 120 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 94 ms     | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 129 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 113 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 112 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 123 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 112 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 100 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 112 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 106 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 116 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 114 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 118 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 1, 'delaySec': 1}
+  - ws_connect             | error              | -         | {'errorType': 'WebSocketException', 'message': "WebSocketException: Connection to 'https://api.nenorae.my.id:0/api/v1/ws/handshake?wallet=007442546880c8960210510dbdf934ab905260a7&btid=BTID-2026-7398-1040#' was not upgraded to websocket, HTTP status code: 502", 'ms': 788}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 2, 'delaySec': 2}
+  - ws_connect             | error              | -         | {'errorType': 'WebSocketException', 'message': "WebSocketException: Connection to 'https://api.nenorae.my.id:0/api/v1/ws/handshake?wallet=007442546880c8960210510dbdf934ab905260a7&btid=BTID-2026-7398-1040#' was not upgraded to websocket, HTTP status code: 502", 'ms': 725}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 3, 'delaySec': 4}
+  - ws_connect             | error              | -         | {'errorType': 'WebSocketException', 'message': "WebSocketException: Connection to 'https://api.nenorae.my.id:0/api/v1/ws/handshake?wallet=007442546880c8960210510dbdf934ab905260a7&btid=BTID-2026-7398-1040#' was not upgraded to websocket, HTTP status code: 502", 'ms': 653}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 4, 'delaySec': 8}
+  - ws_connect             | error              | -         | {'errorType': 'WebSocketException', 'message': "WebSocketException: Connection to 'https://api.nenorae.my.id:0/api/v1/ws/handshake?wallet=007442546880c8960210510dbdf934ab905260a7&btid=BTID-2026-7398-1040#' was not upgraded to websocket, HTTP status code: 502", 'ms': 846}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 5, 'delaySec': 16}
+  - ws_connect             | error              | -         | {'errorType': 'WebSocketException', 'message': "WebSocketException: Connection to 'https://api.nenorae.my.id:0/api/v1/ws/handshake?wallet=007442546880c8960210510dbdf934ab905260a7&btid=BTID-2026-7398-1040#' was not upgraded to websocket, HTTP status code: 502", 'ms': 714}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 6, 'delaySec': 30}
+  - ws_connect             | error              | -         | {'errorType': 'WebSocketException', 'message': "WebSocketException: Connection to 'https://api.nenorae.my.id:0/api/v1/ws/handshake?wallet=007442546880c8960210510dbdf934ab905260a7&btid=BTID-2026-7398-1040#' was not upgraded to websocket, HTTP status code: 502", 'ms': 844}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 7, 'delaySec': 30}
+  - revoke_submit          | outbox_queued      | 1687 ms   | {'syncStatus': 'pending_sync', 'merchantId': 'Bali Tourism Authority & Immigration'}
+  - app_lifecycle          | resumed            | -         | 
+  - outbox_dispatch        | retry              | -         | {'type': 'audit_revocation', 'attempt': 1, 'maxAttempts': 5}
+  - outbox_flush           | done               | 733 ms    | {'dueCount': 1, 'processedCount': 0}
+  - health_rpc             | healthy            | 774 ms    | {'chainId': 1337, 'blockNumber': '3139'}
+  - health_ezsign          | degraded           | 669 ms    | {'error': 'EzSign status: 502'}
+  - ws_connect             | error              | -         | {'errorType': 'WebSocketException', 'message': "WebSocketException: Connection to 'https://api.nenorae.my.id:0/api/v1/ws/handshake?wallet=007442546880c8960210510dbdf934ab905260a7&btid=BTID-2026-7398-1040#' was not upgraded to websocket, HTTP status code: 502", 'ms': 709}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 8, 'delaySec': 30}
+  - app_lifecycle          | resumed            | -         | 
+  - health_rpc             | healthy            | 248 ms    | {'chainId': 1337, 'blockNumber': '3139'}
+  - health_ezsign          | degraded           | 540 ms    | {'error': 'EzSign status: 502'}
+  - ws_connect             | error              | -         | {'errorType': 'WebSocketException', 'message': "WebSocketException: Connection to 'https://api.nenorae.my.id:0/api/v1/ws/handshake?wallet=007442546880c8960210510dbdf934ab905260a7&btid=BTID-2026-7398-1040#' was not upgraded to websocket, HTTP status code: 502", 'ms': 713}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 9, 'delaySec': 30}
+  - outbox_dispatch        | retry              | -         | {'type': 'audit_revocation', 'attempt': 2, 'maxAttempts': 5}
+  - outbox_flush           | done               | 239 ms    | {'dueCount': 1, 'processedCount': 0}
+  - ws_connect             | error              | -         | {'errorType': 'WebSocketException', 'message': "WebSocketException: Connection to 'https://api.nenorae.my.id:0/api/v1/ws/handshake?wallet=007442546880c8960210510dbdf934ab905260a7&btid=BTID-2026-7398-1040#' was not upgraded to websocket, HTTP status code: 502", 'ms': 723}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 10, 'delaySec': 30}
+  - outbox_dispatch        | retry              | -         | {'type': 'audit_revocation', 'attempt': 3, 'maxAttempts': 5}
+  - outbox_flush           | done               | 709 ms    | {'dueCount': 1, 'processedCount': 0}
+  - ws_connect             | error              | -         | {'errorType': 'WebSocketException', 'message': "WebSocketException: Connection to 'https://api.nenorae.my.id:0/api/v1/ws/handshake?wallet=007442546880c8960210510dbdf934ab905260a7&btid=BTID-2026-7398-1040#' was not upgraded to websocket, HTTP status code: 502", 'ms': 673}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 11, 'delaySec': 30}
+  - app_lifecycle          | resumed            | -         | 
+  - outbox_dispatch        | retry              | -         | {'type': 'audit_revocation', 'attempt': 4, 'maxAttempts': 5}
+  - outbox_flush           | done               | 575 ms    | {'dueCount': 1, 'processedCount': 0}
+  - health_rpc             | healthy            | 1147 ms   | {'chainId': 1337, 'blockNumber': '3140'}
+  - health_ezsign          | degraded           | 722 ms    | {'error': 'EzSign status: 502'}
+  - ws_connect             | error              | -         | {'errorType': 'WebSocketException', 'message': "WebSocketException: Connection to 'https://api.nenorae.my.id:0/api/v1/ws/handshake?wallet=007442546880c8960210510dbdf934ab905260a7&btid=BTID-2026-7398-1040#' was not upgraded to websocket, HTTP status code: 502", 'ms': 644}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 12, 'delaySec': 30}
+  - ws_connect             | error              | -         | {'errorType': 'WebSocketException', 'message': "WebSocketException: Connection to 'https://api.nenorae.my.id:0/api/v1/ws/handshake?wallet=007442546880c8960210510dbdf934ab905260a7&btid=BTID-2026-7398-1040#' was not upgraded to websocket, HTTP status code: 502", 'ms': 805}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 13, 'delaySec': 30}
+  - outbox_dispatch        | needs_attention    | -         | {'type': 'audit_revocation', 'attempt': 5, 'maxAttempts': 5}
+  - outbox_flush           | done               | 913 ms    | {'dueCount': 1, 'processedCount': 0}
+  - ws_connect             | error              | -         | {'errorType': 'WebSocketException', 'message': "WebSocketException: Connection to 'https://api.nenorae.my.id:0/api/v1/ws/handshake?wallet=007442546880c8960210510dbdf934ab905260a7&btid=BTID-2026-7398-1040#' was not upgraded to websocket, HTTP status code: 502", 'ms': 676}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 14, 'delaySec': 30}
+  - ws_sync_missed         | ok                 | 643 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 284 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 284 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 279 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_connect             | ok                 | 460 ms    | 
+  - ws_consent_received    | duplicate          | -         | {'requestId': 'TX-448102'}
+  - ws_sync_missed         | ok                 | 219 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 255 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 277 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 215 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 285 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 244 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 240 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 254 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 262 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 243 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 244 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 258 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 357 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 271 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 224 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 278 ms    | {'newCount': 0, 'totalItems': 0}
+  - health_rpc             | healthy            | 2672 ms   | {'chainId': 1337, 'blockNumber': '3143'}
+  - health_ezsign          | healthy            | 2806 ms   | 
+  - network_recovered      | triggered          | -         | {'rpcHealthy': False, 'ezsignHealthy': True}
+  - health_rpc             | healthy            | 807 ms    | {'chainId': 1337, 'blockNumber': '3143'}
+  - health_ezsign          | healthy            | 940 ms    | 
+  - ws_sync_missed         | ok                 | 262 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 468 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 239 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 228 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 255 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 296 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 252 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 354 ms    | {'newCount': 0, 'totalItems': 0}
+  - app_lifecycle          | resumed            | -         | 
+  - ws_sync_missed         | ok                 | 207 ms    | {'newCount': 0, 'totalItems': 0}
+  - health_rpc             | healthy            | 655 ms    | {'chainId': 1337, 'blockNumber': '3144'}
+  - health_ezsign          | healthy            | 901 ms    | 
+  - ws_sync_missed         | ok                 | 215 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 216 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 309 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 218 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 265 ms    | {'newCount': 0, 'totalItems': 0}
+  - app_lifecycle          | resumed            | -         | 
+  - ws_sync_missed         | ok                 | 218 ms    | {'newCount': 0, 'totalItems': 0}
+  - health_rpc             | healthy            | 756 ms    | {'chainId': 1337, 'blockNumber': '3144'}
+  - health_ezsign          | healthy            | 755 ms    | 
+  - ws_sync_missed         | ok                 | 233 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 214 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 244 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 239 ms    | {'newCount': 0, 'totalItems': 0}
+
+--- MEMORI SEBELUM ---
+Native Heap    62657    62644        0     6419    65096    94768    66820    23918
+  Dalvik Heap     7750     5056     2556       25    11964    18449     4612    13837
+   EGL mtrack    53181    53181        0        0    53181                           
+    GL mtrack   174562   174562        0        0   174562                           
+        TOTAL   384910   329395    27948    14010   537171   113217    71432    37755
+         Native Heap:    62644                          65096
+            Graphics:   227743                         227743
+           TOTAL PSS:   384910            TOTAL RSS:   537171       TOTAL SWAP PSS:    14010
+
+--- MEMORI SESUDAH ---
+Native Heap    65717    65704        0     6283    68156    96496    73387    18669
+  Dalvik Heap     9021     6328     2556       25    13232    18705     4676    14029
+   EGL mtrack    34146    34146        0        0    34146                           
+    GL mtrack    43403    43403        0        0    43403                           
+        TOTAL   231376   183417    28636    13878   375825   115201    78063    32698
+         Native Heap:    65704                          68156
+            Graphics:    77549                          77549
+           TOTAL PSS:   231376            TOTAL RSS:   375825       TOTAL SWAP PSS:    13878
+Delta TOTAL PSS : -153534 KB
+Delta NativeHeap: +3060 KB
+Delta DalvikHeap: +1271 KB
+
+--- FRAME / JANK ---
+Total frames rendered: 234
+Janky frames: 4 (1.71%)
+Janky frames (legacy): 134 (57.26%)
+50th percentile: 19ms
+90th percentile: 42ms
+95th percentile: 73ms
+99th percentile: 105ms
+50th gpu percentile: 3ms
+90th gpu percentile: 8ms
+95th gpu percentile: 11ms
+99th gpu percentile: 16ms

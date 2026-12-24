@@ -1,0 +1,178 @@
+=== LAPORAN ANALISA: 20261217_213402_E12_E13_ws_consent ===
+  scenario      : E12_E13_ws_consent
+  package       : com.example.qrypta
+  adb_serial    : KJIVAA9DJFQG4TMF
+  device        : Redmi 24094RAD4G (Android 16 SDK 36, arm64-v8a)
+  app_version   : 1.0.0 (1)
+  start_utc     : 2026-12-17T14:34:02Z
+  start_local   : 2026-12-17 21:34:02 +0700
+  end_utc       : 2026-12-17T14:46:27Z
+  end_local     : 2026-12-17 21:46:27 +0700
+Video Bukti     : uji_20261217_213402_p01.mp4 (8.6 MB), uji_20261217_213402_p02.mp4 (17.5 MB), uji_20261217_213402_p03.mp4 (7.8 MB), uji_20261217_213402_p04.mp4 (6.0 MB), uji_20261217_213402_p05.mp4 (0.8 MB)
+Total QA Events : 126
+Error/Crash/NFC : 0
+Zero-PII (R9)   : PASS (0 kebocoran)
+
+--- KRONOLOGI QA EVENTS ---
+  - ws_reconnect           | scheduled          | -         | {'attempt': 1, 'delaySec': 1}
+  - ws_connect             | error              | -         | {'errorType': 'SocketException', 'message': "SocketException: Failed host lookup: 'api.nenorae.my.id' (OS Error: No address associated with hostname, errno = 7)", 'ms': 25}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 2, 'delaySec': 2}
+  - ws_connect             | error              | -         | {'errorType': 'SocketException', 'message': "SocketException: Failed host lookup: 'api.nenorae.my.id' (OS Error: No address associated with hostname, errno = 7)", 'ms': 31}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 3, 'delaySec': 4}
+  - app_lifecycle          | resumed            | -         | 
+  - ws_connect             | ok                 | 297 ms    | 
+  - health_rpc             | healthy            | 349 ms    | {'chainId': 1337, 'blockNumber': '3116'}
+  - health_ezsign          | healthy            | 316 ms    | 
+  - ws_consent_received    | duplicate          | -         | {'requestId': 'TX-448102'}
+  - ws_sync_missed         | ok                 | 321 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_connect             | ok                 | 255 ms    | 
+  - ws_consent_received    | duplicate          | -         | {'requestId': 'TX-448102'}
+  - ws_sync_missed         | ok                 | 115 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 124 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 116 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 116 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 123 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 126 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 133 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 158 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 137 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 152 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_connect             | ok                 | 271 ms    | 
+  - ws_consent_received    | duplicate          | -         | {'requestId': 'TX-448102'}
+  - ws_sync_missed         | ok                 | 156 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 136 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 144 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 133 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 134 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 143 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 113 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 127 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 121 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 129 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 107 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_connect             | ok                 | 387 ms    | 
+  - ws_consent_received    | duplicate          | -         | {'requestId': 'TX-448102'}
+  - ws_sync_missed         | ok                 | 120 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 162 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 134 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 141 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 143 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 120 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 129 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 1, 'delaySec': 1}
+  - ws_connect             | ok                 | 349 ms    | 
+  - ws_consent_received    | duplicate          | -         | {'requestId': 'TX-448102'}
+  - ws_sync_missed         | ok                 | 168 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 118 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 130 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 121 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 139 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 135 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 1, 'delaySec': 1}
+  - ws_connect             | ok                 | 458 ms    | 
+  - ws_consent_received    | duplicate          | -         | {'requestId': 'TX-448102'}
+  - ws_sync_missed         | ok                 | 140 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 122 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 121 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 129 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 117 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 129 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 114 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 125 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 139 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 1, 'delaySec': 1}
+  - ws_connect             | ok                 | 339 ms    | 
+  - ws_consent_received    | duplicate          | -         | {'requestId': 'TX-448102'}
+  - ws_sync_missed         | ok                 | 131 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 113 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 116 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 127 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 118 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 113 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 113 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 112 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 131 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 114 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 115 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 125 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_connect             | ok                 | 291 ms    | 
+  - ws_consent_received    | duplicate          | -         | {'requestId': 'TX-448102'}
+  - ws_sync_missed         | ok                 | 129 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 115 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 154 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 119 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 136 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 116 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 136 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 230 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 112 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 114 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 116 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 117 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 124 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 154 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 128 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 117 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 115 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 139 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 125 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 130 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 135 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 121 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 132 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 109 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 121 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 1, 'delaySec': 1}
+  - ws_connect             | ok                 | 306 ms    | 
+  - ws_consent_received    | duplicate          | -         | {'requestId': 'TX-448102'}
+  - ws_sync_missed         | ok                 | 321 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 117 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 107 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 126 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 139 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 142 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 136 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 122 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 113 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 130 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 117 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 125 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 113 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 155 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 109 ms    | {'newCount': 0, 'totalItems': 0}
+
+--- MEMORI SEBELUM ---
+Native Heap    59348    59336        0       61    61784    80052    57618    17654
+  Dalvik Heap     7341     4644     2560       13    11568    18136     4534    13602
+   EGL mtrack    60194    60194        0        0    60194                           
+    GL mtrack    25303    25303        0        0    25303                           
+        TOTAL   232101   184469    33112      109   397381    98188    62152    31256
+         Native Heap:    59336                          61784
+            Graphics:    85497                          85497
+           TOTAL PSS:   232101            TOTAL RSS:   397381       TOTAL SWAP PSS:      109
+
+--- MEMORI SESUDAH ---
+Native Heap    36881    36868        0     7718    39320    85556    53871    27623
+  Dalvik Heap     7179     4492     2548       13    11392    18273     4569    13704
+   EGL mtrack    60962    60962        0        0    60962                           
+    GL mtrack    44248    44248        0        0    44248                           
+        TOTAL   234286   176470    28368    15478   385406   103829    58440    41327
+         Native Heap:    36868                          39320
+            Graphics:   105210                         105210
+           TOTAL PSS:   234286            TOTAL RSS:   385406       TOTAL SWAP PSS:    15478
+Delta TOTAL PSS : +2185 KB
+Delta NativeHeap: -22467 KB
+Delta DalvikHeap: -162 KB
+
+--- FRAME / JANK ---
+Total frames rendered: 125
+Janky frames: 4 (3.20%)
+Janky frames (legacy): 99 (79.20%)
+50th percentile: 28ms
+90th percentile: 48ms
+95th percentile: 69ms
+99th percentile: 150ms
+50th gpu percentile: 4ms
+90th gpu percentile: 9ms
+95th gpu percentile: 11ms
+99th gpu percentile: 14ms

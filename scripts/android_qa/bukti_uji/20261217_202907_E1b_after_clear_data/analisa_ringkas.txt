@@ -1,0 +1,48 @@
+=== LAPORAN ANALISA: 20261217_202907_E1b_after_clear_data ===
+  scenario      : E1b_after_clear_data
+  package       : com.example.qrypta
+  adb_serial    : KJIVAA9DJFQG4TMF
+  device        : Redmi 24094RAD4G (Android 16 SDK 36, arm64-v8a)
+  app_version   : 1.0.0 (1)
+  start_utc     : 2026-12-17T13:29:07Z
+  start_local   : 2026-12-17 20:29:07 +0700
+  end_utc       : 2026-12-17T13:30:42Z
+  end_local     : 2026-12-17 20:30:42 +0700
+Video Bukti     : uji_20261217_202907_p01.mp4 (15.0 MB)
+Total QA Events : 6
+Error/Crash/NFC : 0
+Zero-PII (R9)   : PASS (0 kebocoran)
+
+--- KRONOLOGI QA EVENTS ---
+  - app_boot               | starting           | -         | 
+  - config_validate        | ok                 | -         | 
+  - hive_init              | ok                 | -         | 
+  - startup_sync           | ok                 | 0 ms      | {'recoveredCount': 0}
+  - health_rpc             | unreachable        | 50 ms     | {'error': "ClientException with SocketException: Failed host lookup: 'besu.nenorae.my.id' (OS Error: No address associated with hostname, errno = 7), uri=https://besu.nenorae.my.id"}
+  - health_ezsign          | unreachable        | 51 ms     | {'error': "ClientException with SocketException: Failed host lookup: 'api.nenorae.my.id' (OS Error: No address associated with hostname, errno = 7), uri=https://api.nenorae.my.id/health"}
+
+--- MEMORI SEBELUM ---
+(app belum berjalan - cold start)
+
+--- MEMORI SESUDAH ---
+Native Heap    24647    24580       48       73    27092    42736    33671     4967
+  Dalvik Heap     2046     1988        4       49     6104    12126     3032     9094
+   EGL mtrack    20487    20487        0        0    20487                           
+    GL mtrack   171128   171128        0        0   171128                           
+        TOTAL   287047   242139    38712      183   434779    54862    36703    14061
+         Native Heap:    24580                          27092
+            Graphics:   191615                         191615
+           TOTAL PSS:   287047            TOTAL RSS:   434779       TOTAL SWAP PSS:      183
+
+--- FRAME / JANK ---
+Total frames rendered: 3
+Janky frames: 1 (33.33%)
+Janky frames (legacy): 3 (100.00%)
+50th percentile: 38ms
+90th percentile: 38ms
+95th percentile: 38ms
+99th percentile: 38ms
+50th gpu percentile: 3ms
+90th gpu percentile: 3ms
+95th gpu percentile: 3ms
+99th gpu percentile: 3ms

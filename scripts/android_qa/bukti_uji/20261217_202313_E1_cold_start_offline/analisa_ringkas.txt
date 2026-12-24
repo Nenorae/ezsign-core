@@ -1,0 +1,31 @@
+=== LAPORAN ANALISA: 20261217_202313_E1_cold_start_offline ===
+  scenario      : E1_cold_start_offline
+  package       : com.example.qrypta
+  adb_serial    : KJIVAA9DJFQG4TMF
+  device        : Redmi 24094RAD4G (Android 16 SDK 36, arm64-v8a)
+  app_version   : 1.0.0 (1)
+  start_utc     : 2026-12-17T13:23:13Z
+  start_local   : 2026-12-17 20:23:13 +0700
+  end_utc       : 2026-12-17T13:25:37Z
+  end_local     : 2026-12-17 20:25:37 +0700
+Video Bukti     : uji_20261217_202313_p01.mp4 (66.4 MB)
+Total QA Events : 6
+Error/Crash/NFC : 0
+Zero-PII (R9)   : PASS (0 kebocoran)
+
+--- KRONOLOGI QA EVENTS ---
+  - app_boot               | starting           | -         | 
+  - config_validate        | ok                 | -         | 
+  - hive_init              | ok                 | -         | 
+  - app_boot               | starting           | -         | 
+  - config_validate        | ok                 | -         | 
+  - hive_init              | ok                 | -         | 
+
+--- MEMORI SEBELUM ---
+(app belum berjalan - cold start)
+
+--- MEMORI SESUDAH ---
+(app mati saat selesai)
+
+--- FRAME / JANK ---
+(kosong)

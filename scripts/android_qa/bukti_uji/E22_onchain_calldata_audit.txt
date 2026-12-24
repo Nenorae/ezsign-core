@@ -1,0 +1,32 @@
+=== E22 ON-CHAIN CRYPTOGRAPHIC ORACLE AUDIT ===
+RPC: https://besu.nenorae.my.id Latest Block: 3152
+Wallet HP: 0x007442546880c8960210510dbDf934ab905260A7
+EIP-712 Domain: {"name":"EzSignLogging","version":"1.0.0","chainId":1337,"verifyingContract":"0x2E1f232a9439C3D459FcEca0BeEf13acc8259Dd8"}
+Challenge API raw keys: [ 'success', 'status', 'correlation_id', 'data' ] [
+  'challengeId',  'walletAddress',
+  'userHash',     'dataHash',
+  'nonce',        'expiryTimestamp',
+  'ttlSeconds',   'guarantor',
+  'chainId',      'verifyingContract',
+  'contractName', 'contractVersion',
+  'docType',      'timestamp',
+  'domain',       'types',
+  'message',      'digest'
+]
+
+--- 1. ERC-20 IDRT TRANSFERS FROM WALLET HP ---
+{"scenario":"E9_qris_static","txHash":"0x1443158af4e2a09b136eee9d5a0b717ded5174a0079eb7eb3edd06dc2c0530e3","blockNumber":3081,"nonce":0,"txFrom":"0x007442546880c8960210510dbDf934ab905260A7","transferTo":"0x3311A9908f8718E237ADE73708ab59f212284be0","amountIdrt":"50000.0","status":1,"PASS":true}
+{"scenario":"E9b_qris_dynamic","txHash":"0xfcf6eee8802b9dfb3169b5eb0b772b87e5d34e99e6ad9b4f492440b1705ec9e3","blockNumber":3086,"nonce":1,"txFrom":"0x007442546880c8960210510dbDf934ab905260A7","transferTo":"0x3311A9908f8718E237ADE73708ab59f212284be0","amountIdrt":"25000.0","status":1,"PASS":true}
+{"scenario":"E19_doubletap_tx1","txHash":"0x9e5dd9806246bbda8b28910b7b69f987b94e12e5788f4ae8750eec1cd710f88a","blockNumber":3097,"nonce":2,"txFrom":"0x007442546880c8960210510dbDf934ab905260A7","transferTo":"0x3311A9908f8718E237ADE73708ab59f212284be0","amountIdrt":"25000.0","status":1,"PASS":true}
+{"scenario":"E19_doubletap_tx2","txHash":"0xd38cc3591255dbf59e5dd2d5c997d00b6631495480e19bce78d08958be1a2fcd","blockNumber":3099,"nonce":3,"txFrom":"0x007442546880c8960210510dbDf934ab905260A7","transferTo":"0x3311A9908f8718E237ADE73708ab59f212284be0","amountIdrt":"25000.0","status":1,"PASS":true}
+{"scenario":"E20_net_recovery","txHash":"0xde063f2951763884cda74cdb3645f669812923410d1fb190fcd342c9fc10a976","blockNumber":3106,"nonce":4,"txFrom":"0x007442546880c8960210510dbDf934ab905260A7","transferTo":"0x3311A9908f8718E237ADE73708ab59f212284be0","amountIdrt":"25000.0","status":1,"PASS":true}
+
+--- 2. EzSignLogging LOGS VIA eth_getLogs (BLOCKS 3055..3152) ---
+Total EzSignLogging events found in range: 6 unique txs: 6
+{"blockNumber":3060,"txHash":"0xed0192619981d64a881f1d91f77d90c45a4fc7ad12b6233e1e0f8da84be27e65","relayer":"0x811267543b9Ec30f5c91B79Cd27628b6C7d8E8C0","status":1,"recoveredClient":"0x007442546880c8960210510dbDf934ab905260A7","recoveredGuarantor":"0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73","matchesWalletHp":true,"userHash":"0x95ec3aace4a65a3d588256c680d16b234e2f72e3b057bfac0d0cde3eabb4c96f","dataHash":"0x99848ff513d543a4c65a8d52460ced926bcd4e1fdd4c99826dfe511a5bcfb918","challengeNonce":"182562934481297090361594561466665313919","expiryTimestamp":1797515681}
+{"blockNumber":3082,"txHash":"0x1289425555e5fd51dc3d23ff0a08aec41553b478ec49ad26bb6f4d415f49f630","relayer":"0x5eADb9cb35af82D926BC519d41d9B1F710891cE5","status":1,"recoveredClient":"0x007442546880c8960210510dbDf934ab905260A7","recoveredGuarantor":"0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73","matchesWalletHp":true,"userHash":"0x5aea33c6a68a0fb55b9de2c61f7981ecd893cf3929af7de43668e548836db7c6","dataHash":"0x5fdbee6986b264c2c511325c9079419d8d08f50f9d9013bb7dd82b7c7b782a12","challengeNonce":"253901667643848847213967356634060203869","expiryTimestamp":1797516912}
+{"blockNumber":3087,"txHash":"0xb86562abdb136cbe81664223dc41e9e00b749bde398d4fe139d36fab4b753c91","relayer":"0x4eeDAE5A93aB51B1D6e83da585C4575060b8ba50","status":1,"recoveredClient":"0x007442546880c8960210510dbDf934ab905260A7","recoveredGuarantor":"0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73","matchesWalletHp":true,"userHash":"0x5aea33c6a68a0fb55b9de2c61f7981ecd893cf3929af7de43668e548836db7c6","dataHash":"0xc301ea8e85a83af3bf28431ec0c85074455d2deadc21dedaf20a6d5034f3c775","challengeNonce":"311072051165792966726898399611773124254","expiryTimestamp":1797517132}
+{"blockNumber":3098,"txHash":"0xae3f1698802d1b4775031fe59cbf18788fd4a0942d8399b07c6f5f0ce45911db","relayer":"0x3e9BF40de1006B6CC74342Bc53C2be8371622364","status":1,"recoveredClient":"0x007442546880c8960210510dbDf934ab905260A7","recoveredGuarantor":"0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73","matchesWalletHp":true,"userHash":"0x5aea33c6a68a0fb55b9de2c61f7981ecd893cf3929af7de43668e548836db7c6","dataHash":"0x8b419fb6cc14cbed3cb2e5544c4791ba15cf1ef0bc1a426a7014ef94e8aeadf6","challengeNonce":"326994947589371630201080169913775498131","expiryTimestamp":1797517692}
+{"blockNumber":3100,"txHash":"0xbdb5b1ea0218605516f64a41839307b4697b5c88269f2f9278e59e7d9f3c15bb","relayer":"0xD3765c86B8BF0DAb4bB2494058388d1329c25A23","status":1,"recoveredClient":"0x007442546880c8960210510dbDf934ab905260A7","recoveredGuarantor":"0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73","matchesWalletHp":true,"userHash":"0x5aea33c6a68a0fb55b9de2c61f7981ecd893cf3929af7de43668e548836db7c6","dataHash":"0x0a5d296112c60ea2ed449e0befb9fd7094fc5b312d85c74e8a1be0a459e1c003","challengeNonce":"179580888221883511530115823203456110050","expiryTimestamp":1797517711}
+{"blockNumber":3107,"txHash":"0x704f1b4133a6314eea46a011d04d4ef9c55b106078303fbba7b32b7b6bd79ba3","relayer":"0xc6F1bd16BbCd115416B1d1Bfe117e0657eb9d6Af","status":1,"recoveredClient":"0x007442546880c8960210510dbDf934ab905260A7","recoveredGuarantor":"0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73","matchesWalletHp":true,"userHash":"0x5aea33c6a68a0fb55b9de2c61f7981ecd893cf3929af7de43668e548836db7c6","dataHash":"0xa255ff8263f44623e1a1320c8a70506e5e26fe7aae452b3f30489f2f25146a9e","challengeNonce":"200559093486879168931899486878752959233","expiryTimestamp":1797518064}
+Total EzSignLogging calldata verified for Wallet HP: 6 / 6

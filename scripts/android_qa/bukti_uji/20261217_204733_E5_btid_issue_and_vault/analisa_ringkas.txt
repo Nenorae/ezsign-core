@@ -1,0 +1,88 @@
+=== LAPORAN ANALISA: 20261217_204733_E5_btid_issue_and_vault ===
+  scenario      : E5_btid_issue_and_vault
+  package       : com.example.qrypta
+  adb_serial    : KJIVAA9DJFQG4TMF
+  device        : Redmi 24094RAD4G (Android 16 SDK 36, arm64-v8a)
+  app_version   : 1.0.0 (1)
+  start_utc     : 2026-12-17T13:47:33Z
+  start_local   : 2026-12-17 20:47:33 +0700
+  end_utc       : 2026-12-17T13:51:47Z
+  end_local     : 2026-12-17 20:51:47 +0700
+Video Bukti     : uji_20261217_204733_p01.mp4 (41.5 MB), uji_20261217_204733_p02.mp4 (8.0 MB)
+Total QA Events : 35
+Error/Crash/NFC : 0
+Zero-PII (R9)   : PASS (0 kebocoran)
+BTIDs           : BTID-2026-7398-1040
+
+--- KRONOLOGI QA EVENTS ---
+  - app_lifecycle          | resumed            | -         | 
+  - health_rpc             | healthy            | 554 ms    | {'chainId': 1337, 'blockNumber': '3058'}
+  - health_ezsign          | healthy            | 338 ms    | 
+  - network_recovered      | triggered          | -         | {'rpcHealthy': True, 'ezsignHealthy': True}
+  - app_lifecycle          | resumed            | -         | 
+  - health_rpc             | healthy            | 117 ms    | {'chainId': 1337, 'blockNumber': '3059'}
+  - health_ezsign          | healthy            | 103 ms    | 
+  - btid_immigration_lookup | ok                 | 278 ms    | {'source': 'immigration_authority'}
+  - btid_issue             | ok                 | 167 ms    | {'btid': 'BTID-2026-7398-1040', 'wallet': '007442546880c8960210510dbDf934ab905260A7', 'livenessMode': 'SIMULATED'}
+  - photo_vault_save       | ok                 | -         | {'bytes': 12733}
+  - ws_connect             | ok                 | 358 ms    | 
+  - ws_consent_received    | ok                 | -         | {'requestId': 'TX-448102', 'merchantId': 'MCH-1042'}
+  - ws_sync_missed         | ok                 | 274 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 1, 'delaySec': 1}
+  - ws_connect             | error              | -         | {'errorType': 'SocketException', 'message': "SocketException: Failed host lookup: 'api.nenorae.my.id' (OS Error: No address associated with hostname, errno = 7)", 'ms': 16}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 2, 'delaySec': 2}
+  - ws_connect             | error              | -         | {'errorType': 'SocketException', 'message': "SocketException: Failed host lookup: 'api.nenorae.my.id' (OS Error: No address associated with hostname, errno = 7)", 'ms': 17}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 3, 'delaySec': 4}
+  - ws_connect             | error              | -         | {'errorType': 'SocketException', 'message': "SocketException: Failed host lookup: 'api.nenorae.my.id' (OS Error: No address associated with hostname, errno = 7)", 'ms': 24}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 4, 'delaySec': 8}
+  - ws_sync_missed         | ok                 | 426 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_connect             | ok                 | 225 ms    | 
+  - ws_consent_received    | duplicate          | -         | {'requestId': 'TX-448102'}
+  - ws_sync_missed         | ok                 | 107 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_sync_missed         | ok                 | 165 ms    | {'newCount': 0, 'totalItems': 0}
+  - app_boot               | starting           | -         | 
+  - config_validate        | ok                 | -         | 
+  - hive_init              | ok                 | -         | 
+  - startup_sync           | ok                 | 0 ms      | {'recoveredCount': 0}
+  - health_rpc             | healthy            | 302 ms    | {'chainId': 1337, 'blockNumber': '3060'}
+  - health_ezsign          | healthy            | 294 ms    | 
+  - network_recovered      | triggered          | -         | {'rpcHealthy': True, 'ezsignHealthy': True}
+  - ws_connect             | ok                 | 366 ms    | 
+  - ws_consent_received    | ok                 | -         | {'requestId': 'TX-448102', 'merchantId': 'MCH-1042'}
+  - ws_sync_missed         | ok                 | 943 ms    | {'newCount': 0, 'totalItems': 0}
+
+--- MEMORI SEBELUM ---
+Native Heap    29334    29320        0       63    31784    92664    36335    52916
+  Dalvik Heap     6084     3384     2576       13    10272    27823     6956    20867
+   EGL mtrack    20487    20487        0        0    20487                           
+    GL mtrack    41888    41888        0        0    41888                           
+        TOTAL   185124   131231    46652      111   344359   120487    43291    73783
+         Native Heap:    29320                          31784
+            Graphics:    62375                          62375
+           TOTAL PSS:   185124            TOTAL RSS:   344359       TOTAL SWAP PSS:      111
+
+--- MEMORI SESUDAH ---
+Native Heap    56386    56372        0       70    58820    76128    64827     8100
+  Dalvik Heap     5639     5588        4       46     9680    18792     4698    14094
+   EGL mtrack    50109    50109        0        0    50109                           
+    GL mtrack   171745   171745        0        0   171745                           
+        TOTAL   370057   317222    38852      173   534930    94920    69525    22194
+         Native Heap:    56372                          58820
+            Graphics:   221854                         221854
+           TOTAL PSS:   370057            TOTAL RSS:   534930       TOTAL SWAP PSS:      173
+Delta TOTAL PSS : +184933 KB [PERINGATAN LEAK >50MB]
+Delta NativeHeap: +27052 KB
+Delta DalvikHeap: -445 KB
+
+--- FRAME / JANK ---
+Total frames rendered: 123
+Janky frames: 3 (2.44%)
+Janky frames (legacy): 12 (9.76%)
+50th percentile: 10ms
+90th percentile: 18ms
+95th percentile: 27ms
+99th percentile: 89ms
+50th gpu percentile: 4ms
+90th gpu percentile: 7ms
+95th gpu percentile: 8ms
+99th gpu percentile: 9ms

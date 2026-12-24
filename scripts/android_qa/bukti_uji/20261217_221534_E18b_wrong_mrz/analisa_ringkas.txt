@@ -1,0 +1,125 @@
+=== LAPORAN ANALISA: 20261217_221534_E18b_wrong_mrz ===
+  scenario      : E18b_wrong_mrz
+  package       : com.example.qrypta
+  adb_serial    : KJIVAA9DJFQG4TMF
+  device        : Redmi 24094RAD4G (Android 16 SDK 36, arm64-v8a)
+  app_version   : 1.0.0 (1)
+  start_utc     : 2026-12-17T15:15:34Z
+  start_local   : 2026-12-17 22:15:34 +0700
+  end_utc       : 2026-12-17T15:31:15Z
+  end_local     : 2026-12-17 22:31:15 +0700
+Video Bukti     : uji_20261217_221534_p01.mp4 (38.5 MB), uji_20261217_221534_p02.mp4 (35.7 MB), uji_20261217_221534_p03.mp4 (367.5 MB), uji_20261217_221534_p04.mp4 (23.4 MB), uji_20261217_221534_p05.mp4 (43.4 MB), uji_20261217_221534_p06.mp4 (6.8 MB)
+Total QA Events : 69
+Error/Crash/NFC : 2
+Zero-PII (R9)   : PASS (0 kebocoran)
+
+--- TEMUAN ERROR / CRASH / NFC ---
+  [!] NfcBacFailed"}}
+  [!] NfcBacFailed"}}
+
+--- KRONOLOGI QA EVENTS ---
+  - app_lifecycle          | resumed            | -         | 
+  - health_rpc             | healthy            | 2833 ms   | {'chainId': 1337, 'blockNumber': '3154'}
+  - health_ezsign          | healthy            | 868 ms    | 
+  - ws_sync_missed         | ok                 | 2964 ms   | {'newCount': 0, 'totalItems': 0}
+  - app_lifecycle          | resumed            | -         | 
+  - ws_sync_missed         | ok                 | 967 ms    | {'newCount': 0, 'totalItems': 0}
+  - health_rpc             | healthy            | 632 ms    | {'chainId': 1337, 'blockNumber': '3154'}
+  - health_ezsign          | healthy            | 972 ms    | 
+  - app_lifecycle          | resumed            | -         | 
+  - health_rpc             | healthy            | 187 ms    | {'chainId': 1337, 'blockNumber': '3154'}
+  - health_ezsign          | healthy            | 1423 ms   | 
+  - ws_sync_missed         | ok                 | 1419 ms   | {'newCount': 0, 'totalItems': 0}
+  - app_lifecycle          | resumed            | -         | 
+  - health_rpc             | healthy            | 199 ms    | {'chainId': 1337, 'blockNumber': '3155'}
+  - health_ezsign          | healthy            | 831 ms    | 
+  - ws_sync_missed         | ok                 | 831 ms    | {'newCount': 0, 'totalItems': 0}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 1, 'delaySec': 1}
+  - ws_connect             | error              | -         | {'errorType': 'SocketException', 'message': "SocketException: Failed host lookup: 'api.nenorae.my.id' (OS Error: No address associated with hostname, errno = 7)", 'ms': 23}
+  - ws_reconnect           | scheduled          | -         | {'attempt': 2, 'delaySec': 2}
+  - app_boot               | starting           | -         | 
+  - config_validate        | ok                 | -         | 
+  - hive_init              | ok                 | -         | 
+  - startup_sync           | ok                 | 0 ms      | {'recoveredCount': 0}
+  - app_lifecycle          | resumed            | -         | 
+  - mrz_camera_init        | ok                 | -         | 
+  - health_rpc             | unreachable        | 6002 ms   | {'error': 'TimeoutException after 0:00:06.000000: Future not completed'}
+  - health_ezsign          | healthy            | 461 ms    | 
+  - network_recovered      | triggered          | -         | {'rpcHealthy': False, 'ezsignHealthy': True}
+  - health_rpc             | healthy            | 555 ms    | {'chainId': 1337, 'blockNumber': '3156'}
+  - health_ezsign          | unreachable        | 5022 ms   | {'error': 'TimeoutException after 0:00:05.000000: Future not completed'}
+  - network_recovered      | triggered          | -         | {'rpcHealthy': True, 'ezsignHealthy': False}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 89}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 25}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 43}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 55}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 28}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 40}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 15}
+  - mrz_camera_init        | ok                 | -         | 
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 23}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 29}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 23}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 30}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 31}
+  - app_boot               | starting           | -         | 
+  - config_validate        | ok                 | -         | 
+  - hive_init              | ok                 | -         | 
+  - startup_sync           | ok                 | 0 ms      | {'recoveredCount': 0}
+  - health_rpc             | healthy            | 347 ms    | {'chainId': 1337, 'blockNumber': '3161'}
+  - health_ezsign          | healthy            | 330 ms    | 
+  - network_recovered      | triggered          | -         | {'rpcHealthy': True, 'ezsignHealthy': True}
+  - mrz_camera_init        | ok                 | -         | 
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 16}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 31}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 38}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 14}
+  - mrz_frame_rejected     | format_or_checksum_rejected | -         | {'lineCount': 38}
+  - nfc_session            | waiting_tag        | -         | 
+  - app_lifecycle          | resumed            | -         | 
+  - health_rpc             | healthy            | 378 ms    | {'chainId': 1337, 'blockNumber': '3166'}
+  - health_ezsign          | healthy            | 380 ms    | 
+  - app_lifecycle          | resumed            | -         | 
+  - health_rpc             | healthy            | 103 ms    | {'chainId': 1337, 'blockNumber': '3166'}
+  - health_ezsign          | healthy            | 119 ms    | 
+  - mrz_camera_init        | ok                 | -         | 
+  - nfc_session            | waiting_tag        | -         | 
+  - nfc_card_access        | pace_supported     | -         | {'protocol': 'PACE-ECDH-GM-AES-CBC-CMAC-128'}
+  - nfc_session            | error              | -         | {'failureType': 'NfcBacFailed'}
+  - nfc_flow               | error              | -         | {'failureType': 'NfcBacFailed'}
+
+--- MEMORI SEBELUM ---
+Native Heap    61289    61276        0       55    63728    80224    54899    21539
+  Dalvik Heap     7133     4440     2556       13    11360    17992     4498    13494
+   EGL mtrack    56621    56621        0        0    56621                           
+    GL mtrack    26178    26178        0        0    26178                           
+        TOTAL   238278   185091    40076      101   401399    98216    59397    35033
+         Native Heap:    61276                          63728
+            Graphics:    82799                          82799
+           TOTAL PSS:   238278            TOTAL RSS:   401399       TOTAL SWAP PSS:      101
+
+--- MEMORI SESUDAH ---
+Native Heap    63421    63408        0       55    65864    68328    47770    16090
+  Dalvik Heap     8193     8144        8       40    12232    27901     6975    20926
+   EGL mtrack    34146    34146        0        0    34146                           
+    GL mtrack    23631    23631        0        0    23631                           
+        TOTAL   217066   173229    38860      145   373129    96229    54745    37016
+         Native Heap:    63408                          65864
+            Graphics:    57777                          57777
+           TOTAL PSS:   217066            TOTAL RSS:   373129       TOTAL SWAP PSS:      145
+Delta TOTAL PSS : -21212 KB
+Delta NativeHeap: +2132 KB
+Delta DalvikHeap: +1060 KB
+
+--- FRAME / JANK ---
+Total frames rendered: 237
+Janky frames: 42 (17.72%)
+Janky frames (legacy): 228 (96.20%)
+50th percentile: 57ms
+90th percentile: 133ms
+95th percentile: 150ms
+99th percentile: 250ms
+50th gpu percentile: 4ms
+90th gpu percentile: 10ms
+95th gpu percentile: 10ms
+99th gpu percentile: 12ms

@@ -1,0 +1,67 @@
+=== LAPORAN ANALISA: 20261217_212048_E19_double_tap_nonce ===
+  scenario      : E19_double_tap_nonce
+  package       : com.example.qrypta
+  adb_serial    : KJIVAA9DJFQG4TMF
+  device        : Redmi 24094RAD4G (Android 16 SDK 36, arm64-v8a)
+  app_version   : 1.0.0 (1)
+  start_utc     : 2026-12-17T14:20:48Z
+  start_local   : 2026-12-17 21:20:48 +0700
+  end_utc       : 2026-12-17T14:25:45Z
+  end_local     : 2026-12-17 21:25:45 +0700
+Video Bukti     : uji_20261217_212048_p01.mp4 (50.8 MB), uji_20261217_212048_p02.mp4 (2.7 MB)
+Total QA Events : 24
+Error/Crash/NFC : 0
+Zero-PII (R9)   : PASS (0 kebocoran)
+TX Hashes       : 0x9e5dd9806246bbda8b28910b7b69f987b94e12e5788f4ae8750eec1cd710f88a, 0xd38cc3591255dbf59e5dd2d5c997d00b6631495480e19bce78d08958be1a2fcd
+
+--- KRONOLOGI QA EVENTS ---
+  - app_boot               | starting           | -         | 
+  - config_validate        | ok                 | -         | 
+  - hive_init              | ok                 | -         | 
+  - startup_sync           | ok                 | 1 ms      | {'recoveredCount': 0}
+  - health_rpc             | healthy            | 376 ms    | {'chainId': 1337, 'blockNumber': '3095'}
+  - health_ezsign          | healthy            | 389 ms    | 
+  - network_recovered      | triggered          | -         | {'rpcHealthy': True, 'ezsignHealthy': True}
+  - ws_connect             | ok                 | 449 ms    | 
+  - ws_consent_received    | ok                 | -         | {'requestId': 'TX-448102', 'merchantId': 'MCH-1042'}
+  - ws_sync_missed         | ok                 | 519 ms    | {'newCount': 0, 'totalItems': 0}
+  - qris_pay               | start              | -         | {'merchantId': 'MCH-3311', 'amountIdr': 25000}
+  - app_lifecycle          | resumed            | -         | 
+  - ws_sync_missed         | ok                 | 400 ms    | {'newCount': 0, 'totalItems': 0}
+  - health_rpc             | healthy            | 377 ms    | {'chainId': 1337, 'blockNumber': '3096'}
+  - health_ezsign          | healthy            | 474 ms    | 
+  - wallet_nonce           | assigned           | -         | {'nonce': 2, 'rpcPending': 2}
+  - qris_pay               | broadcast_ok       | -         | {'txHash': '0x9e5dd9806246bbda8b28910b7b69f987b94e12e5788f4ae8750eec1cd710f88a', 'merchantId': 'MCH-3311'}
+  - tx_poll_receipt        | ok                 | 10109 ms  | {'txHash': '0x9e5dd9806246bbda8b28910b7b69f987b94e12e5788f4ae8750eec1cd710f88a', 'blockNumber': 3097}
+  - qris_pay               | ok                 | 14358 ms  | {'txHash': '0x9e5dd9806246bbda8b28910b7b69f987b94e12e5788f4ae8750eec1cd710f88a', 'payRef': 'PAY-481194', 'merchantId': 'MCH-3311', 'amountIdr': 25000}
+  - qris_pay               | start              | -         | {'merchantId': 'MCH-3311', 'amountIdr': 25000}
+  - wallet_nonce           | assigned           | -         | {'nonce': 3, 'rpcPending': 3}
+  - qris_pay               | broadcast_ok       | -         | {'txHash': '0xd38cc3591255dbf59e5dd2d5c997d00b6631495480e19bce78d08958be1a2fcd', 'merchantId': 'MCH-3311'}
+  - tx_poll_receipt        | ok                 | 8112 ms   | {'txHash': '0xd38cc3591255dbf59e5dd2d5c997d00b6631495480e19bce78d08958be1a2fcd', 'blockNumber': 3099}
+  - qris_pay               | ok                 | 12051 ms  | {'txHash': '0xd38cc3591255dbf59e5dd2d5c997d00b6631495480e19bce78d08958be1a2fcd', 'payRef': 'PAY-226857', 'merchantId': 'MCH-3311', 'amountIdr': 25000}
+
+--- MEMORI SEBELUM ---
+(app belum berjalan - cold start)
+
+--- MEMORI SESUDAH ---
+Native Heap    70584    70572        0       61    73012    90812    65241    21580
+  Dalvik Heap     5279     5232        4       42     9324    18717     4680    14037
+   EGL mtrack    66839    66839        0        0    66839                           
+    GL mtrack    25789    25789        0        0    25789                           
+        TOTAL   254148   210080    28224      155   421528   109529    69921    35617
+         Native Heap:    70572                          73012
+            Graphics:    92628                          92628
+           TOTAL PSS:   254148            TOTAL RSS:   421528       TOTAL SWAP PSS:      155
+
+--- FRAME / JANK ---
+Total frames rendered: 123
+Janky frames: 2 (1.63%)
+Janky frames (legacy): 24 (19.51%)
+50th percentile: 10ms
+90th percentile: 29ms
+95th percentile: 48ms
+99th percentile: 105ms
+50th gpu percentile: 3ms
+90th gpu percentile: 6ms
+95th gpu percentile: 7ms
+99th gpu percentile: 12ms
