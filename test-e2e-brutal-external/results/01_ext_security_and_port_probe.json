@@ -1,7 +1,7 @@
 {
   "suite": "FASE_2_01_EXT_SECURITY_AND_PORT_PROBE",
-  "startedAt": "2026-12-15T10:46:20.747Z",
-  "finishedAt": "2026-12-15T10:46:35.914Z",
+  "startedAt": "2026-12-25T07:36:25.366Z",
+  "finishedAt": "2026-12-25T07:36:40.471Z",
   "targets": {
     "apiUrl": "https://api.nenorae.my.id",
     "wsUrl": "wss://api.nenorae.my.id/api/v1/ws/handshake",
@@ -9,9 +9,9 @@
     "explorerUrl": "https://explorer.nenorae.my.id",
     "rpcUrl": "https://besu.nenorae.my.id"
   },
-  "passed": 30,
+  "passed": 27,
   "failed": 0,
-  "total": 30,
+  "total": 27,
   "overallStatus": "LULUS",
   "metrics": {
     "probeTargets": [
@@ -21,6 +21,40 @@
       "2606:4700:3031::ac43:d37c",
       "103.24.56.35"
     ],
+    "ipv6ProbeStatus": {
+      "2606:4700:3036::6815:45b6": {
+        "status": "SKIP/UNVERIFIED (Client lacks IPv6 route)",
+        "internal": [
+          "5432:BLOCKED:ENETUNREACH",
+          "5672:BLOCKED:ENETUNREACH",
+          "15672:BLOCKED:ENETUNREACH",
+          "6379:BLOCKED:ENETUNREACH",
+          "8200:BLOCKED:ENETUNREACH"
+        ],
+        "rawBackend": [
+          "3000:BLOCKED:ENETUNREACH",
+          "4000:BLOCKED:ENETUNREACH",
+          "3001:BLOCKED:ENETUNREACH",
+          "8545:BLOCKED:ENETUNREACH"
+        ]
+      },
+      "2606:4700:3031::ac43:d37c": {
+        "status": "SKIP/UNVERIFIED (Client lacks IPv6 route)",
+        "internal": [
+          "5432:BLOCKED:ENETUNREACH",
+          "5672:BLOCKED:ENETUNREACH",
+          "15672:BLOCKED:ENETUNREACH",
+          "6379:BLOCKED:ENETUNREACH",
+          "8200:BLOCKED:ENETUNREACH"
+        ],
+        "rawBackend": [
+          "3000:BLOCKED:ENETUNREACH",
+          "4000:BLOCKED:ENETUNREACH",
+          "3001:BLOCKED:ENETUNREACH",
+          "8545:BLOCKED:ENETUNREACH"
+        ]
+      }
+    },
     "portProbes": {
       "104.21.69.182": {
         "internal": [
@@ -351,12 +385,17 @@
       "detail": "ips=104.21.69.182,172.67.211.124,2606:4700:3036::6815:45b6,2606:4700:3031::ac43:d37c"
     },
     {
-      "name": "Explorer: Resolusi DNS publik (explorer.nenorae.my.id) berhasil",
+      "name": "GraphQL: Resolusi DNS publik (indexer.nenorae.my.id) berhasil",
+      "passed": true,
+      "detail": "ips=104.21.69.182,172.67.211.124,2606:4700:3036::6815:45b6,2606:4700:3031::ac43:d37c"
+    },
+    {
+      "name": "Besu RPC: Resolusi DNS publik (besu.nenorae.my.id) berhasil",
       "passed": true,
       "detail": "ips=104.21.69.182,172.67.211.124,2606:4700:3031::ac43:d37c,2606:4700:3036::6815:45b6"
     },
     {
-      "name": "GraphQL: Resolusi DNS publik (indexer.nenorae.my.id) berhasil",
+      "name": "Explorer: Resolusi DNS publik (explorer.nenorae.my.id) berhasil",
       "passed": true,
       "detail": "ips=172.67.211.124,104.21.69.182,2606:4700:3036::6815:45b6,2606:4700:3031::ac43:d37c"
     },
@@ -366,19 +405,9 @@
       "detail": "issuer=\"Let's Encrypt\", proto=TLSv1.3, validTo=Mar 11 07:33:36 2027 GMT"
     },
     {
-      "name": "Explorer: Sertifikat WebPKI TLS valid (strict CA + SAN match)",
-      "passed": true,
-      "detail": "issuer=\"Let's Encrypt\", proto=TLSv1.3, validTo=Mar 11 07:33:36 2027 GMT"
-    },
-    {
       "name": "GraphQL: Sertifikat WebPKI TLS valid (strict CA + SAN match)",
       "passed": true,
       "detail": "issuer=\"Let's Encrypt\", proto=TLSv1.3, validTo=Mar 11 07:33:36 2027 GMT"
-    },
-    {
-      "name": "Besu RPC: Resolusi DNS publik (besu.nenorae.my.id) berhasil",
-      "passed": true,
-      "detail": "ips=104.21.69.182,172.67.211.124,2606:4700:3036::6815:45b6,2606:4700:3031::ac43:d37c"
     },
     {
       "name": "Besu RPC: Sertifikat WebPKI TLS valid (strict CA + SAN match)",
@@ -386,24 +415,29 @@
       "detail": "issuer=\"Let's Encrypt\", proto=TLSv1.3, validTo=Mar 11 07:33:36 2027 GMT"
     },
     {
-      "name": "API: Respons HTTPS live sehat",
+      "name": "Explorer: Sertifikat WebPKI TLS valid (strict CA + SAN match)",
       "passed": true,
-      "detail": "status=200, hsts=missing"
+      "detail": "issuer=\"Let's Encrypt\", proto=TLSv1.3, validTo=Mar 11 07:33:36 2027 GMT"
     },
     {
       "name": "GraphQL: Respons HTTPS live sehat",
       "passed": true,
-      "detail": "status=200, hsts=missing"
-    },
-    {
-      "name": "Explorer: Respons HTTPS live sehat",
-      "passed": true,
-      "detail": "status=200, hsts=missing"
+      "detail": "status=200, hsts=max-age=15552000; includeSubDomains"
     },
     {
       "name": "Besu RPC: Respons HTTPS live sehat",
       "passed": true,
-      "detail": "status=200, hsts=missing"
+      "detail": "status=200, hsts=max-age=15552000; includeSubDomains"
+    },
+    {
+      "name": "API: Respons HTTPS live sehat",
+      "passed": true,
+      "detail": "status=200, hsts=max-age=15552000; includeSubDomains"
+    },
+    {
+      "name": "Explorer: Respons HTTPS live sehat",
+      "passed": true,
+      "detail": "status=200, hsts=max-age=15552000; includeSubDomains"
     },
     {
       "name": "WSS: URL publik valid (WSS & non-loopback)",
@@ -413,7 +447,7 @@
     {
       "name": "WSS: Upgrade & ping-pong handshake via TLS berhasil",
       "passed": true,
-      "detail": "{\"ok\":true,\"durationMs\":299.73,\"msg\":\"{\\\"action\\\":\\\"pong\\\",\\\"type\\\":\\\"heartbeat_ack\\\",\\\"timestamp\\\":1797331583}\"}"
+      "detail": "{\"ok\":true,\"durationMs\":274.62,\"msg\":\"{\\\"action\\\":\\\"pong\\\",\\\"type\\\":\\\"heartbeat_ack\\\",\\\"timestamp\\\":1798184188}\"}"
     },
     {
       "name": "CORS API Publik: Preflight OPTIONS mengizinkan Origin eksternal & header Idempotency-Key",
@@ -426,12 +460,17 @@
       "detail": "status=204, acao=https://explorer.nenorae.my.id"
     },
     {
+      "name": "Port Closure IPv4 Target: Tersedia minimal 1 host/IPv4 publik terukur",
+      "passed": true,
+      "detail": "ipv4Targets=104.21.69.182,172.67.211.124,103.24.56.35"
+    },
+    {
       "name": "Port Closure Internal (104.21.69.182): Port 5432,5672,15672,6379,8200 wajib TIMEOUT/REFUSED",
       "passed": true,
       "detail": "5432:TIMEOUT, 5672:TIMEOUT, 15672:TIMEOUT, 6379:TIMEOUT, 8200:TIMEOUT"
     },
     {
-      "name": "Port Backend Langsung Tanpa TLS (104.21.69.182): Port 3000,4000,3001,8545 tertutup dari luar (hanya via 443)",
+      "name": "Port Backend Langsung Tanpa TLS (104.21.69.182): Port 3000,4000,3001,8545 tertutup dari luar (TIMEOUT/REFUSED, hanya via 443)",
       "passed": true,
       "detail": "3000:TIMEOUT, 4000:TIMEOUT, 3001:TIMEOUT, 8545:TIMEOUT"
     },
@@ -441,29 +480,9 @@
       "detail": "5432:TIMEOUT, 5672:TIMEOUT, 15672:TIMEOUT, 6379:TIMEOUT, 8200:TIMEOUT"
     },
     {
-      "name": "Port Backend Langsung Tanpa TLS (172.67.211.124): Port 3000,4000,3001,8545 tertutup dari luar (hanya via 443)",
+      "name": "Port Backend Langsung Tanpa TLS (172.67.211.124): Port 3000,4000,3001,8545 tertutup dari luar (TIMEOUT/REFUSED, hanya via 443)",
       "passed": true,
       "detail": "3000:TIMEOUT, 4000:TIMEOUT, 3001:TIMEOUT, 8545:TIMEOUT"
-    },
-    {
-      "name": "Port Closure Internal (2606:4700:3036::6815:45b6): Port 5432,5672,15672,6379,8200 wajib TIMEOUT/REFUSED",
-      "passed": true,
-      "detail": "5432:BLOCKED, 5672:BLOCKED, 15672:BLOCKED, 6379:BLOCKED, 8200:BLOCKED"
-    },
-    {
-      "name": "Port Backend Langsung Tanpa TLS (2606:4700:3036::6815:45b6): Port 3000,4000,3001,8545 tertutup dari luar (hanya via 443)",
-      "passed": true,
-      "detail": "3000:BLOCKED, 4000:BLOCKED, 3001:BLOCKED, 8545:BLOCKED"
-    },
-    {
-      "name": "Port Closure Internal (2606:4700:3031::ac43:d37c): Port 5432,5672,15672,6379,8200 wajib TIMEOUT/REFUSED",
-      "passed": true,
-      "detail": "5432:BLOCKED, 5672:BLOCKED, 15672:BLOCKED, 6379:BLOCKED, 8200:BLOCKED"
-    },
-    {
-      "name": "Port Backend Langsung Tanpa TLS (2606:4700:3031::ac43:d37c): Port 3000,4000,3001,8545 tertutup dari luar (hanya via 443)",
-      "passed": true,
-      "detail": "3000:BLOCKED, 4000:BLOCKED, 3001:BLOCKED, 8545:BLOCKED"
     },
     {
       "name": "Port Closure Internal (103.24.56.35): Port 5432,5672,15672,6379,8200 wajib TIMEOUT/REFUSED",
@@ -471,7 +490,7 @@
       "detail": "5432:TIMEOUT, 5672:TIMEOUT, 15672:TIMEOUT, 6379:TIMEOUT, 8200:TIMEOUT"
     },
     {
-      "name": "Port Backend Langsung Tanpa TLS (103.24.56.35): Port 3000,4000,3001,8545 tertutup dari luar (hanya via 443)",
+      "name": "Port Backend Langsung Tanpa TLS (103.24.56.35): Port 3000,4000,3001,8545 tertutup dari luar (TIMEOUT/REFUSED, hanya via 443)",
       "passed": true,
       "detail": "3000:TIMEOUT, 4000:TIMEOUT, 3001:TIMEOUT, 8545:TIMEOUT"
     }

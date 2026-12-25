@@ -1,7 +1,7 @@
 {
   "suite": "FASE_2_02_EXT_WEB2_WEB3_TORTURE",
-  "startedAt": "2026-12-15T10:46:36.094Z",
-  "finishedAt": "2026-12-15T10:47:12.804Z",
+  "startedAt": "2026-12-25T07:38:01.332Z",
+  "finishedAt": "2026-12-25T07:39:02.352Z",
   "targets": {
     "apiUrl": "https://api.nenorae.my.id",
     "wsUrl": "wss://api.nenorae.my.id/api/v1/ws/handshake",
@@ -9,56 +9,56 @@
     "explorerUrl": "https://explorer.nenorae.my.id",
     "rpcUrl": "https://besu.nenorae.my.id"
   },
-  "passed": 14,
-  "failed": 1,
-  "total": 15,
-  "overallStatus": "GAGAL",
+  "passed": 18,
+  "failed": 0,
+  "total": 18,
+  "overallStatus": "LULUS",
   "metrics": {
     "web2LatencyMs": {
       "count": 1,
-      "min": 136.36,
-      "avg": 136.36,
-      "p50": 136.36,
-      "p95": 136.36,
-      "p99": 136.36,
-      "max": 136.36,
+      "min": 186.13,
+      "avg": 186.13,
+      "p50": 186.13,
+      "p95": 186.13,
+      "p99": 186.13,
+      "max": 186.13,
       "jitterStdDevMs": 0
     },
     "web3LatencyMs": {
       "count": 5,
-      "min": 190.63,
-      "avg": 323.59,
-      "p50": 199.26,
-      "p95": 414.26,
-      "p99": 414.26,
-      "max": 619.21,
-      "jitterStdDevMs": 170.52
+      "min": 185.5,
+      "avg": 217.44,
+      "p50": 204,
+      "p95": 212.41,
+      "p99": 212.41,
+      "max": 287.57,
+      "jitterStdDevMs": 36.15
     },
     "graphqlLatencyMs": {
       "count": 6,
-      "min": 93.6,
-      "avg": 108.7,
-      "p50": 98.95,
-      "p95": 119.65,
-      "p99": 119.65,
-      "max": 141.83,
-      "jitterStdDevMs": 17.04
+      "min": 97.62,
+      "avg": 118.21,
+      "p50": 102.92,
+      "p95": 143.93,
+      "p99": 143.93,
+      "max": 162.73,
+      "jitterStdDevMs": 25.53
     },
     "rpcLatencyMs": {
       "count": 6,
-      "min": 92.02,
-      "avg": 170.57,
-      "p50": 108.69,
-      "p95": 215.26,
-      "p99": 215.26,
-      "max": 366.1,
-      "jitterStdDevMs": 96.53
+      "min": 88.11,
+      "avg": 139.97,
+      "p50": 94.25,
+      "p95": 105.7,
+      "p99": 105.7,
+      "max": 358.73,
+      "jitterStdDevMs": 97.98
     },
     "rateLimitBurst": {
-      "sentCount": 5250,
-      "status200Count": 4973,
-      "status429Count": 0,
-      "status5xxCount": 277
+      "sentCount": 5100,
+      "status200Count": 4946,
+      "status429Count": 154,
+      "status5xxCount": 0
     }
   },
   "checks": [
@@ -95,12 +95,12 @@
     {
       "name": "Web2 valid diterima API publik HTTP 202",
       "passed": true,
-      "detail": "status=202, dur=136.36ms"
+      "detail": "status=202, dur=186.13ms"
     },
     {
       "name": "Web2 valid terkonfirmasi black-box: GraphQL CONFIRMED + RPC receipt 0x1 + event LogSaved",
       "passed": true,
-      "detail": "status=CONFIRMED, tx=0x008d1f81d0e6d717b973541394c0866f3379331b0abff6e85d375b86b9e6c1e5, rpc=true, gqlEvent=true"
+      "detail": "status=CONFIRMED, tx=0xb81dbd7e8a8673b0b2aafabb15adbfc0dea334668cd7e59eeb978f5dfbded7da, rpc=true, gqlEvent=true"
     },
     {
       "name": "Web3 EIP-712 (5 dompet) diterima API publik HTTP 202",
@@ -123,19 +123,34 @@
       "detail": "0x=400, spoof=401, highS=400, tamper=400, once=202, replay=401"
     },
     {
-      "name": "Payload malformed JSON, schema ilegal, & oversized (>1MB) ditolak HTTP 400/413",
+      "name": "Serangan Web3 Lanjutan (65-byte garbage, v=0/1/99, r=0) ditolak HTTP 400/401",
       "passed": true,
-      "detail": "malJson=400, malSchema=400, oversized=413"
+      "detail": "[{\"label\":\"garbage_raw\",\"status\":400,\"code\":\"VALIDATION_WEB3_SIG_INVALID\"},{\"label\":\"garbage_lows\",\"status\":401,\"code\":\"VALIDATION_WEB3_SIGNER_MISMATCH\"},{\"label\":\"v=0\",\"status\":400,\"code\":\"VALIDATION_WEB3_SIG_INVALID\"},{\"label\":\"v=1\",\"status\":400,\"code\":\"VALIDATION_WEB3_SIG_INVALID\"},{\"label\":\"v=99\",\"status\":400,\"code\":\"VALIDATION_WEB3_SIG_INVALID\"},{\"label\":\"r=0\",\"status\":400,\"code\":\"VALIDATION_WEB3_SIG_INVALID\"}]"
+    },
+    {
+      "name": "Expired Challenge (401) & 5x Parallel Replay Race (1x 202, 4x 401) tertangani atomik",
+      "passed": true,
+      "detail": "expired=401/VALIDATION_WEB3_CHALLENGE_EXPIRED, race202=1, race401=4"
+    },
+    {
+      "name": "Payload malformed JSON, schema ilegal, oversized (>1MB), & PII metadata ditolak HTTP 400/413",
+      "passed": true,
+      "detail": "malJson=400, malSchema=400, oversized=413, pii=400/VALIDATION_PII_FORBIDDEN"
     },
     {
       "name": "Duplicate Idempotency-Key paralel 10x mengembalikan 1 correlation_id & 1 tx on-chain; payload berbeda ditolak 409",
       "passed": true,
-      "detail": "202=10/10, uniqueCorr=1, tx=0xb6f2661ac376c697a5c7e2c8bf48d7ff2954a5cadf57a9e8dd596b0ad91d4e6d, conflict=409"
+      "detail": "202=10/10, uniqueCorr=1, tx=0xb42e527413e1b09dd45a0a75da378a41ccc0e7531fba4cfe6f8af4c6736591d3, conflict=409"
+    },
+    {
+      "name": "Endpoint POST /api/v1/web3/verify-eip191 menerima signature sah (200 EIP191_VERIFIED) & menolak spoof/tamper/invalid (4xx)",
+      "passed": true,
+      "detail": "ok=200/EIP191_VERIFIED, spoof=401, tamper=400, badSig=400"
     },
     {
       "name": "Rate-limit burst melewati batas memicu HTTP 429 RATE_LIMIT_EXCEEDED tanpa 5xx crash",
-      "passed": false,
-      "detail": "sent=5250, 200=4973, 429=0, 5xx=277"
+      "passed": true,
+      "detail": "sent=5100, 200=4946, 429=154, 5xx=0"
     }
   ]
 }
